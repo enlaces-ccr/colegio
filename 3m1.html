@@ -1,0 +1,2020 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>La Gran Oca Matemática - 3° Básico (DIA 2026)</title>
+<style>
+  :root {
+    --primary: #FF6B6B;
+    --secondary: #4ECDC4;
+    --accent: #FFE66D;
+    --dark: #2C3E50;
+    --light: #F7F9FC;
+    --success: #2ECC71;
+    --danger: #E74C3C;
+    --purple: #9B59B6;
+    --blue: #3498DB;
+    --orange: #F39C12;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Comic Sans MS', 'Chalkboard SE', 'Segoe UI', Tahoma, sans-serif;
+  }
+
+  body {
+    background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+    min-height: 100vh;
+    color: var(--dark);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 15px;
+  }
+
+  .container {
+    width: 100%;
+    max-width: 1150px;
+    background: white;
+    border-radius: 25px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+    overflow: hidden;
+    border: 6px solid #fff;
+  }
+
+  /* Header */
+  header {
+    background: linear-gradient(90deg, #FF6B6B, #FF8E53);
+    color: white;
+    padding: 15px 25px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  header h1 {
+    font-size: 1.7rem;
+    text-shadow: 2px 2px 0px rgba(0,0,0,0.15);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .sound-btn {
+    background: rgba(255,255,255,0.25);
+    border: 2px solid white;
+    color: white;
+    padding: 8px 15px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 1rem;
+    transition: 0.2s;
+  }
+  .sound-btn:hover { background: rgba(255,255,255,0.4); transform: scale(1.05); }
+
+  /* Screens */
+  .screen { display: none; padding: 25px; }
+  .screen.active { display: block; animation: fadeIn 0.4s ease; }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Start Screen */
+  .welcome-box {
+    text-align: center;
+    max-width: 650px;
+    margin: 0 auto;
+    padding: 20px;
+  }
+
+  .welcome-illustration {
+    width: 180px;
+    height: 180px;
+    margin: 0 auto 15px;
+  }
+
+  .welcome-box h2 {
+    color: var(--primary);
+    font-size: 2rem;
+    margin-bottom: 10px;
+  }
+
+  .welcome-box p {
+    font-size: 1.1rem;
+    margin-bottom: 20px;
+    color: #555;
+  }
+
+  .form-group {
+    margin-bottom: 18px;
+    text-align: left;
+  }
+
+  .form-group label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 6px;
+    font-size: 1.1rem;
+    color: var(--dark);
+  }
+
+  .form-group input, .form-group select {
+    width: 100%;
+    padding: 12px 15px;
+    border: 3px solid var(--secondary);
+    border-radius: 15px;
+    font-size: 1.1rem;
+    outline: none;
+    transition: 0.2s;
+  }
+
+  .form-group input:focus, .form-group select:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 10px rgba(255,107,107,0.3);
+  }
+
+  .avatar-selector {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin: 15px 0 25px;
+  }
+
+  .avatar-option {
+    border: 4px solid #eee;
+    border-radius: 20px;
+    padding: 10px;
+    cursor: pointer;
+    transition: 0.2s;
+    background: #fafafa;
+    width: 95px;
+    text-align: center;
+  }
+
+  .avatar-option.selected {
+    border-color: var(--primary);
+    background: #FFF0F0;
+    transform: scale(1.08);
+    box-shadow: 0 5px 15px rgba(255,107,107,0.3);
+  }
+
+  .btn-main {
+    background: linear-gradient(180deg, #2ECC71, #27AE60);
+    color: white;
+    border: none;
+    padding: 15px 35px;
+    font-size: 1.3rem;
+    font-weight: bold;
+    border-radius: 30px;
+    cursor: pointer;
+    box-shadow: 0 6px 0 #1E8449;
+    transition: 0.15s;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .btn-main:hover { transform: translateY(-2px); filter: brightness(1.05); }
+  .btn-main:active { transform: translateY(4px); box-shadow: 0 2px 0 #1E8449; }
+
+  /* HUD / Top Stats */
+  .hud {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 12px;
+    background: #F0F4F8;
+    padding: 15px;
+    border-radius: 18px;
+    margin-bottom: 20px;
+    border: 2px solid #DCE4EC;
+  }
+
+  .hud-item {
+    background: white;
+    padding: 10px 15px;
+    border-radius: 14px;
+    text-align: center;
+    box-shadow: 0 3px 6px rgba(0,0,0,0.05);
+  }
+
+  .hud-label { font-size: 0.85rem; color: #7F8C8D; font-weight: bold; text-transform: uppercase; }
+  .hud-value { font-size: 1.3rem; font-weight: bold; color: var(--dark); margin-top: 3px; }
+
+  /* Stage Tabs */
+  .stages-bar {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+  }
+
+  .stage-pill {
+    flex: 1;
+    min-width: 140px;
+    padding: 10px;
+    border-radius: 15px;
+    text-align: center;
+    font-weight: bold;
+    font-size: 0.9rem;
+    background: #E0E6ED;
+    color: #7F8C8D;
+    border: 3px solid transparent;
+    transition: 0.3s;
+    cursor: pointer;
+  }
+  .stage-pill:hover {
+    border-color: var(--blue);
+    transform: translateY(-2px);
+  }
+
+  .stage-pill.active {
+    background: #FFF9DB;
+    color: #D35400;
+    border-color: #F39C12;
+    transform: scale(1.03);
+    box-shadow: 0 4px 10px rgba(243,156,18,0.2);
+  }
+
+  .stage-pill.done {
+    background: #D4EFDF;
+    color: #1E8449;
+    border-color: #2ECC71;
+  }
+
+  /* Board Area */
+  .game-layout {
+    display: grid;
+    grid-template-columns: 1fr 310px;
+    gap: 20px;
+  }
+
+  @media (max-width: 900px) {
+    .game-layout { grid-template-columns: 1fr; }
+  }
+
+  .board-container {
+    background: #E8F8F5;
+    border: 4px solid var(--secondary);
+    border-radius: 22px;
+    padding: 18px;
+    position: relative;
+  }
+
+  .board-title {
+    text-align: center;
+    font-size: 1.25rem;
+    color: #16A085;
+    margin-bottom: 12px;
+    font-weight: bold;
+  }
+
+  .board-grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 10px;
+  }
+
+  @media (max-width: 600px) {
+    .board-grid { grid-template-columns: repeat(5, 1fr); gap: 6px; }
+  }
+
+  .cell {
+    aspect-ratio: 1 / 1;
+    border-radius: 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    position: relative;
+    border: 3px solid rgba(0,0,0,0.1);
+    box-shadow: 0 4px 0 rgba(0,0,0,0.1);
+    transition: 0.3s;
+    background: white;
+    user-select: none;
+    padding: 4px;
+    text-align: center;
+  }
+
+  .cell-num {
+    position: absolute;
+    top: 4px;
+    left: 7px;
+    font-size: 0.8rem;
+    opacity: 0.75;
+  }
+
+  .cell-icon { font-size: 1.4rem; }
+  .cell-tag { font-size: 0.65rem; line-height: 1; margin-top: 2px; }
+
+  .cell.type-normal { background: #FFFFFF; }
+  .cell.type-oca { background: #FFEAA7; border-color: #FDCB6E; }
+  .cell.type-bridge { background: #D6EAF8; border-color: #5DADE2; }
+  .cell.type-star { background: #FADBD8; border-color: #EC7063; }
+  .cell.type-goal { background: linear-gradient(135deg, #F1C40F, #F39C12); color: white; border-color: #D68910; }
+  .cell.completed { background: #EAFAF1; border-color: #2ECC71; }
+  .cell.current {
+    box-shadow: 0 0 0 4px var(--primary), 0 6px 12px rgba(0,0,0,0.25);
+    transform: scale(1.06);
+    z-index: 5;
+  }
+
+  .player-token {
+    position: absolute;
+    bottom: 2px;
+    right: 4px;
+    width: 34px;
+    height: 34px;
+    animation: bounce 1s infinite alternate;
+    filter: drop-shadow(0 3px 3px rgba(0,0,0,0.3));
+  }
+
+  @keyframes bounce {
+    from { transform: translateY(0); }
+    to { transform: translateY(-5px); }
+  }
+
+  /* Control Panel */
+  .control-panel {
+    background: #FFFDF7;
+    border: 4px solid #F39C12;
+    border-radius: 22px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    text-align: center;
+  }
+
+  .dice-box {
+    width: 110px;
+    height: 110px;
+    background: white;
+    border: 4px solid var(--dark);
+    border-radius: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 3.5rem;
+    font-weight: bold;
+    color: var(--primary);
+    box-shadow: 0 8px 0 var(--dark);
+    margin: 15px 0;
+    cursor: pointer;
+    transition: 0.2s;
+  }
+
+  .dice-box.rolling {
+    animation: shake 0.4s infinite;
+  }
+
+  @keyframes shake {
+    0% { transform: rotate(0deg) scale(1.1); }
+    25% { transform: rotate(15deg) scale(1.1); }
+    50% { transform: rotate(-15deg) scale(1.1); }
+    75% { transform: rotate(10deg) scale(1.1); }
+    100% { transform: rotate(0deg) scale(1.1); }
+  }
+
+  .btn-dice {
+    background: linear-gradient(180deg, #FF6B6B, #EE5253);
+    color: white;
+    border: none;
+    padding: 14px 25px;
+    font-size: 1.2rem;
+    font-weight: bold;
+    border-radius: 25px;
+    cursor: pointer;
+    box-shadow: 0 5px 0 #C0392B;
+    width: 100%;
+    transition: 0.15s;
+  }
+
+  .btn-dice:disabled {
+    background: #BDC3C7;
+    box-shadow: 0 5px 0 #95A5A6;
+    cursor: not-allowed;
+  }
+
+  .btn-dice:not(:disabled):hover { transform: translateY(-2px); }
+  .btn-dice:not(:disabled):active { transform: translateY(3px); box-shadow: 0 2px 0 #C0392B; }
+
+  .legend-box {
+    width: 100%;
+    background: #F8F9FA;
+    border-radius: 14px;
+    padding: 10px;
+    margin-top: 15px;
+    font-size: 0.85rem;
+    text-align: left;
+  }
+
+  .legend-item { display: flex; align-items: center; gap: 8px; margin-bottom: 5px; }
+
+  /* Modal for Math Exercises */
+  .modal-overlay {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0,0,0,0.65);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    padding: 15px;
+  }
+
+  .modal-overlay.active { display: flex; }
+
+  .modal-card {
+    background: white;
+    width: 100%;
+    max-width: 650px;
+    border-radius: 25px;
+    border: 6px solid var(--blue);
+    padding: 25px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+    animation: popIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    max-height: 92vh;
+    overflow-y: auto;
+  }
+
+  @keyframes popIn {
+    from { transform: scale(0.8); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+  }
+
+  .q-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 3px dashed #eee;
+    padding-bottom: 10px;
+    margin-bottom: 15px;
+  }
+
+  .q-badge {
+    background: var(--blue);
+    color: white;
+    padding: 5px 14px;
+    border-radius: 15px;
+    font-weight: bold;
+    font-size: 0.95rem;
+  }
+
+  .q-text {
+    font-size: 1.25rem;
+    font-weight: bold;
+    color: var(--dark);
+    margin-bottom: 15px;
+    line-height: 1.4;
+  }
+
+  .q-visual {
+    background: #F4F9FD;
+    border: 2px solid #D6EAF8;
+    border-radius: 16px;
+    padding: 15px;
+    margin-bottom: 18px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .options-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .opt-btn {
+    background: #F8F9FA;
+    border: 3px solid #DCE4EC;
+    border-radius: 15px;
+    padding: 12px 18px;
+    font-size: 1.15rem;
+    font-weight: bold;
+    color: var(--dark);
+    cursor: pointer;
+    text-align: left;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    transition: 0.2s;
+  }
+
+  .opt-btn:hover:not(:disabled) {
+    background: #EBF5FB;
+    border-color: var(--blue);
+    transform: translateX(5px);
+  }
+
+  .opt-letter {
+    background: var(--blue);
+    color: white;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .opt-btn.correct {
+    background: #D4EFDF;
+    border-color: var(--success);
+    color: #145A32;
+  }
+
+  .opt-btn.wrong {
+    background: #FADBD8;
+    border-color: var(--danger);
+    color: #78281F;
+  }
+
+  .input-answer-box {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    align-items: center;
+    margin-top: 10px;
+  }
+
+  .input-answer-box input {
+    padding: 12px;
+    font-size: 1.4rem;
+    width: 160px;
+    text-align: center;
+    border: 3px solid var(--blue);
+    border-radius: 15px;
+    font-weight: bold;
+  }
+
+  .feedback-banner {
+    margin-top: 15px;
+    padding: 12px;
+    border-radius: 15px;
+    font-weight: bold;
+    text-align: center;
+    font-size: 1.1rem;
+    display: none;
+  }
+
+  /* Stage Summary Screen */
+  .summary-card {
+    text-align: center;
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 20px;
+  }
+
+  .grade-circle {
+    width: 130px;
+    height: 130px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #F1C40F, #F39C12);
+    color: white;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin: 20px auto;
+    box-shadow: 0 10px 25px rgba(243,156,18,0.4);
+    border: 5px solid white;
+  }
+
+  .grade-circle span { font-size: 0.9rem; font-weight: bold; }
+  .grade-circle strong { font-size: 2.8rem; line-height: 1; }
+
+  /* Diploma & Print Styles */
+  .diploma-wrapper {
+    background: #FFFDF5;
+    border: 12px double #D4AC0D;
+    border-radius: 20px;
+    padding: 35px;
+    max-width: 850px;
+    margin: 0 auto 20px;
+    text-align: center;
+    position: relative;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+  }
+
+  .diploma-header {
+    color: #B7950B;
+    font-size: 2.2rem;
+    font-weight: bold;
+    margin-bottom: 5px;
+    letter-spacing: 1px;
+  }
+
+  .diploma-sub {
+    color: #555;
+    font-size: 1.1rem;
+    margin-bottom: 20px;
+  }
+
+  .diploma-student {
+    font-size: 2rem;
+    color: var(--primary);
+    border-bottom: 3px solid #D4AC0D;
+    display: inline-block;
+    padding: 0 30px 5px;
+    margin: 10px 0;
+    font-weight: bold;
+  }
+
+  .results-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px 0;
+    font-size: 1rem;
+  }
+
+  .results-table th, .results-table td {
+    border: 2px solid #F4D03F;
+    padding: 10px;
+    text-align: center;
+  }
+
+  .results-table th {
+    background: #FCF3CF;
+    color: #7D6608;
+  }
+
+  .final-avg-box {
+    background: #FEF9E7;
+    border: 3px solid #F1C40F;
+    border-radius: 15px;
+    padding: 15px;
+    font-size: 1.4rem;
+    font-weight: bold;
+    color: #7D6608;
+    margin-top: 15px;
+  }
+
+  .diploma-footer {
+    display: flex;
+    justify-content: space-around;
+    margin-top: 35px;
+    padding-top: 15px;
+  }
+
+  .sign-line {
+    border-top: 2px solid #555;
+    width: 200px;
+    padding-top: 5px;
+    font-size: 0.9rem;
+    color: #555;
+  }
+
+  @media print {
+    body { background: white; padding: 0; }
+    .container { box-shadow: none; border: none; max-width: 100%; }
+    header, .no-print { display: none !important; }
+    .screen { display: none !important; }
+    .screen.active { display: block !important; padding: 0; }
+    .diploma-wrapper {
+      box-shadow: none;
+      border: 10px double #D4AC0D;
+      width: 100%;
+      max-width: 100%;
+      page-break-inside: avoid;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <header>
+    <h1>
+      <!-- Cute Goose SVG Icon -->
+      <svg width="42" height="42" viewBox="0 0 100 100">
+        <circle cx="50" cy="50" r="46" fill="#FFE66D" stroke="#fff" stroke-width="4"/>
+        <path d="M35 72 C35 55, 55 55, 55 40 C55 25, 42 22, 42 32 C42 38, 48 38, 48 45 C48 55, 28 58, 28 72 Z" fill="#fff"/>
+        <circle cx="45" cy="28" r="9" fill="#fff"/>
+        <polygon points="53,27 66,30 53,33" fill="#FF8E53"/>
+        <circle cx="47" cy="26" r="2" fill="#2C3E50"/>
+        <ellipse cx="42" cy="70" rx="16" ry="11" fill="#fff"/>
+        <path d="M38 80 L38 88 M46 80 L46 88" stroke="#FF8E53" stroke-width="3" stroke-linecap="round"/>
+      </svg>
+      La Gran Oca Matemática - DIA 2026
+    </h1>
+    <button class="sound-btn" id="btn-sound" onclick="toggleSound()">🔊 Sonido: ON</button>
+  </header>
+
+  <!-- SCREEN 1: INICIO -->
+  <div id="screen-start" class="screen active">
+    <div class="welcome-box">
+      <div class="welcome-illustration">
+        <svg viewBox="0 0 200 200" width="180" height="180">
+          <circle cx="100" cy="100" r="90" fill="#E8F8F5" stroke="#4ECDC4" stroke-width="6"/>
+          <!-- Sun -->
+          <circle cx="155" cy="45" r="18" fill="#FFE66D"/>
+          <!-- School / Castle -->
+          <rect x="55" y="85" width="90" height="65" rx="8" fill="#3498DB"/>
+          <polygon points="50,85 100,45 150,85" fill="#FF6B6B"/>
+          <rect x="88" y="115" width="24" height="35" rx="4" fill="#F39C12"/>
+          <circle cx="100" cy="70" r="10" fill="#FFE66D"/>
+          <!-- Friendly Goose -->
+          <ellipse cx="45" cy="145" rx="18" ry="12" fill="#fff" stroke="#2C3E50" stroke-width="2"/>
+          <path d="M52 140 Q60 115 52 105" stroke="#fff" stroke-width="10" fill="none" stroke-linecap="round"/>
+          <circle cx="52" cy="103" r="9" fill="#fff" stroke="#2C3E50" stroke-width="2"/>
+          <polygon points="60,101 72,104 60,107" fill="#FF8E53"/>
+          <circle cx="54" cy="101" r="2" fill="#2C3E50"/>
+        </svg>
+      </div>
+      <h2>¡Aventura Matemática de la Oca!</h2>
+      <p>Supera las <strong>5 etapas temáticas</strong> (30 desafíos por etapa) basadas en la Evaluación de Cierre Matemática 3° Básico. ¡Lanza el dado, avanza en el tablero y gana tu diploma!</p>
+
+      <div class="form-group">
+        <label for="student-name">👩‍🎓 Nombre y Apellido del Estudiante:</label>
+        <input type="text" id="student-name" placeholder="Ej: Sofía González" maxlength="45">
+      </div>
+
+      <div class="form-group">
+        <label for="student-grade">🏫 Selecciona tu Curso:</label>
+        <select id="student-grade">
+          <option value="2do Básico">2do Básico</option>
+          <option value="3ro Básico" selected>3ro Básico</option>
+          <option value="4to Básico">4to Básico</option>
+          <option value="5to Básico">5to Básico</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="start-stage-select">🗺️ Elige la Etapa en la que vas a trabajar:</label>
+        <select id="start-stage-select">
+          <option value="0" selected>Etapa 1: Números y Valor Posicional (30 ejercicios)</option>
+          <option value="1">Etapa 2: Operaciones y Problemas (30 ejercicios)</option>
+          <option value="2">Etapa 3: Fracciones, Patrones y Balanzas (30 ejercicios)</option>
+          <option value="3">Etapa 4: Geometría, Mapas y Ángulos (30 ejercicios)</option>
+          <option value="4">Etapa 5: Tiempo, Perímetro y Datos (30 ejercicios)</option>
+        </select>
+      </div>
+
+      <label style="font-weight:bold; display:block; margin-bottom:8px;">🐾 Elige tu Mascota Jugadora:</label>
+      <div class="avatar-selector">
+        <div class="avatar-option selected" onclick="selectAvatar(0, this)">
+          <svg width="50" height="50" viewBox="0 0 100 100">
+            <circle cx="50" cy="50" r="42" fill="#FFE66D"/>
+            <ellipse cx="45" cy="68" rx="18" ry="12" fill="#fff"/>
+            <path d="M55 62 Q65 35 52 28" stroke="#fff" stroke-width="12" fill="none" stroke-linecap="round"/>
+            <circle cx="52" cy="26" r="10" fill="#fff"/>
+            <polygon points="61,24 75,28 61,32" fill="#FF8E53"/>
+            <circle cx="54" cy="24" r="2.5" fill="#2C3E50"/>
+          </svg>
+          <div style="font-size:0.85rem; font-weight:bold;">Oca Blanca</div>
+        </div>
+        <div class="avatar-option" onclick="selectAvatar(1, this)">
+          <svg width="50" height="50" viewBox="0 0 100 100">
+            <circle cx="50" cy="50" r="42" fill="#D6EAF8"/>
+            <polygon points="25,35 35,12 45,32" fill="#E67E22"/>
+            <polygon points="75,35 65,12 55,32" fill="#E67E22"/>
+            <circle cx="50" cy="52" r="26" fill="#E67E22"/>
+            <ellipse cx="50" cy="60" rx="16" ry="12" fill="#FFF"/>
+            <circle cx="42" cy="46" r="3" fill="#2C3E50"/>
+            <circle cx="58" cy="46" r="3" fill="#2C3E50"/>
+            <circle cx="50" cy="54" r="4" fill="#2C3E50"/>
+          </svg>
+          <div style="font-size:0.85rem; font-weight:bold;">Zorrito</div>
+        </div>
+        <div class="avatar-option" onclick="selectAvatar(2, this)">
+          <svg width="50" height="50" viewBox="0 0 100 100">
+            <circle cx="50" cy="50" r="42" fill="#FADBD8"/>
+            <ellipse cx="38" cy="24" rx="7" ry="18" fill="#fff" stroke="#EC7063" stroke-width="2"/>
+            <ellipse cx="62" cy="24" rx="7" ry="18" fill="#fff" stroke="#EC7063" stroke-width="2"/>
+            <circle cx="50" cy="55" r="24" fill="#fff"/>
+            <circle cx="42" cy="50" r="3" fill="#2C3E50"/>
+            <circle cx="58" cy="50" r="3" fill="#2C3E50"/>
+            <polygon points="46,58 54,58 50,63" fill="#FF6B6B"/>
+          </svg>
+          <div style="font-size:0.85rem; font-weight:bold;">Conejito</div>
+        </div>
+      </div>
+
+      <button class="btn-main" onclick="startGame()">🎲 ¡Comenzar Aventura!</button>
+    </div>
+  </div>
+
+  <!-- SCREEN 2: TABLERO DE JUEGO -->
+  <div id="screen-game" class="screen">
+    <div class="stages-bar" id="stages-bar"></div>
+
+    <div class="hud">
+      <div class="hud-item">
+        <div class="hud-label">Estudiante</div>
+        <div class="hud-value" id="hud-name">-</div>
+      </div>
+      <div class="hud-item">
+        <div class="hud-label">Etapa Actual</div>
+        <div class="hud-value" id="hud-stage">1 / 5</div>
+      </div>
+      <div class="hud-item">
+        <div class="hud-label">Ejercicios Etapa</div>
+        <div class="hud-value" id="hud-progress">0 / 30</div>
+      </div>
+      <div class="hud-item">
+        <div class="hud-label">Puntaje Etapa</div>
+        <div class="hud-value" id="hud-score">0 pts</div>
+      </div>
+      <div class="hud-item">
+        <div class="hud-label">Nota Parcial</div>
+        <div class="hud-value" id="hud-grade" style="color:#27AE60;">-</div>
+      </div>
+    </div>
+
+    <div class="game-layout">
+      <div class="board-container">
+        <div class="board-title" id="board-stage-title">Etapa 1: Números hasta 1.000 y Valor Posicional</div>
+        <div class="board-grid" id="board-grid"></div>
+      </div>
+
+      <div class="control-panel">
+        <div>
+          <h3 style="color:var(--primary); margin-bottom:5px;">🎲 Tu Turno</h3>
+          <p id="turn-instruction" style="font-size:0.95rem; color:#555;">Lanza el dado para avanzar por las casillas y resolver un desafío matemático.</p>
+        </div>
+
+        <div class="dice-box" id="dice-display" onclick="rollDice()">🎲</div>
+
+        <button class="btn-dice" id="btn-roll" onclick="rollDice()">Lanzar Dado</button>
+
+        <div class="legend-box">
+          <div style="font-weight:bold; margin-bottom:5px; color:var(--dark);">📌 Casillas Especiales (30 por etapa):</div>
+          <div class="legend-item"><span>🦆</span> <strong>Oca:</strong> ¡Bono +5 pts extra al acertar!</div>
+          <div class="legend-item"><span>🌉</span> <strong>Puente:</strong> ¡Desafío rápido +3 pts!</div>
+          <div class="legend-item"><span>⭐</span> <strong>Estrella:</strong> ¡Súper pregunta +5 pts!</div>
+          <div class="legend-item"><span>🏆</span> <strong>Meta (30):</strong> Completa los 30 ejercicios.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCREEN 3: RESUMEN Y DIPLOMA POR ETAPA -->
+  <div id="screen-stage-end" class="screen">
+    <div class="diploma-wrapper" id="stage-diploma-area">
+      <div style="font-size:2.3rem; margin-bottom:5px;">🏅 🎓 ⭐</div>
+      <div class="diploma-header" style="font-size:1.9rem;">DIPLOMA DE LOGRO POR ETAPA</div>
+      <div class="diploma-sub">Evaluación Integral de Aprendizajes • La Gran Oca Matemática 2026</div>
+
+      <p style="font-size:1.1rem; color:#444;">Se otorga el presente diploma a:</p>
+      <div class="diploma-student" id="stage-dip-name">Nombre del Estudiante</div>
+      <p style="font-size:1.1rem; color:#444; margin-top:6px;">Estudiante de <strong id="stage-dip-grade">3ro Básico</strong></p>
+
+      <p style="font-size:1.05rem; color:#333; margin-top:12px;">
+        Por haber completado con éxito los <strong>30 desafíos</strong> de:<br>
+        <strong style="color:var(--primary); font-size:1.25rem;" id="stage-end-title">Etapa 1: Números y Valor Posicional</strong>
+      </p>
+
+      <div class="grade-circle" style="width:115px; height:115px; margin:15px auto;">
+        <span>NOTA ETAPA</span>
+        <strong id="stage-end-grade" style="font-size:2.4rem;">7.0</strong>
+      </div>
+
+      <div class="final-avg-box" style="font-size:1.15rem; padding:12px;">
+        ✅ Correctas: <span id="stage-end-correct" style="color:#1E8449;">30</span> / 30 &nbsp;|&nbsp;
+        🏅 Puntaje Etapa: <span id="stage-end-points" style="color:#D35400;">300</span> pts
+      </div>
+
+      <div style="margin-top:10px; font-size:0.9rem; color:#666;" id="stage-dip-date">Fecha: 02 de Diciembre de 2026</div>
+
+      <div class="diploma-footer" style="margin-top:25px;">
+        <div class="sign-line">Profesor(a) de Matemática</div>
+        <div class="sign-line">La Gran Oca Matemática • DIA</div>
+      </div>
+    </div>
+
+    <div class="no-print" style="text-align:center; margin-top:18px; display:flex; justify-content:center; gap:12px; flex-wrap:wrap;">
+      <button class="btn-main" style="background:linear-gradient(180deg, #F39C12, #D68910); box-shadow:0 6px 0 #9C640C;" onclick="printStageDiploma()">🖨️ Imprimir / PDF Diploma de Etapa</button>
+      <button class="btn-main" id="btn-next-stage" onclick="nextStage()">➡️ Siguiente Etapa</button>
+      <button class="btn-main" style="background:linear-gradient(180deg, #3498DB, #2980B9); box-shadow:0 6px 0 #1F618D;" onclick="generateDiploma()">🎓 Ver Diploma General</button>
+    </div>
+  </div>
+
+  <!-- SCREEN 4: DIPLOMA FINAL -->
+  <div id="screen-diploma" class="screen">
+    <div class="diploma-wrapper" id="diploma-area">
+      <!-- Decorative corners -->
+      <div style="font-size:2.5rem; margin-bottom:5px;">🏆 🎓 🌟</div>
+      <div class="diploma-header">DIPLOMA DE HONOR MATEMÁTICO</div>
+      <div class="diploma-sub">Evaluación Integral de Aprendizajes • La Gran Oca Matemática 2026</div>
+
+      <p style="font-size:1.15rem; color:#444;">Se otorga el presente reconocimiento a:</p>
+      <div class="diploma-student" id="dip-name">Nombre del Estudiante</div>
+      <p style="font-size:1.15rem; color:#444; margin-top:8px;">Estudiante de <strong id="dip-grade">3ro Básico</strong></p>
+      <p style="font-size:1rem; color:#555; margin-top:10px;">Por haber completado exitosamente las <strong>5 Etapas (150 ejercicios matemáticos)</strong> demostrando esfuerzo, perseverancia y habilidades en números, operaciones, patrones, geometría, medición y datos.</p>
+
+      <table class="results-table">
+        <thead>
+          <tr>
+            <th>Etapa Temática</th>
+            <th>Ejercicios</th>
+            <th>Correctas</th>
+            <th>Puntaje</th>
+            <th>Nota (1.0 - 7.0)</th>
+          </tr>
+        </thead>
+        <tbody id="dip-table-body"></tbody>
+      </table>
+
+      <div class="final-avg-box">
+        🌟 PROMEDIO FINAL: <span id="dip-avg" style="color:#D35400; font-size:1.7rem;">7.0</span> &nbsp;|&nbsp;
+        🏅 PUNTAJE TOTAL: <span id="dip-total-pts" style="color:#27AE60;">1500</span> pts
+      </div>
+
+      <div style="margin-top:12px; font-size:0.95rem; color:#666;" id="dip-date">Fecha: 02 de Diciembre de 2026</div>
+
+      <div class="diploma-footer">
+        <div class="sign-line">Profesor(a) de Matemática</div>
+        <div class="sign-line">La Gran Oca Matemática • DIA</div>
+      </div>
+    </div>
+
+    <div class="no-print" style="text-align:center; margin-top:20px; display:flex; justify-content:center; gap:15px; flex-wrap:wrap;">
+      <button class="btn-main" onclick="window.print()">🖨️ Imprimir / Guardar Diploma en PDF</button>
+      <button class="btn-main" style="background:linear-gradient(180deg, #3498DB, #2980B9); box-shadow:0 6px 0 #1F618D;" onclick="location.reload()">🔄 Jugar de Nuevo</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL PREGUNTA -->
+<div class="modal-overlay" id="question-modal">
+  <div class="modal-card">
+    <div class="q-header">
+      <span class="q-badge" id="modal-q-num">Desafío #1</span>
+      <span style="font-weight:bold; color:#E67E22;" id="modal-q-bonus">Casilla Normal (+10 pts)</span>
+    </div>
+    <div class="q-text" id="modal-q-text">¿Cómo se escribe con palabras el número 901?</div>
+    <div class="q-visual" id="modal-q-visual" style="display:none;"></div>
+    <div id="modal-q-options"></div>
+    <div class="feedback-banner" id="modal-feedback"></div>
+  </div>
+</div>
+
+<script>
+// ================= AUDIO ENGINE (Web Audio API) =================
+let soundEnabled = true;
+const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+
+function toggleSound() {
+  soundEnabled = !soundEnabled;
+  document.getElementById('btn-sound').innerText = soundEnabled ? '🔊 Sonido: ON' : '🔇 Sonido: OFF';
+}
+
+function playTone(freq, type, duration, delay = 0) {
+  if (!soundEnabled) return;
+  if (audioCtx.state === 'suspended') audioCtx.resume();
+  const osc = audioCtx.createOscillator();
+  const gain = audioCtx.createGain();
+  osc.type = type;
+  osc.frequency.setValueAtTime(freq, audioCtx.currentTime + delay);
+  gain.gain.setValueAtTime(0.15, audioCtx.currentTime + delay);
+  gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + delay + duration);
+  osc.connect(gain);
+  gain.connect(audioCtx.destination);
+  osc.start(audioCtx.currentTime + delay);
+  osc.stop(audioCtx.currentTime + delay + duration);
+}
+
+const sfx = {
+  dice: () => {
+    for (let i = 0; i < 5; i++) playTone(300 + i * 80, 'triangle', 0.06, i * 0.06);
+  },
+  step: () => playTone(520, 'sine', 0.09),
+  correct: () => {
+    playTone(523.25, 'sine', 0.12, 0);
+    playTone(659.25, 'sine', 0.12, 0.1);
+    playTone(783.99, 'sine', 0.25, 0.2);
+  },
+  wrong: () => {
+    playTone(250, 'sawtooth', 0.18, 0);
+    playTone(190, 'sawtooth', 0.3, 0.15);
+  },
+  stageWin: () => {
+    [523, 659, 784, 1046].forEach((f, i) => playTone(f, 'triangle', 0.22, i * 0.12));
+  }
+};
+
+// ================= AVATARS =================
+const avatarsSVG = [
+  `<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="45" fill="#FFE66D" stroke="#2C3E50" stroke-width="4"/><ellipse cx="45" cy="68" rx="18" ry="12" fill="#fff"/><path d="M55 62 Q65 35 52 28" stroke="#fff" stroke-width="12" fill="none" stroke-linecap="round"/><circle cx="52" cy="26" r="10" fill="#fff"/><polygon points="61,24 75,28 61,32" fill="#FF8E53"/><circle cx="54" cy="24" r="2.5" fill="#2C3E50"/></svg>`,
+  `<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="45" fill="#D6EAF8" stroke="#2C3E50" stroke-width="4"/><polygon points="25,35 35,12 45,32" fill="#E67E22"/><polygon points="75,35 65,12 55,32" fill="#E67E22"/><circle cx="50" cy="52" r="26" fill="#E67E22"/><ellipse cx="50" cy="60" rx="16" ry="12" fill="#FFF"/><circle cx="42" cy="46" r="3" fill="#2C3E50"/><circle cx="58" cy="46" r="3" fill="#2C3E50"/><circle cx="50" cy="54" r="4" fill="#2C3E50"/></svg>`,
+  `<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="45" fill="#FADBD8" stroke="#2C3E50" stroke-width="4"/><ellipse cx="38" cy="24" rx="7" ry="18" fill="#fff" stroke="#EC7063" stroke-width="2"/><ellipse cx="62" cy="24" rx="7" ry="18" fill="#fff" stroke="#EC7063" stroke-width="2"/><circle cx="50" cy="55" r="24" fill="#fff"/><circle cx="42" cy="50" r="3" fill="#2C3E50"/><circle cx="58" cy="50" r="3" fill="#2C3E50"/><polygon points="46,58 54,58 50,63" fill="#FF6B6B"/></svg>`
+];
+
+let selectedAvatarIdx = 0;
+function selectAvatar(idx, el) {
+  selectedAvatarIdx = idx;
+  document.querySelectorAll('.avatar-option').forEach(opt => opt.classList.remove('selected'));
+  el.classList.add('selected');
+  sfx.step();
+}
+
+// ================= BANCO DE PREGUNTAS (5 ETAPAS x 30 EJERCICIOS = 150) =================
+// Basado fielmente en las 31 preguntas de la Evaluación de Cierre 2026 - Matemática 3° Básico
+
+function numToWords(n) {
+  const units = ["", "uno", "dos", "tres", "cuatro", "cinco", "seis", "siete", "ocho", "nueve"];
+  const teens = ["diez", "once", "doce", "trece", "catorce", "quince", "dieciséis", "diecisiete", "dieciocho", "diecinueve"];
+  const tens = ["", "", "veinte", "treinta", "cuarenta", "cincuenta", "sesenta", "setenta", "ochenta", "noventa"];
+  const hundreds = ["", "ciento", "doscientos", "trescientos", "cuatrocientos", "quinientos", "seiscientos", "setecientos", "ochocientos", "novecientos"];
+  if (n === 100) return "Cien";
+  let c = Math.floor(n / 100);
+  let r = n % 100;
+  let res = hundreds[c];
+  if (r > 0) {
+    if (res) res += " ";
+    if (r < 10) res += units[r];
+    else if (r < 20) res += teens[r - 10];
+    else if (r < 30) res += (r === 20 ? "veinte" : "veinti" + units[r % 10]);
+    else {
+      res += tens[Math.floor(r / 10)];
+      if (r % 10 > 0) res += " y " + units[r % 10];
+    }
+  }
+  return res.charAt(0).toUpperCase() + res.slice(1) + ".";
+}
+
+function buildStage1Questions() {
+  // Etapa 1: Lectura de números (P1), Recta numérica (P2), Bloques multibase (P19), Valor posicional (P20), Monedas (P21)
+  const qs = [];
+  // 1. Exacta P1 del PDF
+  qs.push({
+    text: "¿Cómo se escribe con palabras el número 901?",
+    options: ["Ciento nueve.", "Novecientos uno.", "Novecientos diez."],
+    answer: 1
+  });
+  // 2. Exacta P2 del PDF
+  qs.push({
+    text: "Observa la flecha (↓) en la recta numérica. ¿Qué número se podría ubicar en esa posición?",
+    visual: `<svg width="360" height="75" viewBox="0 0 360 75">
+      <line x1="15" y1="45" x2="345" y2="45" stroke="#2C3E50" stroke-width="2.5"/>
+      <polygon points="15,45 22,41 22,49" fill="#2C3E50"/>
+      <polygon points="345,45 338,41 338,49" fill="#2C3E50"/>
+      <line x1="30" y1="38" x2="30" y2="52" stroke="#2C3E50" stroke-width="2"/><text x="30" y="68" font-size="13" text-anchor="middle">420</text>
+      <line x1="90" y1="38" x2="90" y2="52" stroke="#2C3E50" stroke-width="2"/><text x="90" y="68" font-size="13" text-anchor="middle">450</text>
+      <line x1="150" y1="38" x2="150" y2="52" stroke="#2C3E50" stroke-width="2"/><text x="150" y="68" font-size="13" text-anchor="middle">480</text>
+      <line x1="210" y1="38" x2="210" y2="52" stroke="#2C3E50" stroke-width="2"/><text x="210" y="68" font-size="13" text-anchor="middle">510</text>
+      <line x1="270" y1="38" x2="270" y2="52" stroke="#2C3E50" stroke-width="2"/>
+      <line x1="330" y1="38" x2="330" y2="52" stroke="#2C3E50" stroke-width="2"/><text x="330" y="68" font-size="13" text-anchor="middle">570</text>
+      <line x1="310" y1="10" x2="310" y2="32" stroke="#2980B9" stroke-width="3"/>
+      <polygon points="310,36 304,26 316,26" fill="#2980B9"/>
+    </svg>`,
+    options: ["530", "540", "560"],
+    answer: 2
+  });
+  // 3. Exacta P19 del PDF
+  qs.push({
+    text: "Observa los cubos ordenados en 3 grupos de 100, 4 grupos de 10 y 6 sueltos. ¿Cuántos cubos hay en total?",
+    visual: `<svg width="340" height="75" viewBox="0 0 340 75">
+      <rect x="10" y="10" width="55" height="55" fill="#85C1E9" stroke="#2874A6" stroke-width="2"/>
+      <text x="37" y="42" font-size="12" font-weight="bold" text-anchor="middle">100</text>
+      <rect x="72" y="10" width="55" height="55" fill="#85C1E9" stroke="#2874A6" stroke-width="2"/>
+      <text x="99" y="42" font-size="12" font-weight="bold" text-anchor="middle">100</text>
+      <rect x="134" y="10" width="55" height="55" fill="#85C1E9" stroke="#2874A6" stroke-width="2"/>
+      <text x="161" y="42" font-size="12" font-weight="bold" text-anchor="middle">100</text>
+      <rect x="200" y="10" width="10" height="55" fill="#85C1E9" stroke="#2874A6"/>
+      <rect x="214" y="10" width="10" height="55" fill="#85C1E9" stroke="#2874A6"/>
+      <rect x="228" y="10" width="10" height="55" fill="#85C1E9" stroke="#2874A6"/>
+      <rect x="242" y="10" width="10" height="55" fill="#85C1E9" stroke="#2874A6"/>
+      <rect x="265" y="25" width="10" height="10" fill="#85C1E9" stroke="#2874A6"/>
+      <rect x="280" y="25" width="10" height="10" fill="#85C1E9" stroke="#2874A6"/>
+      <rect x="295" y="25" width="10" height="10" fill="#85C1E9" stroke="#2874A6"/>
+      <rect x="265" y="42" width="10" height="10" fill="#85C1E9" stroke="#2874A6"/>
+      <rect x="280" y="42" width="10" height="10" fill="#85C1E9" stroke="#2874A6"/>
+      <rect x="295" y="42" width="10" height="10" fill="#85C1E9" stroke="#2874A6"/>
+    </svg>`,
+    options: ["346", "364", "643"],
+    answer: 0
+  });
+  // 4. Exacta P20 del PDF
+  qs.push({
+    text: "¿Cuántas unidades representa el dígito 8 en el número 864?",
+    options: ["8", "80", "800"],
+    answer: 2
+  });
+  // 5. Exacta P21 del PDF
+  qs.push({
+    text: "Un lápiz se vende en $250. ¿Con cuál de estas opciones podrías pagar el lápiz, sin que te den vuelto?",
+    options: [
+      "2 monedas de $100 y 1 moneda de $50.",
+      "1 moneda de $500 y 2 monedas de $10.",
+      "2 monedas de $100 y 1 moneda de $500."
+    ],
+    answer: 0
+  });
+
+  // Generar 25 variaciones adicionales de Etapa 1 para llegar a 30
+  const nums = [704, 608, 820, 409, 530, 307, 940, 205, 612, 803];
+  nums.forEach((n, idx) => {
+    const wrong1 = numToWords(Number(String(n).split('').reverse().join('')) || 109);
+    const wrong2 = numToWords(n + 10 > 999 ? n - 10 : n + 10);
+    const opts = [numToWords(n), wrong1, wrong2];
+    const correctIdx = idx % 3;
+    if (correctIdx !== 0) {
+      [opts[0], opts[correctIdx]] = [opts[correctIdx], opts[0]];
+    }
+    qs.push({
+      text: `¿Cómo se escribe con palabras el número ${n}?`,
+      options: opts,
+      answer: correctIdx
+    });
+  });
+
+  const vpItems = [
+    { num: 542, d: 5, val: "500", w1: "5", w2: "50" },
+    { num: 379, d: 7, val: "70", w1: "7", w2: "700" },
+    { num: 618, d: 8, val: "8", w1: "80", w2: "800" },
+    { num: 924, d: 9, val: "900", w1: "90", w2: "9" },
+    { num: 461, d: 6, val: "60", w1: "600", w2: "6" },
+    { num: 735, d: 7, val: "700", w1: "70", w2: "7" },
+    { num: 283, d: 8, val: "80", w1: "8", w2: "800" }
+  ];
+  vpItems.forEach((item, i) => {
+    const opts = [item.val, item.w1, item.w2];
+    const ans = (i + 1) % 3;
+    [opts[0], opts[ans]] = [opts[ans], opts[0]];
+    qs.push({
+      text: `¿Cuántas unidades representa el dígito ${item.d} en el número ${item.num}?`,
+      options: opts,
+      answer: ans
+    });
+  });
+
+  const moneyItems = [
+    { item: "cuaderno", price: 650, ok: "1 moneda de $500, 1 de $100 y 1 de $50.", w1: "6 monedas de $100 y 1 de $10.", w2: "1 moneda de $500 y 2 de $50." },
+    { item: "goma", price: 320, ok: "3 monedas de $100 y 2 monedas de $10.", w1: "2 monedas de $100 y 3 de $10.", w2: "3 monedas de $50 y 2 de $10." },
+    { item: "regla", price: 460, ok: "4 monedas de $100, 1 de $50 y 1 de $10.", w1: "4 monedas de $100 y 6 de $50.", w2: "1 moneda de $500 y 4 de $10." },
+    { item: "sacapuntas", price: 580, ok: "1 moneda de $500, 1 de $50 y 3 de $10.", w1: "5 monedas de $100 y 8 de $50.", w2: "1 moneda de $500 y 8 de $100." },
+    { item: "estuche", price: 850, ok: "1 moneda de $500, 3 de $100 y 1 de $50.", w1: "8 monedas de $100 y 5 de $50.", w2: "1 moneda de $500 y 3 de $50." },
+    { item: "pegamento", price: 730, ok: "1 moneda de $500, 2 de $100 y 3 de $10.", w1: "7 monedas de $100 y 3 de $50.", w2: "1 moneda de $500 y 3 de $100." },
+    { item: "carpeta", price: 910, ok: "1 moneda de $500, 4 de $100 y 1 de $10.", w1: "9 monedas de $100 y 1 de $50.", w2: "1 moneda de $500 y 4 de $10." },
+    { item: "tijera", price: 430, ok: "4 monedas de $100 y 3 monedas de $10.", w1: "3 monedas de $100 y 4 de $10.", w2: "4 monedas de $50 y 3 de $10." }
+  ];
+  moneyItems.forEach((m, i) => {
+    const opts = [m.ok, m.w1, m.w2];
+    const ans = i % 3;
+    [opts[0], opts[ans]] = [opts[ans], opts[0]];
+    qs.push({
+      text: `Un(a) ${m.item} cuesta $${m.price}. ¿Con cuál opción pagas exacto sin recibir vuelto?`,
+      options: opts,
+      answer: ans
+    });
+  });
+
+  return qs.slice(0, 30);
+}
+
+function buildStage2Questions() {
+  // Etapa 2: Sustracción (P3), Problemas de dinero (P4, P7), Multiplicación (P5, P22), División (P6, P23)
+  const qs = [];
+  // 1. Exacta P3 del PDF (500 - 68 = 432)
+  qs.push({
+    text: "Resuelve la siguiente resta: 500 − 68 =",
+    type: "input",
+    correctValue: "432"
+  });
+  // 2. Exacta P4 del PDF (750 - 470 - 190 = 90)
+  qs.push({
+    text: "Camilo tenía $750. Gastó $470 el sábado y $190 el domingo. ¿Cuánto dinero le quedó?",
+    options: ["$90", "$190", "$660"],
+    answer: 0
+  });
+  // 3. Exacta P5 del PDF (7 * 9 = 63)
+  qs.push({
+    text: "Resuelve la multiplicación: 7 • 9 =",
+    type: "input",
+    correctValue: "63"
+  });
+  // 4. Exacta P6 del PDF (18 : 3)
+  qs.push({
+    text: "¿En qué imagen se representa correctamente la división 18 : 3?",
+    options: [
+      "2 grupos con 9 círculos cada uno.",
+      "3 grupos desiguales (9, 6 y 3 círculos).",
+      "3 grupos iguales con 6 círculos cada uno."
+    ],
+    answer: 2
+  });
+  // 5. Exacta P7 del PDF (340 - 180 = 160)
+  qs.push({
+    text: "Una zanahoria vale $180 y un plátano vale $340. ¿Cuánto más caro es el plátano que la zanahoria?",
+    options: ["$160", "$260", "$520"],
+    answer: 0
+  });
+  // 6. Exacta P22 del PDF (10 * 6 = 60)
+  qs.push({
+    text: "Un álbum tiene 10 páginas y en cada página se deben pegar 6 láminas. ¿Con cuántas láminas se completa el álbum?",
+    options: ["60", "50", "16"],
+    answer: 0
+  });
+  // 7. Exacta P23 del PDF (21 : 3 = 7)
+  qs.push({
+    text: "En un paseo de curso participan 21 estudiantes organizados en grupos de 3 personas. Cada grupo va acompañado de un adulto. ¿Cuántos adultos van en total al paseo?",
+    options: ["6", "7", "24"],
+    answer: 1
+  });
+
+  // 23 ejercicios adicionales de operaciones y problemas
+  const mults = [
+    [6, 8, "48"], [8, 7, "56"], [9, 6, "54"], [4, 9, "36"], [7, 7, "49"],
+    [8, 9, "72"], [6, 7, "42"], [9, 9, "81"]
+  ];
+  mults.forEach(([a, b, res]) => {
+    qs.push({
+      text: `Resuelve la multiplicación: ${a} • ${b} =`,
+      type: "input",
+      correctValue: res
+    });
+  });
+
+  const subs = [
+    [400, 75, "325"], [600, 84, "516"], [300, 46, "254"], [700, 59, "641"], [800, 125, "675"]
+  ];
+  subs.forEach(([a, b, res]) => {
+    qs.push({
+      text: `Calcula el resultado de: ${a} − ${b} =`,
+      type: "input",
+      correctValue: res
+    });
+  });
+
+  const probs = [
+    { t: "Un cuaderno vale $520 y un lápiz vale $280. ¿Cuánto más caro es el cuaderno que el lápiz?", opts: ["$240", "$340", "$800"], a: 0 },
+    { t: "Sofía tenía $900. Gastó $350 en colación y $250 en un jugo. ¿Cuánto dinero le quedó?", opts: ["$600", "$300", "$400"], a: 1 },
+    { t: "Una caja tiene 8 filas con 5 chocolates en cada fila. ¿Cuántos chocolates hay en total?", opts: ["13", "35", "40"], a: 2 },
+    { t: "Se reparten 24 galletas en 4 platos en partes iguales. ¿Cuántas galletas quedan en cada plato?", opts: ["6", "5", "8"], a: 0 },
+    { t: "Un paquete trae 7 lápices. ¿Cuántos lápices hay en 5 paquetes iguales?", opts: ["12", "35", "30"], a: 1 },
+    { t: "Hay 32 estudiantes y se forman equipos de 4 integrantes. ¿Cuántos equipos se forman?", opts: ["7", "9", "8"], a: 2 },
+    { t: "Una manzana cuesta $230 y una pera $410. ¿Cuál es la diferencia de precio entre ambas frutas?", opts: ["$180", "$220", "$640"], a: 0 },
+    { t: "Matías tenía $850, compró un sticker en $380 y una goma en $170. ¿Cuánto dinero le sobró?", opts: ["$400", "$300", "$550"], a: 1 },
+    { t: "En una sala hay 9 mesas y en cada mesa se sientan 4 niños. ¿Cuántos niños hay en total?", opts: ["13", "32", "36"], a: 2 },
+    { t: "Se reparten 27 libros en 3 estantes con igual cantidad. ¿Cuántos libros van en cada estante?", opts: ["9", "8", "7"], a: 0 }
+  ];
+  probs.forEach(p => qs.push({ text: p.t, options: p.opts, answer: p.a }));
+
+  return qs.slice(0, 30);
+}
+
+function buildStage3Questions() {
+  // Etapa 3: Fracciones (P8, P24), Patrones numéricos (P9, P25), Balanzas / Ecuaciones (P10)
+  const qs = [];
+  // 1. Exacta P8 del PDF (Triángulo dividido en 4 partes, 1 pintada = 1/4)
+  qs.push({
+    text: "Observa el triángulo dividido en 4 partes iguales con 1 parte pintada de gris. ¿Qué fracción representa la parte pintada?",
+    visual: `<svg width="140" height="120" viewBox="0 0 140 120">
+      <polygon points="70,10 15,110 125,110" fill="#fff" stroke="#2C3E50" stroke-width="2.5"/>
+      <polygon points="42.5,60 97.5,60 70,110" fill="#BDC3C7" stroke="#2C3E50" stroke-width="2"/>
+    </svg>`,
+    options: ["1/4", "1/3", "3/4"],
+    answer: 0
+  });
+  // 2. Exacta P9 del PDF (Secuencia 1, 5, 9, 13, 17... -> Se suma 4)
+  qs.push({
+    text: "En una tabla numérica se pintó la secuencia: 1, 5, 9, 13, 17, 21, 25... ¿Cuál es el patrón de formación?",
+    options: [
+      "Se suma 3 al número anterior.",
+      "Se suma 4 al número anterior.",
+      "Se suma 5 al número anterior."
+    ],
+    answer: 1
+  });
+  // 3. Exacta P10 del PDF (Balanza: 3kg + 3kg = 2kg + pirámide -> 4kg)
+  qs.push({
+    text: "Observa la balanza en equilibrio: en el platillo izquierdo hay dos esferas de 3 kg cada una, y en el derecho hay un cubo de 2 kg y una pirámide. ¿De cuántos kg es la pirámide?",
+    visual: `<svg width="280" height="110" viewBox="0 0 280 110">
+      <polygon points="120,100 160,100 140,45" fill="#BDC3C7" stroke="#2C3E50" stroke-width="2"/>
+      <line x1="50" y1="50" x2="230" y2="50" stroke="#2C3E50" stroke-width="4"/>
+      <rect x="20" y="45" width="75" height="8" fill="#7F8C8D"/>
+      <rect x="185" y="45" width="75" height="8" fill="#7F8C8D"/>
+      <circle cx="40" cy="30" r="15" fill="#AED6F1" stroke="#2C3E50"/><text x="40" y="34" font-size="10" font-weight="bold" text-anchor="middle">3 kg</text>
+      <circle cx="75" cy="30" r="15" fill="#AED6F1" stroke="#2C3E50"/><text x="75" y="34" font-size="10" font-weight="bold" text-anchor="middle">3 kg</text>
+      <rect x="192" y="18" width="26" height="26" fill="#AED6F1" stroke="#2C3E50"/><text x="205" y="35" font-size="10" font-weight="bold" text-anchor="middle">2 kg</text>
+      <polygon points="225,44 252,44 238,16" fill="#AED6F1" stroke="#2C3E50"/><text x="238" y="39" font-size="10" font-weight="bold" text-anchor="middle">?</text>
+    </svg>`,
+    options: ["1", "4", "8"],
+    answer: 1
+  });
+  // 4. Exacta P24 del PDF (Fracciones 1/4, 3/4, 2/4 -> Mayor es 3/4)
+  qs.push({
+    text: "Observa las siguientes fracciones: 1/4, 3/4 y 2/4. ¿Cuál es la fracción mayor?",
+    options: ["1/4", "3/4", "2/4"],
+    answer: 1
+  });
+  // 5. Exacta P25 del PDF (Secuencia empieza en 5 y suma 3: 5, 8, 11, 14, 17, 20 -> sigue 23)
+  qs.push({
+    text: "Una secuencia empieza en 5 y se completa sumando 3 a cada término: 5, 8, 11, 14, 17, 20. ¿Qué número sigue después del 20?",
+    options: ["22", "23", "25"],
+    answer: 1
+  });
+
+  // 25 variaciones de fracciones, patrones y balanzas
+  const extras = [
+    { t: "Una pizza se corta en 4 trozos iguales y te comes 3 trozos. ¿Qué fracción de la pizza comiste?", opts: ["3/4", "1/4", "4/3"], a: 0 },
+    { t: "Un chocolate tiene 3 partes iguales y se pintan 2 partes. ¿Qué fracción está pintada?", opts: ["1/3", "2/3", "3/2"], a: 1 },
+    { t: "¿Cuál de estas fracciones es menor: 2/3 o 1/3?", opts: ["2/3", "Son iguales", "1/3"], a: 2 },
+    { t: "Un círculo está dividido en 2 mitades iguales y 1 mitad está pintada. ¿Qué fracción representa?", opts: ["1/2", "2/1", "1/4"], a: 0 },
+    { t: "Observa la secuencia: 2, 7, 12, 17, 22... ¿Cuál es el patrón de formación?", opts: ["Se suma 4", "Se suma 5", "Se suma 6"], a: 1 },
+    { t: "Observa la secuencia: 40, 36, 32, 28, 24... ¿Qué número sigue?", opts: ["22", "21", "20"], a: 2 },
+    { t: "En una balanza en equilibrio: izquierda = 5 kg + 5 kg; derecha = 4 kg + caja. ¿Cuánto pesa la caja?", opts: ["6 kg", "5 kg", "14 kg"], a: 0 },
+    { t: "En una balanza en equilibrio: izquierda = 4 kg + 4 kg; derecha = 3 kg + bolsa. ¿Cuánto pesa la bolsa?", opts: ["4 kg", "5 kg", "11 kg"], a: 1 },
+    { t: "La secuencia empieza en 10 y suma 6 cada vez: 10, 16, 22, 28... ¿Qué número viene después?", opts: ["32", "33", "34"], a: 2 },
+    { t: "Observa las fracciones: 1/2, 1/4, 1/3. ¿Cuál representa la mitad de un entero?", opts: ["1/2", "1/4", "1/3"], a: 0 },
+    { t: "Una barra se divide en 4 partes iguales y quedan 2 partes sin pintar. ¿Qué fracción queda sin pintar?", opts: ["1/4", "2/4", "3/4"], a: 1 },
+    { t: "En una secuencia se resta 3 cada vez: 30, 27, 24, 21... ¿Qué número sigue?", opts: ["19", "17", "18"], a: 2 },
+    { t: "Balanza equilibrada: izquierda = 6 kg + 2 kg; derecha = 5 kg + esfera. ¿Cuánto pesa la esfera?", opts: ["3 kg", "4 kg", "13 kg"], a: 0 },
+    { t: "¿Cuál es el patrón de la secuencia: 3, 9, 15, 21, 27?", opts: ["Sumar 5", "Sumar 6", "Sumar 7"], a: 1 },
+    { t: "Si un pastel se divide en 3 partes iguales y se reparten todas, ¿qué fracción representa el pastel entero?", opts: ["1/3", "2/3", "3/3"], a: 2 },
+    { t: "Balanza equilibrada: izquierda = 10 kg; derecha = 3 kg + 3 kg + cubo. ¿Cuánto pesa el cubo?", opts: ["4 kg", "6 kg", "7 kg"], a: 0 },
+    { t: "La secuencia comienza en 4 y suma 4: 4, 8, 12, 16, 20... ¿Cuál es el siguiente término?", opts: ["22", "24", "25"], a: 1 },
+    { t: "Compara 2/4 y 3/4. ¿Cuál de las dos fracciones es menor?", opts: ["3/4", "Son iguales", "2/4"], a: 2 },
+    { t: "Balanza equilibrada: izquierda = 7 kg + 3 kg; derecha = 2 kg + saco. ¿Cuánto pesa el saco?", opts: ["8 kg", "5 kg", "12 kg"], a: 0 },
+    { t: "Observa la secuencia: 50, 45, 40, 35... ¿Cuál es el patrón?", opts: ["Sumar 5", "Restar 5", "Restar 10"], a: 1 },
+    { t: "Un cuadrado se divide en 4 triángulos iguales y se pintan 3. ¿Qué fracción está pintada?", opts: ["1/4", "2/4", "3/4"], a: 2 },
+    { t: "La secuencia empieza en 7 y suma 3: 7, 10, 13, 16... ¿Qué número sigue?", opts: ["19", "18", "20"], a: 0 },
+    { t: "Balanza equilibrada: izquierda = 5 kg + 4 kg; derecha = 6 kg + piedra. ¿Cuánto pesa la piedra?", opts: ["2 kg", "3 kg", "15 kg"], a: 1 },
+    { t: "Ordena de menor a mayor: 3/4, 1/4, 2/4.", opts: ["3/4, 2/4, 1/4", "2/4, 1/4, 3/4", "1/4, 2/4, 3/4"], a: 2 },
+    { t: "En una secuencia se suma 7: 2, 9, 16, 23... ¿Qué número sigue después del 23?", opts: ["30", "29", "31"], a: 0 }
+  ];
+  extras.forEach(e => qs.push({ text: e.t, options: e.opts, answer: e.a }));
+
+  return qs.slice(0, 30);
+}
+
+function buildStage4Questions() {
+  // Etapa 4: Coordenadas (P11), Redes 3D (P12), Transformaciones isométricas (P13, P27), Vértices 3D (P26), Ángulos (P28)
+  const qs = [];
+  // 1. Exacta P11 del PDF (Puente en D3)
+  qs.push({
+    text: "En el mapa cuadriculado de un río, el puente se ubica en la columna D y fila 3. ¿En qué coordenadas está el puente?",
+    visual: `<svg width="200" height="160" viewBox="0 0 200 160">
+      <rect x="35" y="10" width="150" height="120" fill="#FEF9E7" stroke="#2C3E50"/>
+      <line x1="65" y1="10" x2="65" y2="130" stroke="#BDC3C7"/><line x1="95" y1="10" x2="95" y2="130" stroke="#BDC3C7"/>
+      <line x1="125" y1="10" x2="125" y2="130" stroke="#BDC3C7"/><line x1="155" y1="10" x2="155" y2="130" stroke="#BDC3C7"/>
+      <line x1="35" y1="40" x2="185" y2="40" stroke="#BDC3C7"/><line x1="35" y1="70" x2="185" y2="70" stroke="#BDC3C7"/>
+      <line x1="35" y1="100" x2="185" y2="100" stroke="#BDC3C7"/>
+      <path d="M110,10 Q140,40 140,70 T175,130" stroke="#5DADE2" stroke-width="8" fill="none"/>
+      <rect x="128" y="48" width="24" height="14" fill="#8E44AD" rx="2"/>
+      <text x="20" y="30" font-size="12" font-weight="bold">4</text>
+      <text x="20" y="60" font-size="12" font-weight="bold">3</text>
+      <text x="20" y="90" font-size="12" font-weight="bold">2</text>
+      <text x="20" y="120" font-size="12" font-weight="bold">1</text>
+      <text x="50" y="148" font-size="12" font-weight="bold">A</text>
+      <text x="80" y="148" font-size="12" font-weight="bold">B</text>
+      <text x="110" y="148" font-size="12" font-weight="bold">C</text>
+      <text x="140" y="148" font-size="12" font-weight="bold">D</text>
+      <text x="170" y="148" font-size="12" font-weight="bold">E</text>
+    </svg>`,
+    options: ["D2", "B3", "D3"],
+    answer: 2
+  });
+  // 2. Exacta P12 del PDF (Red con base cuadrada y 4 triángulos -> Pirámide de base cuadrada)
+  qs.push({
+    text: "Observa la red de una figura 3D formada por un cuadrado al centro y 4 triángulos a sus lados. ¿Qué figura 3D se puede armar con esta red?",
+    visual: `<svg width="130" height="130" viewBox="0 0 130 130">
+      <rect x="50" y="50" width="30" height="30" fill="#85C1E9" stroke="#2C3E50" stroke-width="1.5"/>
+      <polygon points="50,50 80,50 65,12" fill="#85C1E9" stroke="#2C3E50" stroke-width="1.5"/>
+      <polygon points="50,80 80,80 65,118" fill="#85C1E9" stroke="#2C3E50" stroke-width="1.5"/>
+      <polygon points="50,50 50,80 12,65" fill="#85C1E9" stroke="#2C3E50" stroke-width="1.5"/>
+      <polygon points="80,50 80,80 118,65" fill="#85C1E9" stroke="#2C3E50" stroke-width="1.5"/>
+    </svg>`,
+    options: [
+      "Pirámide de base triangular.",
+      "Cono.",
+      "Pirámide de base cuadrada."
+    ],
+    answer: 2
+  });
+  // 3. Exacta P13 del PDF (Cuadro con veleros repetidos sin girar ni voltear -> Traslación)
+  qs.push({
+    text: "En un cuadro se repite exactamente el mismo velero en distintas posiciones (arriba, al medio y abajo) mirando hacia el mismo lado y del mismo tamaño. ¿Qué transformación se aplicó?",
+    options: ["Traslación.", "Reflexión.", "Rotación."],
+    answer: 0
+  });
+  // 4. Exacta P26 del PDF (Paralelepípedo tiene 8 vértices)
+  qs.push({
+    text: "Observa el paralelepípedo (caja rectangular). ¿Cuántos vértices tiene en total esta figura 3D?",
+    visual: `<svg width="150" height="100" viewBox="0 0 150 100">
+      <rect x="20" y="35" width="80" height="50" fill="#85C1E9" fill-opacity="0.7" stroke="#2C3E50" stroke-width="2"/>
+      <polygon points="20,35 45,15 125,15 100,35" fill="#5DADE2" fill-opacity="0.7" stroke="#2C3E50" stroke-width="2"/>
+      <polygon points="100,35 125,15 125,65 100,85" fill="#3498DB" fill-opacity="0.7" stroke="#2C3E50" stroke-width="2"/>
+    </svg>`,
+    type: "input",
+    correctValue: "8"
+  });
+  // 5. Exacta P27 del PDF (Rotación de un pajarito)
+  qs.push({
+    text: "Una persona hizo un dibujo a partir de la rotación (giro) de un pajarito sin voltearlo como espejo ni dejarlo igual. ¿Cuál dibujo corresponde a una rotación?",
+    options: [
+      "Dos pajaritos mirando exactamente hacia la misma dirección.",
+      "Dos pajaritos mirándose frente a frente (efecto espejo).",
+      "Un pajarito inclinado/girado hacia arriba respecto al otro."
+    ],
+    answer: 2
+  });
+  // 6. Exacta P28 del PDF (Ángulo de 90°)
+  qs.push({
+    text: "Un personaje de videojuego abre su boca aproximadamente en un ángulo recto de 90° (como la esquina de un cuadrado) para comer una moneda. ¿Cómo se ve ese ángulo?",
+    options: [
+      "Una abertura muy pequeña y cerrada (menor a 90°).",
+      "Una abertura en forma de esquina perfecta (90°).",
+      "Una abertura muy ancha y abierta (mayor a 90°)."
+    ],
+    answer: 1
+  });
+
+  // 24 ejercicios adicionales de geometría, mapas, redes 3D, transformaciones y ángulos
+  const geoExtras = [
+    { t: "Si en un mapa te mueves desde A2 dos casillas a la derecha, ¿a qué coordenada llegas?", opts: ["C2", "A4", "B3"], a: 0 },
+    { t: "¿Cuántas caras cuadradas tiene un cubo?", opts: ["4", "6", "8"], a: 1 },
+    { t: "¿Cuántos vértices tiene una pirámide de base cuadrada?", opts: ["4", "6", "5"], a: 2 },
+    { t: "¿Cuántas aristas tiene un cubo?", opts: ["12", "8", "6"], a: 0 },
+    { t: "Cuando te miras en un espejo, la imagen invertida corresponde a una:", opts: ["Traslación", "Reflexión", "Rotación"], a: 1 },
+    { t: "El movimiento de las agujas de un reloj es un ejemplo de:", opts: ["Traslación", "Reflexión", "Rotación"], a: 2 },
+    { t: "Deslizar un libro en línea recta sobre la mesa sin girarlo es una:", opts: ["Traslación", "Rotación", "Reflexión"], a: 0 },
+    { t: "¿Qué figura 3D se arma con una red formada por 6 cuadrados iguales?", opts: ["Pirámide", "Cubo", "Cilindro"], a: 1 },
+    { t: "¿Qué figura 3D tiene 2 caras basales circulares y una superficie curva?", opts: ["Cono", "Esfera", "Cilindro"], a: 2 },
+    { t: "Un ángulo que mide exactamente 90° se llama:", opts: ["Ángulo recto", "Ángulo agudo", "Ángulo obtuso"], a: 0 },
+    { t: "Un ángulo de 45° es:", opts: ["Mayor que 90°", "Menor que 90°", "Igual a 90°"], a: 1 },
+    { t: "¿Cuántos vértices tiene una pirámide de base triangular?", opts: ["3", "5", "4"], a: 2 },
+    { t: "En una cuadrícula, ¿qué objeto está en B4 si B es la 2ª columna y 4 es la 4ª fila?", opts: ["El de columna B, fila 4", "El de columna D, fila 2", "El de columna B, fila 2"], a: 0 },
+    { t: "¿Cuál de estas figuras 3D NO tiene vértices?", opts: ["Cubo", "Esfera", "Pirámide"], a: 1 },
+    { t: "¿Cuántas caras triangulares tiene una pirámide de base cuadrada?", opts: ["3", "5", "4"], a: 2 },
+    { t: "Si una red tiene 2 triángulos y 3 rectángulos, ¿qué figura 3D forma?", opts: ["Prisma triangular", "Cubo", "Cono"], a: 0 },
+    { t: "La esquina de una puerta o de un cuaderno forma un ángulo de:", opts: ["45°", "90°", "180°"], a: 1 },
+    { t: "¿Cuántos vértices tiene un prisma triangular?", opts: ["5", "8", "6"], a: 2 },
+    { t: "Si giras una flecha un cuarto de vuelta hacia la derecha, aplicaste una:", opts: ["Rotación", "Traslación", "Reflexión"], a: 0 },
+    { t: "En un mapa, si el tesoro está en E1 y subes 3 filas, llegas a:", opts: ["E3", "E4", "B1"], a: 1 },
+    { t: "¿Qué figura 3D tiene 1 vértice (cúspide) y 1 cara basal circular?", opts: ["Cilindro", "Esfera", "Cono"], a: 2 },
+    { t: "¿Cuántas aristas tiene una pirámide de base cuadrada?", opts: ["8", "5", "6"], a: 0 },
+    { t: "Doblar una hoja por la mitad para recortar un corazón simétrico usa la:", opts: ["Rotación", "Reflexión", "Traslación"], a: 1 },
+    { t: "Un ángulo de 120° es:", opts: ["Menor que 90°", "Igual a 90°", "Mayor que 90°"], a: 2 }
+  ];
+  geoExtras.forEach(g => qs.push({ text: g.t, options: g.opts, answer: g.a }));
+
+  return qs.slice(0, 30);
+}
+
+function buildStage5Questions() {
+  // Etapa 5: Calendario (P14), Relojes (P15, P29), Perímetro (P16), Masa/Balanza (P30), Gráficos y Pictogramas (P17, P18, P31)
+  const qs = [];
+  // 1. Exacta P14 del PDF (Calendario octubre: sábados 3, 10, 17, 24, 31 -> 5 días)
+  qs.push({
+    text: "En el calendario de octubre, los sábados caen los días 3, 10, 17, 24 y 31. Cami hizo deporte todos los sábados de octubre. ¿Cuántos días hizo deporte?",
+    options: ["4", "5", "6"],
+    answer: 1
+  });
+  // 2. Exacta P15 del PDF ("un cuarto para las cuatro" = 3:45)
+  qs.push({
+    text: "¿Cuál de estos relojes marca 'un cuarto para las cuatro'?",
+    options: [
+      "El horario en el 3 y el minutero en el 6 (3:30).",
+      "El horario cerca del 4 y el minutero en el 9 (3:45).",
+      "El horario en el 4 y el minutero en el 3 (4:15)."
+    ],
+    answer: 1
+  });
+  // 3. Exacta P16 del PDF (Perímetro mantel 3m x 2m -> 10m -> 10 horas)
+  qs.push({
+    text: "Dani bordó con hilo el perímetro de un mantel rectangular de 3 m de largo y 2 m de ancho. Si demoró 1 hora en cada metro, ¿cuántas horas tardó en total?",
+    visual: `<svg width="200" height="110" viewBox="0 0 200 110">
+      <rect x="35" y="25" width="120" height="65" fill="#AED6F1" stroke="#2C3E50" stroke-width="2"/>
+      <text x="95" y="18" font-size="13" font-weight="bold" text-anchor="middle">3 m</text>
+      <text x="172" y="62" font-size="13" font-weight="bold" text-anchor="middle">2 m</text>
+    </svg>`,
+    options: ["5", "10", "12"],
+    answer: 1
+  });
+  // 4. Exacta P17 del PDF (Diagrama de puntos: 1min=3, 2min=1, 3min=4, 4min=2)
+  qs.push({
+    text: "En una carrera: 3 jugadores demoraron 1 min, 1 jugador demoró 2 min, 4 jugadores demoraron 3 min y 2 jugadores demoraron 4 min. ¿Cuántos puntos van sobre el número 3 en el diagrama?",
+    options: ["1 punto", "3 puntos", "4 puntos"],
+    answer: 2
+  });
+  // 5. Exacta P18 del PDF (Gráfico actividades: Caminar = 18)
+  qs.push({
+    text: "En un gráfico de barras sobre actividades al aire libre: Caminar llega al 18, Patinar al 12, Jugar a la pelota al 16 y Andar en bicicleta al 20. ¿Cuántas personas eligieron caminar?",
+    options: ["9", "18", "20"],
+    answer: 1
+  });
+  // 6. Exacta P29 del PDF (Reloj digital 02:05)
+  qs.push({
+    text: "Observa el reloj digital: [ 02:05 ]. ¿Qué hora marca este reloj?",
+    options: [
+      "Las dos con cinco minutos.",
+      "Las cinco con dos minutos.",
+      "Cinco minutos para las dos."
+    ],
+    answer: 0
+  });
+  // 7. Exacta P30 del PDF (Balanza manzana entre 0 y 200g -> 100g)
+  qs.push({
+    text: "Una persona puso una manzana en una balanza circular donde la aguja apunta justo a la mitad entre 0 g y 200 g. ¿Cuántos gramos marcó la balanza?",
+    visual: `<svg width="130" height="130" viewBox="0 0 130 130">
+      <circle cx="65" cy="65" r="52" fill="#fff" stroke="#3498DB" stroke-width="5"/>
+      <text x="65" y="25" font-size="11" font-weight="bold" text-anchor="middle">0 g</text>
+      <text x="103" y="68" font-size="11" font-weight="bold" text-anchor="middle">200 g</text>
+      <text x="65" y="110" font-size="11" font-weight="bold" text-anchor="middle">500 g</text>
+      <text x="27" y="68" font-size="11" font-weight="bold" text-anchor="middle">800 g</text>
+      <line x1="65" y1="65" x2="92" y2="38" stroke="#2C3E50" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="65" cy="65" r="5" fill="#2C3E50"/>
+    </svg>`,
+    options: ["50", "100", "200"],
+    answer: 1
+  });
+  // 8. Exacta P31 del PDF (Pictograma: Plátano 4 círculos, Manzana 2, Naranja 3 -> 9 círculos x 4 = 36)
+  qs.push({
+    text: "En un pictograma cada círculo equivale a 4 estudiantes. Plátano tiene 4 círculos, Manzana tiene 2 círculos y Naranja tiene 3 círculos. ¿Cuántos estudiantes respondieron en total?",
+    options: ["9", "10", "36"],
+    answer: 2
+  });
+
+  // 22 ejercicios adicionales de medición, tiempo y datos
+  const measExtras = [
+    { t: "¿Cuál es el perímetro de un cuadrado cuyo lado mide 5 cm?", opts: ["20 cm", "10 cm", "25 cm"], a: 0 },
+    { t: "Un rectángulo mide 4 m de largo y 3 m de ancho. ¿Cuánto mide su perímetro?", opts: ["7 m", "14 m", "12 m"], a: 1 },
+    { t: "El reloj digital marca [ 07:15 ]. ¿Qué hora es?", opts: ["Siete y media", "Un cuarto para las siete", "Siete y cuarto (siete con quince minutos)"], a: 2 },
+    { t: "¿Cuántos minutos hay en media hora?", opts: ["30 minutos", "15 minutos", "60 minutos"], a: 0 },
+    { t: "Si una película empieza a las 16:00 y dura 1 hora y media, ¿a qué hora termina?", opts: ["17:00", "17:30", "18:00"], a: 1 },
+    { t: "Un triángulo equilátero tiene 3 lados iguales de 6 cm cada uno. ¿Cuál es su perímetro?", opts: ["12 cm", "9 cm", "18 cm"], a: 2 },
+    { t: "En un pictograma cada estrella vale 5 votos. Si el color azul tiene 6 estrellas, ¿cuántos votos obtuvo?", opts: ["30 votos", "11 votos", "25 votos"], a: 0 },
+    { t: "En un gráfico de barras: Perro = 15, Gato = 12, Hámster = 8. ¿Cuántos estudiantes más prefieren Perro que Hámster?", opts: ["23", "7", "3"], a: 1 },
+    { t: "¿Cuántos gramos hay en 1 kilogramo (1 kg)?", opts: ["100 g", "500 g", "1.000 g"], a: 2 },
+    { t: "Una bolsa de arroz pesa 500 g. ¿Cuántas bolsas se necesitan para tener 1 kg?", opts: ["2 bolsas", "5 bolsas", "10 bolsas"], a: 0 },
+    { t: "¿Cuántos días tiene una semana completa?", opts: ["5 días", "7 días", "30 días"], a: 1 },
+    { t: "Si hoy es miércoles 10 de mayo, ¿qué fecha será el próximo miércoles?", opts: ["16 de mayo", "18 de mayo", "17 de mayo"], a: 2 },
+    { t: "El reloj marca [ 09:45 ]. ¿Cómo se lee esta hora?", opts: ["Un cuarto para las diez", "Nueve y cuarto", "Un cuarto para las nueve"], a: 0 },
+    { t: "El perímetro de una cancha rectangular de 10 m de largo y 5 m de ancho es:", opts: ["15 m", "30 m", "50 m"], a: 1 },
+    { t: "En un diagrama de puntos hay 4 puntos en el 1, 2 puntos en el 2 y 5 puntos en el 3. ¿Cuántos datos hay en total?", opts: ["6", "9", "11"], a: 2 },
+    { t: "En un pictograma cada libro dibujado representa 3 libros leídos. Si Ana tiene 5 dibujos, ¿cuántos libros leyó?", opts: ["15 libros", "8 libros", "12 libros"], a: 0 },
+    { t: "¿Cuántos meses tiene 1 año?", opts: ["10 meses", "12 meses", "24 meses"], a: 1 },
+    { t: "Una sandía pesa 2 kg y un melón pesa 1 kg. ¿Cuántos gramos pesan juntos?", opts: ["300 g", "2.100 g", "3.000 g"], a: 2 },
+    { t: "Un jardín cuadrado tiene un perímetro de 24 m. ¿Cuánto mide cada lado del jardín?", opts: ["6 m", "8 m", "4 m"], a: 0 },
+    { t: "El reloj marca [ 05:30 ]. ¿Qué hora indica?", opts: ["Cinco y cuarto", "Cinco y media", "Seis y media"], a: 1 },
+    { t: "Según la encuesta: Fútbol = 20, Básquetbol = 14, Tenis = 6. ¿Cuántas personas participaron en total?", opts: ["34", "30", "40"], a: 2 },
+    { t: "En un pictograma cada manzana = 4 niños. Si hay 3 manzanas y media (3,5) o 7 manzanas, ¿cuánto son 7 manzanas?", opts: ["28 niños", "11 niños", "21 niños"], a: 0 }
+  ];
+  measExtras.forEach(m => qs.push({ text: m.t, options: m.opts, answer: m.a }));
+
+  return qs.slice(0, 30);
+}
+
+const STAGES_DATA = [
+  { id: 1, name: "Etapa 1: Números y Valor Posicional", short: "1. Números", questions: buildStage1Questions() },
+  { id: 2, name: "Etapa 2: Operaciones y Problemas", short: "2. Operaciones", questions: buildStage2Questions() },
+  { id: 3, name: "Etapa 3: Fracciones, Patrones y Balanzas", short: "3. Patrones", questions: buildStage3Questions() },
+  { id: 4, name: "Etapa 4: Geometría, Mapas y Ángulos", short: "4. Geometría", questions: buildStage4Questions() },
+  { id: 5, name: "Etapa 5: Tiempo, Perímetro y Datos", short: "5. Medición/Datos", questions: buildStage5Questions() }
+];
+
+// ================= ESTADO DEL JUEGO =================
+let state = {
+  studentName: "",
+  studentGrade: "",
+  currentStageIdx: 0, // 0..4
+  boardPos: 0, // 0..30
+  completedCount: 0, // 0..30 (garantiza 30 ejercicios por etapa)
+  correctCount: 0,
+  stageScore: 0,
+  isRolling: false,
+  currentCellType: "normal",
+  stageResults: [] // { stageName, correct, score, grade }
+};
+
+// Configuración de las 30 casillas del tablero de la Oca
+const SPECIAL_OCA = [5, 9, 14, 18, 23, 27];
+const SPECIAL_BRIDGE = [6, 12];
+const SPECIAL_STAR = [10, 20, 25];
+
+function getCellType(num) {
+  if (num === 30) return "goal";
+  if (SPECIAL_OCA.includes(num)) return "oca";
+  if (SPECIAL_BRIDGE.includes(num)) return "bridge";
+  if (SPECIAL_STAR.includes(num)) return "star";
+  return "normal";
+}
+
+// Escala de notas chilena (1.0 a 7.0 con 60% de exigencia para el 4.0)
+function calculateChileanGrade(correct, total = 30) {
+  const passScore = total * 0.6; // 18 puntos = 4.0
+  let grade = 1.0;
+  if (correct < passScore) {
+    grade = 1.0 + 3.0 * (correct / passScore);
+  } else {
+    grade = 4.0 + 3.0 * ((correct - passScore) / (total - passScore));
+  }
+  return Math.min(7.0, Math.max(1.0, grade)).toFixed(1);
+}
+
+// ================= INICIO Y RENDERIZADO =================
+function startGame() {
+  const nameInput = document.getElementById('student-name').value.trim();
+  if (!nameInput) {
+    alert("Por favor, escribe tu nombre y apellido antes de comenzar.");
+    document.getElementById('student-name').focus();
+    return;
+  }
+  state.studentName = nameInput;
+  state.studentGrade = document.getElementById('student-grade').value;
+  const chosenStage = parseInt(document.getElementById('start-stage-select').value, 10) || 0;
+  state.currentStageIdx = chosenStage;
+  state.stageResults = [];
+
+  document.getElementById('hud-name').innerText = state.studentName;
+  initStage(chosenStage);
+  showScreen('screen-game');
+  sfx.stageWin();
+}
+
+function showScreen(screenId) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(screenId).classList.add('active');
+}
+
+function initStage(idx) {
+  state.currentStageIdx = idx;
+  state.boardPos = 0;
+  state.completedCount = 0;
+  state.correctCount = 0;
+  state.stageScore = 0;
+  state.isRolling = false;
+
+  renderStagesBar();
+  renderBoard();
+  updateHUD();
+  document.getElementById('btn-roll').disabled = false;
+  document.getElementById('dice-display').innerText = "🎲";
+}
+
+function switchStage(idx) {
+  if (idx === state.currentStageIdx) return;
+  if (state.completedCount > 0 && state.completedCount < 30) {
+    const ok = confirm(`Llevas ${state.completedCount} de 30 ejercicios en la etapa actual. ¿Deseas cambiar a la ${STAGES_DATA[idx].name}?`);
+    if (!ok) return;
+  }
+  initStage(idx);
+  sfx.step();
+}
+
+function renderStagesBar() {
+  const bar = document.getElementById('stages-bar');
+  bar.innerHTML = "";
+  STAGES_DATA.forEach((st, i) => {
+    const div = document.createElement('div');
+    div.className = "stage-pill";
+    const savedRes = state.stageResults.find(r => r.stageIdx === i);
+    if (savedRes) div.classList.add('done');
+    if (i === state.currentStageIdx) div.classList.add('active');
+    const gradeInfo = savedRes ? ` (Nota: ${savedRes.grade})` : "";
+    div.innerText = st.short + gradeInfo;
+    div.title = `Haz clic para trabajar en ${st.name}`;
+    div.onclick = () => switchStage(i);
+    bar.appendChild(div);
+  });
+}
+
+function renderBoard() {
+  const grid = document.getElementById('board-grid');
+  grid.innerHTML = "";
+  document.getElementById('board-stage-title').innerText = STAGES_DATA[state.currentStageIdx].name;
+
+  for (let i = 1; i <= 30; i++) {
+    const type = getCellType(i);
+    const cell = document.createElement('div');
+    cell.className = `cell type-${type}`;
+    cell.id = `cell-${i}`;
+
+    if (i <= state.completedCount) {
+      cell.classList.add('completed');
+    }
+    if (i === state.boardPos) {
+      cell.classList.add('current');
+    }
+
+    let icon = "📘";
+    let tag = `Ej. ${i}`;
+    if (type === "oca") { icon = "🦆"; tag = "OCA +5"; }
+    else if (type === "bridge") { icon = "🌉"; tag = "PUENTE"; }
+    else if (type === "star") { icon = "⭐"; tag = "ESTRELLA"; }
+    else if (type === "goal") { icon = "🏆"; tag = "META"; }
+    else if (i <= state.completedCount) { icon = "✅"; tag = "Listo"; }
+
+    cell.innerHTML = `
+      <span class="cell-num">${i}</span>
+      <span class="cell-icon">${icon}</span>
+      <span class="cell-tag">${tag}</span>
+    `;
+
+    if (i === state.boardPos) {
+      const token = document.createElement('div');
+      token.className = "player-token";
+      token.innerHTML = avatarsSVG[selectedAvatarIdx];
+      cell.appendChild(token);
+    }
+
+    grid.appendChild(cell);
+  }
+}
+
+function updateHUD() {
+  document.getElementById('hud-stage').innerText = `${state.currentStageIdx + 1} / 5`;
+  document.getElementById('hud-progress').innerText = `${state.completedCount} / 30`;
+  document.getElementById('hud-score').innerText = `${state.stageScore} pts`;
+  const partialGrade = state.completedCount === 0 ? "-" : calculateChileanGrade(state.correctCount, state.completedCount);
+  document.getElementById('hud-grade').innerText = partialGrade;
+}
+
+// ================= MECÁNICA DEL DADO Y TABLERO =================
+function rollDice() {
+  if (state.isRolling || state.completedCount >= 30) return;
+  state.isRolling = true;
+  document.getElementById('btn-roll').disabled = true;
+
+  const diceEl = document.getElementById('dice-display');
+  diceEl.classList.add('rolling');
+  sfx.dice();
+
+  let ticks = 0;
+  const interval = setInterval(() => {
+    const rand = Math.floor(Math.random() * 6) + 1;
+    diceEl.innerText = ["⚀", "⚁", "⚂", "⚃", "⚄", "⚅"][rand - 1];
+    ticks++;
+    if (ticks >= 8) {
+      clearInterval(interval);
+      diceEl.classList.remove('rolling');
+      const finalRoll = Math.floor(Math.random() * 6) + 1;
+      diceEl.innerText = finalRoll;
+      moveTokenOnBoard(finalRoll);
+    }
+  }, 70);
+}
+
+function moveTokenOnBoard(steps) {
+  let remaining = steps;
+  const stepInterval = setInterval(() => {
+    state.boardPos++;
+    if (state.boardPos > 30) state.boardPos = 1; // Recorrido circular en el tablero mientras queden desafíos de los 30
+    renderBoard();
+    sfx.step();
+    remaining--;
+
+    if (remaining <= 0) {
+      clearInterval(stepInterval);
+      // Si la casilla visual ya fue marcada como lista, saltar a la siguiente pendiente para recorrer las 30
+      if (state.boardPos <= state.completedCount && state.completedCount < 30) {
+        state.boardPos = state.completedCount + 1;
+        renderBoard();
+      }
+      setTimeout(() => openQuestionModal(), 350);
+    }
+  }, 180);
+}
+
+// ================= MODAL DE EJERCICIOS =================
+function openQuestionModal() {
+  const qIndex = state.completedCount; // Secuencial 0..29 para cubrir los 30 ejercicios exactos de cada etapa
+  const stageObj = STAGES_DATA[state.currentStageIdx];
+  const question = stageObj.questions[qIndex];
+  const cellType = getCellType(state.boardPos);
+  state.currentCellType = cellType;
+
+  document.getElementById('modal-q-num').innerText = `Etapa ${state.currentStageIdx + 1} • Ejercicio ${qIndex + 1} de 30`;
+
+  let bonusText = "Casilla Normal (+10 pts)";
+  if (cellType === "oca") bonusText = "🦆 ¡De Oca a Oca! (+15 pts)";
+  else if (cellType === "bridge") bonusText = "🌉 ¡Puente Matemático! (+13 pts)";
+  else if (cellType === "star") bonusText = "⭐ ¡Casilla Estrella! (+15 pts)";
+  else if (cellType === "goal") bonusText = "🏆 ¡Casilla Meta! (+20 pts)";
+  document.getElementById('modal-q-bonus').innerText = bonusText;
+
+  document.getElementById('modal-q-text').innerText = question.text;
+
+  const visualDiv = document.getElementById('modal-q-visual');
+  if (question.visual) {
+    visualDiv.innerHTML = question.visual;
+    visualDiv.style.display = "flex";
+  } else {
+    visualDiv.style.display = "none";
+  }
+
+  const optionsContainer = document.getElementById('modal-q-options');
+  optionsContainer.innerHTML = "";
+
+  const fb = document.getElementById('modal-feedback');
+  fb.style.display = "none";
+
+  if (question.type === "input") {
+    optionsContainer.innerHTML = `
+      <div class="input-answer-box">
+        <input type="number" id="user-num-input" placeholder="?" onkeydown="if(event.key==='Enter') checkInputAnswer()">
+        <button class="btn-main" style="padding:12px 24px; font-size:1.1rem;" onclick="checkInputAnswer()">Responder</button>
+      </div>
+    `;
+    setTimeout(() => document.getElementById('user-num-input').focus(), 100);
+  } else {
+    const grid = document.createElement('div');
+    grid.className = "options-grid";
+    const letters = ["A", "B", "C"];
+    question.options.forEach((optText, idx) => {
+      const btn = document.createElement('button');
+      btn.className = "opt-btn";
+      btn.innerHTML = `<span class="opt-letter">${letters[idx]}</span> <span>${optText}</span>`;
+      btn.onclick = () => checkOptionAnswer(idx, btn);
+      grid.appendChild(btn);
+    });
+    optionsContainer.appendChild(grid);
+  }
+
+  document.getElementById('question-modal').classList.add('active');
+}
+
+function checkOptionAnswer(selectedIdx, btnEl) {
+  const question = STAGES_DATA[state.currentStageIdx].questions[state.completedCount];
+  const allBtns = document.querySelectorAll('.opt-btn');
+  allBtns.forEach(b => b.disabled = true);
+
+  const isCorrect = selectedIdx === question.answer;
+  if (isCorrect) {
+    btnEl.classList.add('correct');
+  } else {
+    btnEl.classList.add('wrong');
+    allBtns[question.answer].classList.add('correct');
+  }
+  processAnswerResult(isCorrect, question.options[question.answer]);
+}
+
+function checkInputAnswer() {
+  const inputEl = document.getElementById('user-num-input');
+  if (!inputEl || inputEl.disabled) return;
+  const val = inputEl.value.trim();
+  if (val === "") return;
+
+  inputEl.disabled = true;
+  const question = STAGES_DATA[state.currentStageIdx].questions[state.completedCount];
+  const isCorrect = val === question.correctValue;
+  processAnswerResult(isCorrect, question.correctValue);
+}
+
+function processAnswerResult(isCorrect, rightAnswerText) {
+  const fb = document.getElementById('modal-feedback');
+  fb.style.display = "block";
+
+  let earned = 0;
+  if (isCorrect) {
+    sfx.correct();
+    state.correctCount++;
+    earned = 10;
+    if (state.currentCellType === "oca" || state.currentCellType === "star") earned += 5;
+    if (state.currentCellType === "bridge") earned += 3;
+    if (state.currentCellType === "goal") earned += 10;
+    state.stageScore += earned;
+
+    fb.style.background = "#D4EFDF";
+    fb.style.color = "#145A32";
+    fb.innerText = `🎉 ¡Excelente! Respuesta correcta (+${earned} puntos).`;
+  } else {
+    sfx.wrong();
+    fb.style.background = "#FADBD8";
+    fb.style.color = "#78281F";
+    fb.innerText = `💡 ¡Casi! La respuesta correcta era: ${rightAnswerText}`;
+  }
+
+  state.completedCount++;
+  updateHUD();
+
+  setTimeout(() => {
+    document.getElementById('question-modal').classList.remove('active');
+    renderBoard();
+
+    if (state.completedCount >= 30) {
+      finishStage();
+    } else {
+      state.isRolling = false;
+      document.getElementById('btn-roll').disabled = false;
+    }
+  }, 1500);
+}
+
+// ================= FIN DE ETAPA Y DIPLOMA =================
+function finishStage() {
+  sfx.stageWin();
+  const stageObj = STAGES_DATA[state.currentStageIdx];
+  const grade = calculateChileanGrade(state.correctCount, 30);
+
+  // Guardar o actualizar resultado de esta etapa
+  const existingIdx = state.stageResults.findIndex(r => r.stageIdx === state.currentStageIdx);
+  const resultObj = {
+    stageIdx: state.currentStageIdx,
+    stageName: stageObj.name,
+    correct: state.correctCount,
+    score: state.stageScore,
+    grade: grade
+  };
+  if (existingIdx >= 0) {
+    state.stageResults[existingIdx] = resultObj;
+  } else {
+    state.stageResults.push(resultObj);
+  }
+
+  // Poblar Diploma por Etapa
+  document.getElementById('stage-dip-name').innerText = state.studentName;
+  document.getElementById('stage-dip-grade').innerText = state.studentGrade;
+  document.getElementById('stage-end-title').innerText = stageObj.name;
+  document.getElementById('stage-end-grade').innerText = grade;
+  document.getElementById('stage-end-correct').innerText = state.correctCount;
+  document.getElementById('stage-end-points').innerText = state.stageScore;
+
+  const today = new Date();
+  const options = { year: 'numeric', month: 'long', day: 'numeric' };
+  document.getElementById('stage-dip-date').innerText = `Emitido el ${today.toLocaleDateString('es-CL', options)}`;
+
+  const btnNext = document.getElementById('btn-next-stage');
+  const nextPending = [0, 1, 2, 3, 4].find(idx => !state.stageResults.some(r => r.stageIdx === idx));
+  if (nextPending !== undefined) {
+    btnNext.style.display = "inline-flex";
+    btnNext.innerText = `➡️ Ir a Etapa ${nextPending + 1}`;
+    btnNext.dataset.targetStage = nextPending;
+  } else {
+    btnNext.style.display = "none";
+  }
+
+  showScreen('screen-stage-end');
+}
+
+function printStageDiploma() {
+  window.print();
+}
+
+function nextStage() {
+  const btnNext = document.getElementById('btn-next-stage');
+  const target = parseInt(btnNext.dataset.targetStage, 10);
+  if (!isNaN(target)) {
+    initStage(target);
+    showScreen('screen-game');
+  } else {
+    generateDiploma();
+  }
+}
+
+function generateDiploma() {
+  sfx.stageWin();
+  document.getElementById('dip-name').innerText = state.studentName;
+  document.getElementById('dip-grade').innerText = state.studentGrade;
+
+  const tbody = document.getElementById('dip-table-body');
+  tbody.innerHTML = "";
+
+  let sumGrades = 0;
+  let totalPts = 0;
+  let completedStagesCount = 0;
+
+  STAGES_DATA.forEach((st, idx) => {
+    const res = state.stageResults.find(r => r.stageIdx === idx);
+    const tr = document.createElement('tr');
+    if (res) {
+      sumGrades += parseFloat(res.grade);
+      totalPts += res.score;
+      completedStagesCount++;
+      tr.innerHTML = `
+        <td style="text-align:left; font-weight:bold;">${st.name}</td>
+        <td>30</td>
+        <td>${res.correct} / 30</td>
+        <td>${res.score} pts</td>
+        <td style="font-weight:bold; color:#1E8449; font-size:1.1rem;">${res.grade}</td>
+      `;
+    } else {
+      tr.innerHTML = `
+        <td style="text-align:left; color:#7F8C8D;">${st.name}</td>
+        <td style="color:#7F8C8D;">30</td>
+        <td style="color:#7F8C8D;">Pendiente</td>
+        <td style="color:#7F8C8D;">-</td>
+        <td style="color:#7F8C8D;">-</td>
+      `;
+    }
+    tbody.appendChild(tr);
+  });
+
+  const finalAvg = completedStagesCount > 0 ? (sumGrades / completedStagesCount).toFixed(1) : "-";
+  document.getElementById('dip-avg').innerText = finalAvg;
+  document.getElementById('dip-total-pts').innerText = totalPts;
+
+  const today = new Date();
+  const options = { year: 'numeric', month: 'long', day: 'numeric' };
+  document.getElementById('dip-date').innerText = `Emitido el ${today.toLocaleDateString('es-CL', options)}`;
+
+  showScreen('screen-diploma');
+}
+</script>
+</body>
+</html>

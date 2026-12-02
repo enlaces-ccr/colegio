@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#6c63ff">
+<title>La gran aventura de los números</title>
+<style>
+:root{--ink:#26324b;--muted:#64718a;--purple:#6c63ff;--pink:#ff7ca8;--yellow:#ffd166;--mint:#70d6b5;--sky:#8bd3f7;--paper:#fffdf8;--line:#e8e8f2;--good:#16865c;--bad:#c84b58}
+*{box-sizing:border-box}body{margin:0;font-family:"Trebuchet MS",Arial,sans-serif;color:var(--ink);background:linear-gradient(135deg,#f1f0ff,#e7f9f4 55%,#fff4e4);min-height:100vh}
+button,input{font:inherit}button{cursor:pointer;border:0}.app{max-width:1120px;margin:auto;padding:18px}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#ffffffd9;border:1px solid #fff;border-radius:22px;padding:12px 18px;box-shadow:0 8px 24px #34416b12;position:sticky;top:8px;z-index:5;backdrop-filter:blur(10px)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:clamp(16px,2.5vw,22px)}.brand-icon{font-size:30px}.stats{display:flex;gap:8px;flex-wrap:wrap}.stat{background:#f3f2ff;border-radius:13px;padding:8px 12px;font-weight:800;font-size:14px}.stat span{margin-left:4px}
+main{padding:22px 0}.screen{display:none}.screen.active{display:block}.hero{background:#fff;border-radius:30px;padding:clamp(22px,5vw,48px);text-align:center;box-shadow:0 15px 35px #34416b12;overflow:hidden;position:relative}.hero:before,.hero:after{content:"";position:absolute;border-radius:50%;opacity:.3}.hero:before{width:180px;height:180px;background:var(--yellow);top:-90px;left:-50px}.hero:after{width:160px;height:160px;background:var(--sky);bottom:-85px;right:-45px}.hero>*{position:relative}.mascot{font-size:clamp(64px,10vw,100px);line-height:1.2;filter:drop-shadow(0 7px 0 #0000000c)}h1{font-size:clamp(30px,5vw,52px);margin:8px 0;color:#5148d9}h2{font-size:clamp(23px,3.5vw,32px);margin:0 0 12px}h3{margin:8px 0}.lead{font-size:clamp(16px,2.2vw,20px);line-height:1.5;color:var(--muted);max-width:720px;margin:10px auto 22px}
+.levels{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:22px 0}.level-card{background:white;border-radius:22px;padding:18px;text-align:left;border:3px solid transparent;box-shadow:0 8px 22px #34416b0c}.level-card:nth-child(1){border-color:#a9e8cf}.level-card:nth-child(2){border-color:#ffdf8c}.level-card:nth-child(3){border-color:#c8c4ff}.level-emoji{font-size:38px}.level-card p{color:var(--muted);margin:6px 0;font-size:14px}.level-card strong{font-size:18px}
+.btn{background:var(--purple);color:white;padding:13px 22px;border-radius:15px;font-weight:900;box-shadow:0 5px 0 #4d45c8;transition:.15s;display:inline-flex;align-items:center;justify-content:center;gap:8px}.btn:hover{transform:translateY(-2px)}.btn:active{transform:translateY(2px);box-shadow:0 2px 0 #4d45c8}.btn.secondary{background:#edf0ff;color:#5148d9;box-shadow:none}.btn.green{background:#27a879;box-shadow:0 5px 0 #167653}.btn.small{padding:9px 13px;font-size:14px}.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:14px 0}.progress-wrap{flex:1;background:#e7e8f3;height:12px;border-radius:20px;overflow:hidden}.progress{height:100%;width:0;background:linear-gradient(90deg,#70d6b5,#6c63ff);transition:width .3s}
+.game-card{background:#fff;border-radius:26px;padding:clamp(17px,3vw,30px);box-shadow:0 12px 30px #34416b12}.game-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap}.tag{display:inline-block;padding:6px 11px;border-radius:99px;background:#f0efff;color:#554dd0;font-size:12px;font-weight:900}.skill{color:var(--muted);font-size:14px;margin:7px 0}.prompt{font-size:clamp(19px,3vw,25px);font-weight:900;text-align:center;margin:20px auto 15px;max-width:760px;line-height:1.35}
+.play-area{min-height:190px;background:#f8f8ff;border:2px dashed #d9d8f5;border-radius:22px;padding:18px;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:12px}
+.animal{font-size:clamp(34px,6vw,55px);display:inline-flex;align-items:center;justify-content:center;min-width:48px;min-height:55px;animation:pop .25s ease both}.animal.tiny{font-size:32px;min-width:36px;min-height:40px}@keyframes pop{from{transform:scale(.6);opacity:0}to{transform:scale(1);opacity:1}}
+.choices{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:18px 0}.choice{min-width:64px;min-height:58px;padding:10px 16px;border-radius:17px;background:#fff;border:3px solid #e4e3f5;color:var(--ink);font-size:25px;font-weight:900;box-shadow:0 4px 0 #e4e3f5}.choice:hover{border-color:var(--purple);transform:translateY(-2px)}.choice.selected{background:#eeedff;border-color:var(--purple)}.choice.correct{background:#e3f8ee;border-color:var(--mint)}.choice.wrong{background:#fff0f1;border-color:#ffb4bd}
+.answer-row{display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap;margin:18px 0}.answer-input{width:115px;padding:13px;border:3px solid #deddf2;border-radius:15px;text-align:center;font-size:26px;font-weight:900;outline:none}.answer-input:focus{border-color:var(--purple)}
+.feedback{text-align:center;min-height:32px;font-size:17px;font-weight:900;margin:8px 0}.feedback.good{color:var(--good)}.feedback.bad{color:var(--bad)}
+.actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:10px}
+.teacher{margin-top:20px;border-top:1px solid var(--line);padding-top:14px}.teacher summary{cursor:pointer;color:#5b56ba;font-weight:900}.teacher-content{background:#fff9e9;border-radius:15px;padding:13px;margin-top:10px;color:#63532d;font-size:14px;line-height:1.5}.teacher-content p{margin:6px 0}
+.object-row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}.object{font-size:42px;background:#fff;border:2px solid #e6e4f5;border-radius:16px;padding:7px 11px;cursor:pointer;min-width:60px}.object.picked{background:#e6f8f0;border-color:#4fc69a}.sequence{display:flex;gap:7px;justify-content:center;flex-wrap:wrap;align-items:center}.sequence .slot{width:62px;height:62px;border:3px dashed #b9b6eb;border-radius:15px;background:white;display:grid;place-items:center;font-size:25px;font-weight:900}.sequence .slot.missing{background:#fff7df;border-color:#f3c65e}.sequence .slot button{width:100%;height:100%;background:transparent;font-size:25px;font-weight:900;color:var(--purple)}
+.level-eval{background:#fff;border-radius:22px;padding:18px;margin-top:18px}.level-eval ul{padding-left:22px;color:var(--muted);line-height:1.7}.result{background:#fff;border-radius:28px;padding:30px;text-align:center;box-shadow:0 12px 30px #34416b12}.big-score{font-size:58px;font-weight:1000;color:#554dd0}.stars{font-size:42px;letter-spacing:6px}.footer{text-align:center;color:#7b8498;font-size:12px;padding:18px}
+@media(max-width:760px){.levels{grid-template-columns:1fr}.topbar{position:static}.app{padding:10px}.stats{gap:5px}.stat{padding:7px 8px;font-size:12px}.toolbar{flex-wrap:wrap}.toolbar .btn{order:3}.play-area{min-height:150px}.choice{min-width:55px;min-height:52px}.object{font-size:34px;min-width:52px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="topbar">
+ <div class="brand"><span class="brand-icon">🦊</span><span>La gran aventura<br>de los números</span></div>
+ <div class="stats" id="stats" style="display:none">
+  <div class="stat">⭐ Puntos <span id="score">0</span></div>
+  <div class="stat">❤️ Vidas <span id="lives">3</span></div>
+  <div class="stat">🎯 Reto <span id="round">1/5</span></div>
+ </div>
+</header>
+<main>
+<section class="screen active" id="home">
+ <div class="hero">
+  <div class="mascot">🦊 🐻 🐸</div>
+  <h1>¡Vamos a jugar con los números!</h1>
+  <p class="lead">Ayuda a los animales a contar, ordenar, agrupar y descubrir los números. ¡Cada desafío te convierte en un gran explorador matemático!</p>
+  <button class="btn" onclick="showLevels()">🎮 ¡Jugar!</button>
+ </div>
+ <div class="levels">
+  <article class="level-card"><div class="level-emoji">🐥</div><strong>Nivel 1 · Exploradores</strong><p>Números del 1 al 5. Contamos y reconocemos pequeñas cantidades.</p></article>
+  <article class="level-card"><div class="level-emoji">🦉</div><strong>Nivel 2 · Aventureros</strong><p>Números del 1 al 10. Agrupamos y completamos secuencias.</p></article>
+  <article class="level-card"><div class="level-emoji">🦕</div><strong>Nivel 3 · Expertos</strong><p>Números del 1 al 20. ¡Desafíos combinados!</p></article>
+ </div>
+ <div class="level-eval"><h3>🌱 ¿Qué vamos a aprender?</h3><ul><li>Contar objetos tocándolos uno a uno.</li><li>Reconocer números y relacionarlos con cantidades.</li><li>Formar grupos y comparar colecciones.</li><li>Completar secuencias y descubrir el número anterior y siguiente.</li><li>Escribir números para representar cantidades.</li></ul></div>
+</section>
+<section class="screen" id="levels">
+ <div class="game-card">
+  <h2>Elige tu aventura 🌈</h2><p class="lead" style="margin:0 auto 15px">Cada nivel tiene cinco juegos diferentes. Puedes avanzar a tu ritmo.</p>
+  <div class="levels">
+   <article class="level-card"><div class="level-emoji">🐥</div><strong>1. Exploradores</strong><p>Del 1 al 5 · ¡Mis primeros números!</p><button class="btn small green" onclick="startLevel(1)">Entrar</button></article>
+   <article class="level-card"><div class="level-emoji">🦉</div><strong>2. Aventureros</strong><p>Del 1 al 10 · ¡Cada vez más!</p><button class="btn small" onclick="startLevel(2)">Entrar</button></article>
+   <article class="level-card"><div class="level-emoji">🦕</div><strong>3. Expertos</strong><p>Del 1 al 20 · ¡Soy un campeón!</p><button class="btn small" onclick="startLevel(3)">Entrar</button></article>
+  </div>
+  <button class="btn secondary" onclick="showScreen('home')">← Inicio</button>
+ </div>
+ <div class="level-eval" id="evaluation"></div>
+</section>
+<section class="screen" id="game">
+ <div class="toolbar">
+  <button class="btn secondary small" onclick="confirmExit()">← Salir</button>
+  <div class="progress-wrap"><div class="progress" id="progress"></div></div>
+  <span class="tag" id="levelTag">Nivel 1</span>
+ </div>
+ <div class="game-card">
+  <div class="game-head"><div><span class="tag" id="gameName">Juego</span><div class="skill" id="skill"></div></div><span style="font-size:34px" id="themeAnimal">🐰</span></div>
+  <div class="prompt" id="prompt"></div>
+  <div class="play-area" id="playArea"></div>
+  <div id="interaction"></div>
+  <div class="feedback" id="feedback" aria-live="polite"></div>
+  <div class="actions" id="actions"></div>
+  <details class="teacher"><summary>📘 Guía para el docente</summary><div class="teacher-content" id="teacher"></div></details>
+ </div>
+</section>
+<section class="screen" id="result">
+ <div class="result">
+  <div class="mascot" id="resultMascot">🏆</div><h2 id="resultTitle">¡Aventura completada!</h2>
+  <div class="big-score"><span id="finalScore">0</span> pts</div><div class="stars" id="resultStars">⭐⭐⭐</div>
+  <p class="lead" id="resultText"></p>
+  <div class="actions"><button class="btn green" onclick="replay()">🔄 Volver a jugar</button><button class="btn secondary" onclick="showLevels()">Elegir otro nivel</button></div>
+ </div>
+ <div class="level-eval" id="resultEval"></div>
+</section>
+</main>
+<div class="footer">Recurso educativo sin conexión · Material de apoyo: fichas, tarjetas, dados y objetos del aula.</div>
+</div>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const animals=["🐥","🐰","🐸","🐼","🦊","🐢","🐙","🦋","🦕","🐝","🐧","🦁","🐬","🐿️","🐞","🐻"];
+const fruits=["🍎","🍐","🍌","🍓","🥕","🍇","🍊","🌽"];
+const levels={
+1:{name:"Exploradores matemáticos",max:5,emoji:"🐥",eval:["Cuenta elementos respetando uno a uno.","Reconoce números del 1 al 5.","Relaciona números con cantidades.","Agrupa objetos según una cantidad.","Completa secuencias sencillas."]},
+2:{name:"Aventureros de los números",max:10,emoji:"🦉",eval:["Cuenta colecciones hasta 10.","Forma grupos con la cantidad indicada.","Completa secuencias con números faltantes.","Identifica antecesor y sucesor.","Escribe el número que representa una colección."]},
+3:{name:"Expertos matemáticos",max:20,emoji:"🦕",eval:["Cuenta colecciones hasta 20.","Forma y compara grupos.","Completa series ascendentes y descendentes.","Identifica antecesor y sucesor hasta 20.","Resuelve desafíos combinados y escribe cantidades."]}
+};
+const gameDefs=[
+ {name:"La merienda de los conejos",type:"count",skill:"Conteo y correspondencia uno a uno",obj:"Contar alimentos y relacionar la colección con un número.",animal:"🐰",prompt:"¿Cuántas zanahorias encontró el conejito?",variant:"Usar zanahorias reales o fichas y pedir que las cuente tocándolas.",steps:"1. Observa la colección. 2. Cuenta cada alimento una sola vez. 3. Elige el número correcto.",materials:"Tarjetas de zanahorias o fichas.",answer:"La cantidad que muestra la colección."},
+ {name:"La casa de los pollitos",type:"match",skill:"Asociación número-cantidad",obj:"Reconocer un número y escoger una colección equivalente.",animal:"🐥",prompt:"Los pollitos buscan su casa. Elige la casa con la cantidad indicada.",variant:"Pedir que dibujen puntos o pongan semillas en la casa.",steps:"1. Mira el número de la casita. 2. Cuenta los pollitos de cada grupo. 3. Selecciona el grupo correcto.",materials:"Tarjetas de casas y pollitos.",answer:"El grupo que contiene exactamente la cantidad solicitada."},
+ {name:"El tren numérico",type:"sequence",skill:"Secuencia numérica ascendente",obj:"Completar una serie en orden.",animal:"🚂",prompt:"¡Un vagón perdió su número! ¿Cuál falta?",variant:"Retirar dos vagones o crear una secuencia descendente.",steps:"1. Observa los vagones. 2. Di los números en voz alta. 3. Completa el vagón vacío.",materials:"Vagones de papel y tarjetas numéricas.",answer:"El número que continúa la secuencia."},
+ {name:"La orquesta del bosque",type:"beforeafter",skill:"Antecesor y sucesor",obj:"Identificar el número que va antes y después.",animal:"🦉",prompt:"Ayuda al búho: ¿qué número va antes y cuál después?",variant:"Caminar sobre tarjetas numéricas en el suelo.",steps:"1. Observa el número del centro. 2. Busca el que va antes. 3. Busca el que viene después.",materials:"Tarjetas del 1 al 20.",answer:"Un número menos y un número más que el indicado."},
+ {name:"El picnic de los osos",type:"write",skill:"Representación de cantidades",obj:"Escribir el número que representa una colección.",animal:"🐻",prompt:"Cuenta los alimentos del picnic y escribe cuántos hay.",variant:"Representar la cantidad con dedos, bloques o dibujos.",steps:"1. Mira los objetos. 2. Cuenta sin saltarte ninguno. 3. Escribe la cantidad.",materials:"Objetos pequeños, lápices y tarjetas.",answer:"El número total de objetos."},
+ {name:"La fila de las tortugas",type:"group",skill:"Agrupación de elementos",obj:"Seleccionar una cantidad exacta de animales.",animal:"🐢",prompt:"Forma un grupo con la cantidad de tortugas que se solicita.",variant:"Hacer dos grupos iguales y comparar cuál tiene más.",steps:"1. Escucha la cantidad. 2. Toca las tortugas para seleccionarlas. 3. Comprueba el total.",materials:"Fichas de tortugas o botones.",answer:"El grupo debe tener exactamente la cantidad indicada."},
+ {name:"Mar de números",type:"compare",skill:"Comparación de cantidades",obj:"Comparar dos colecciones usando más, menos o igual.",animal:"🐙",prompt:"Observa los dos grupos marinos. ¿Dónde hay más animales?",variant:"Preguntar cuántos más hay y emparejar elementos uno a uno.",steps:"1. Cuenta cada grupo. 2. Compara los totales. 3. Elige más, menos o igual.",materials:"Tarjetas de animales marinos.",answer:"La colección con mayor cantidad."},
+ {name:"Mariposas en orden",type:"sequenceDown",skill:"Secuencia numérica descendente",obj:"Completar una serie que disminuye de uno en uno.",animal:"🦋",prompt:"Las mariposas vuelan hacia atrás. Completa el número que falta.",variant:"Comenzar desde un número mayor o dejar dos espacios vacíos.",steps:"1. Mira los números. 2. Descubre si aumentan o disminuyen. 3. Completa el espacio.",materials:"Tarjetas numéricas.",answer:"El número inmediatamente anterior en la serie."},
+ {name:"El jardín de las abejas",type:"count",skill:"Conteo de colecciones",obj:"Contar elementos hasta 10 y asociar cantidad.",animal:"🐝",prompt:"Cuenta las flores que visitaron las abejitas.",variant:"Contar flores de dos colores por separado y luego juntarlas.",steps:"1. Señala cada flor. 2. Cuenta en voz alta. 3. Marca la respuesta.",materials:"Flores de papel o bloques.",answer:"La cantidad total de flores."},
+ {name:"Safari de cantidades",type:"match",skill:"Reconocimiento de números",obj:"Encontrar la colección que corresponde a un número.",animal:"🦁",prompt:"El león necesita reunir exactamente esa cantidad de amigos.",variant:"Mostrar tarjetas con puntos sin numerales.",steps:"1. Reconoce el número objetivo. 2. Cuenta cada grupo. 3. Elige el grupo correcto.",materials:"Tarjetas de animales.",answer:"El grupo equivalente al número objetivo."},
+ {name:"Dinosaurios en la pista",type:"beforeafter",skill:"Antecesor y sucesor hasta 20",obj:"Ubicar números vecinos en una recta numérica.",animal:"🦕",prompt:"El dinosaurio está en una casilla. ¿Qué número está justo antes y después?",variant:"Usar una recta numérica en el suelo y saltar a los vecinos.",steps:"1. Lee el número central. 2. Retrocede un lugar. 3. Avanza un lugar.",materials:"Cinta adhesiva y tarjetas del 1 al 20.",answer:"El número anterior y el siguiente."},
+ {name:"La granja de los grupos",type:"group",skill:"Formación de grupos",obj:"Seleccionar una cantidad exacta dentro de una colección mayor.",animal:"🐷",prompt:"Prepara un corral con el número exacto de animalitos.",variant:"Crear dos corrales con cantidades diferentes y compararlos.",steps:"1. Lee la cantidad pedida. 2. Selecciona los animales. 3. Verifica contando otra vez.",materials:"Animales de juguete o tarjetas.",answer:"El grupo seleccionado debe coincidir con la cantidad pedida."},
+ {name:"El cofre de los números",type:"write",skill:"Conteo y escritura de números",obj:"Contar una colección y registrar su cantidad.",animal:"🐬",prompt:"Abre el cofre: cuenta las estrellas y escribe el total.",variant:"Pedir que escriban el número y lo representen con puntos.",steps:"1. Observa las estrellas. 2. Cuenta una a una. 3. Escribe el total.",materials:"Estrellas de papel, lápiz y pizarra.",answer:"El número que corresponde al total de estrellas."},
+ {name:"Dos equipos de exploradores",type:"compare",skill:"Comparación y razonamiento",obj:"Comparar dos grupos y decidir cuál tiene menos o si son iguales.",animal:"🦊",prompt:"Los zorritos formaron dos equipos. ¿Qué equipo tiene menos integrantes?",variant:"Preguntar cuánto falta para que ambos equipos sean iguales.",steps:"1. Cuenta ambos equipos. 2. Compara los números. 3. Elige el grupo menor.",materials:"Fichas o figuras de animales.",answer:"El grupo con menor cantidad, o ambos si tienen igual cantidad."},
+ {name:"Misión matemática combinada",type:"combo",skill:"Conteo, comparación y secuencia",obj:"Resolver dos pasos usando conteo y razonamiento numérico.",animal:"🦖",prompt:"Cuenta los dinosaurios, encuentra el total y descubre qué número viene después.",variant:"Agregar la pregunta por el antecesor o comparar con otra colección.",steps:"1. Cuenta los dinosaurios. 2. Registra el total. 3. Elige el número que sigue.",materials:"Dinosaurios de juguete, tarjetas y recta numérica.",answer:"Total de dinosaurios y su sucesor."}
+];
+let level=1,round=0,score=0,lives=3,deck=[],current=null,answered=false,selected=[];
+let audioCtx=null;
+function sound(kind){try{audioCtx=audioCtx||new(window.AudioContext||window.webkitAudioContext)();if(audioCtx.state==="suspended")audioCtx.resume();let o=audioCtx.createOscillator(),g=audioCtx.createGain();o.connect(g);g.connect(audioCtx.destination);o.type="sine";o.frequency.value=kind==="good"?660:kind==="bad"?180:440;g.gain.setValueAtTime(.0001,audioCtx.currentTime);g.gain.exponentialRampToValueAtTime(.12,audioCtx.currentTime+.02);g.gain.exponentialRampToValueAtTime(.0001,audioCtx.currentTime+.22);o.start();o.stop(audioCtx.currentTime+.23)}catch(e){}}
+function showScreen(id){document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));$(id).classList.add("active")}
+function showLevels(){showScreen("levels")}
+function rand(min,max){return Math.floor(Math.random()*(max-min+1))+min}
+function shuffle(a){return a.map(x=>[Math.random(),x]).sort((x,y)=>x[0]-y[0]).map(x=>x[1])}
+function makeRound(def){
+ const max=levels[level].max;let n=rand(1,max),n2=rand(1,max),count=rand(1,max);
+ if(def.type==="beforeafter")n=rand(1,max-1)+((max===5)?0:0);
+ if(def.type==="combo")n=rand(2,max-1);
+ if(def.type==="sequence"||def.type==="sequenceDown")n=rand(1,max-3);
+ if(def.type==="compare") {n=rand(1,max);n2=rand(1,max);if(Math.random()<.7&&n===n2)n2=n===max?Math.max(1,n-1):n+1}
+ if(def.type==="group")count=rand(1,max);
+ return {...def,n,n2,count,max};
+}
+function startLevel(l){level=l;round=0;score=0;lives=3;deck=shuffle(gameDefs.slice((l-1)*5,l*5));$("stats").style.display="flex";updateStats();showScreen("game");loadRound()}
+function updateStats(){$("score").textContent=score;$("lives").textContent="❤️".repeat(lives);$("round").textContent=(round+1)+"/5";$("progress").style.width=(round/5*100)+"%"}
+function loadRound(){if(round>=5||lives<=0){finish();return}current=makeRound(deck[round]);answered=false;selected=[];updateStats();$("levelTag").textContent="Nivel "+level+" · "+levels[level].name;$("gameName").textContent=current.name;$("skill").textContent="Habilidad: "+current.skill;$("themeAnimal").textContent=current.animal;$("prompt").textContent=promptFor(current);$("feedback").textContent="";$("feedback").className="feedback";$("actions").innerHTML="";$("interaction").innerHTML="";renderActivity()}
+function promptFor(c){if(c.type==="sequence")return "Completa el vagón que perdió su número.";if(c.type==="sequenceDown")return "Completa la serie descendente.";if(c.type==="beforeafter")return "¿Qué número va antes y cuál viene después de "+c.n+"?";if(c.type==="group")return "Selecciona exactamente "+c.count+" animalitos.";if(c.type==="compare")return "¿Qué grupo tiene "+(c.n<c.n2?"más":"menos")+" animales?";if(c.type==="combo")return "Cuenta los dinosaurios y descubre qué número viene después.";if(c.type==="write")return c.prompt;return c.prompt}
+function renderAnimals(count,animal,small=false){return Array.from({length:count},(_,i)=>`<span class="animal ${small?'tiny':''}" style="animation-delay:${Math.min(i*.025,.4)}s">${animal}</span>`).join("")}
+function setChoices(values,handler){$("interaction").innerHTML='<div class="choices">'+values.map(v=>`<button class="choice" data-value="${v}">${v}</button>`).join("")+'</div>';document.querySelectorAll(".choice").forEach(b=>b.addEventListener("click",()=>{if(!answered)handler(Number(b.dataset.value),b)}))}
+function renderActivity(){let c=current,max=c.max,area=$("playArea"),n=c.n;
+ if(c.type==="count"||c.type==="write"){let ct=c.type==="count"?rand(1,max):rand(Math.max(1,max-5),max);c.count=ct;let a=animals[rand(0,animals.length-1)];c.animal=a;area.innerHTML=renderAnimals(ct,a);if(c.type==="count"){let vals=new Set([ct]);while(vals.size<Math.min(4,max))vals.add(rand(1,max));setChoices(shuffle([...vals]),v=>check(v===ct,`¡Muy bien! Hay ${ct} elementos.`, `Vamos a contar otra vez. Hay ${ct}.`));}else{$("interaction").innerHTML=`<div class="answer-row"><label for="answerInput" style="font-weight:900">¿Cuántos hay?</label><input class="answer-input" id="answerInput" type="number" min="1" max="${max}" inputmode="numeric" aria-label="Escribe la cantidad"><button class="btn small" id="checkInput">Comprobar</button></div>`;$("checkInput").onclick=()=>check(Number($("answerInput").value)===ct,`¡Correcto! Hay ${ct} ${ct===1?"elemento":"elementos"}.`,`Cuenta con calma: el total es ${ct}.`);$("answerInput").addEventListener("keydown",e=>{if(e.key==="Enter")$("checkInput").click()})}}
+ else if(c.type==="match"){let target=rand(1,max);c.count=target;area.innerHTML=`<div style="text-align:center;width:100%"><div style="font-size:14px;color:#65718a">BUSCA ESTA CANTIDAD</div><div style="font-size:58px;font-weight:1000;color:#5148d9">${target}</div>${c.animal}</div>`;let opts=shuffle([...new Set([target,rand(1,max),rand(1,max),rand(1,max)])]);while(opts.length<Math.min(4,max))opts.push(rand(1,max));opts=shuffle([...new Set(opts)]);setChoices(opts.map(x=>x+" "+(x===1?"animal":"animales")),v=>check(parseInt(v,10)===target,`¡Encontraste el grupo de ${target}!`,`La cantidad correcta es ${target}.`));document.querySelectorAll(".choice").forEach(b=>b.dataset.value=parseInt(b.textContent,10))}
+ else if(c.type==="sequence"||c.type==="sequenceDown"){let start=c.type==="sequence"?rand(1,max-2):rand(3,max);let seq=c.type==="sequence"?[start,start+1,start+2,start+3]:[start,start-1,start-2,start-3];let miss=rand(1,2);c.answer=seq[miss];area.innerHTML='<div class="sequence">'+seq.map((x,i)=>`<div class="slot ${i===miss?'missing':''}">${i===miss?'?':x}</div>`).join("")+'</div>';let vals=shuffle([...new Set([c.answer,rand(1,max),rand(1,max),rand(1,max)])]);while(vals.length<4)vals.push(rand(1,max));setChoices(vals,v=>check(v===c.answer,`¡La serie está completa! El número es ${c.answer}.`,`El número que falta es ${c.answer}.`))}
+ else if(c.type==="beforeafter"){n=rand(1,max-1);c.n=n;area.innerHTML=`<div class="sequence"><div class="slot">${n-1}</div><div class="slot missing">${n}</div><div class="slot">${n+1}</div></div><div style="width:100%;text-align:center;color:#65718a">El número del centro es ${n}. ¿Cuáles son sus vecinos?</div>`;let correct=[n-1,n+1];let all=shuffle([...new Set([n-1,n+1,rand(1,max),rand(1,max)])]);while(all.length<4)all.push(rand(1,max));$("interaction").innerHTML=`<div class="answer-row"><label>Antes</label><select id="before" class="answer-input" style="width:82px"><option value="">?</option>${all.map(x=>`<option>${x}</option>`).join("")}</select><label>Después</label><select id="after" class="answer-input" style="width:82px"><option value="">?</option>${all.map(x=>`<option>${x}</option>`).join("")}</select><button class="btn small" id="checkPair">Comprobar</button></div>`;$("checkPair").onclick=()=>check(Number($("before").value)===correct[0]&&Number($("after").value)===correct[1],`¡Excelente! Antes va ${correct[0]} y después ${correct[1]}.`,`Pista: antes es uno menos (${correct[0]}) y después uno más (${correct[1]}).`)}
+ else if(c.type==="group"){let total=Math.min(max+3,Math.max(c.count+2,5));c.total=total;area.innerHTML=`<div style="width:100%;text-align:center;font-weight:900">Necesitamos ${c.count} ${c.animal}</div><div class="object-row">${Array.from({length:total},(_,i)=>`<button class="object" data-i="${i}" aria-label="Animal ${i+1}">${c.animal}</button>`).join("")}</div><div style="width:100%;text-align:center;color:#65718a">Toca los animales para formar tu grupo.</div>`;document.querySelectorAll(".object").forEach(b=>b.onclick=()=>{if(answered)return;b.classList.toggle("picked");selected=Array.from(document.querySelectorAll(".object.picked"));$("selectionCount").textContent=selected.length});$("interaction").innerHTML=`<div class="answer-row"><strong>Elegidos: <span id="selectionCount">0</span> / ${c.count}</strong><button class="btn small" id="checkGroup">Comprobar grupo</button></div>`;$("checkGroup").onclick=()=>check(selected.length===c.count,`¡Grupo perfecto! Reuniste ${c.count}.`,`Necesitas exactamente ${c.count}. Has seleccionado ${selected.length}.`)}
+ else if(c.type==="compare"){n=rand(1,max);let n2=rand(1,max);if(Math.random()<.8&&n===n2)n2=n===max?n-1:n+1;c.n=n;c.n2=n2;let a=animals[rand(0,animals.length-1)],b=animals[rand(0,animals.length-1)];c.left=n;c.right=n2;area.innerHTML=`<div style="display:flex;gap:24px;justify-content:space-around;align-items:center;flex-wrap:wrap;width:100%"><div style="text-align:center"><div>${renderAnimals(n,a,true)}</div><b>Grupo A</b></div><div style="font-size:24px">VS</div><div style="text-align:center"><div>${renderAnimals(n2,b,true)}</div><b>Grupo B</b></div></div>`;let correct=n===n2?3:n>n2?1:2;setChoices([{1:"Grupo A tiene más",2:"Grupo B tiene más",3:"Tienen igual"}][0]&&["Grupo A tiene más","Grupo B tiene más","Tienen igual"],v=>{let val=v===1?1:v===2?2:3;check(val===correct,correct===3?"¡Los grupos tienen la misma cantidad!":`¡Correcto! ${correct===1?"A":"B"} tiene más.`,`Cuenta: A tiene ${n} y B tiene ${n2}.`)});document.querySelectorAll(".choice").forEach((b,i)=>b.dataset.value=i+1)}
+ else if(c.type==="combo"){let ct=rand(2,max-1);c.count=ct;c.animal="🦖";area.innerHTML=renderAnimals(ct,"🦖");$("interaction").innerHTML=`<div class="answer-row"><label>Hay</label><select id="comboCount" class="answer-input" style="width:85px"><option value="">?</option>${Array.from({length:max},(_,i)=>`<option>${i+1}</option>`).join("")}</select><label>y después viene</label><select id="comboNext" class="answer-input" style="width:85px"><option value="">?</option>${Array.from({length:max},(_,i)=>`<option>${i+1}</option>`).join("")}</select><button class="btn small" id="checkCombo">Comprobar</button></div>`;$("checkCombo").onclick=()=>check(Number($("comboCount").value)===ct&&Number($("comboNext").value)===ct+1,`¡Misión cumplida! ${ct} dinosaurios y después viene ${ct+1}.`,`Cuenta los dinosaurios: son ${ct}. El número que sigue es ${ct+1}.`)}
+}
+function check(ok,good,bad){if(answered)return;answered=true;if(ok){score+=10;sound("good");$("feedback").textContent="🌟 "+good;$("feedback").className="feedback good"}else{lives--;sound("bad");$("feedback").textContent="💛 "+bad;$("feedback").className="feedback bad"}updateStats();document.querySelectorAll("#interaction button,#interaction input,#interaction select").forEach(x=>x.disabled=true);$("actions").innerHTML=`<button class="btn green" onclick="nextRound()">${round===4||lives===0?"Ver resultado":"Siguiente desafío"} ➜</button>`}
+function nextRound(){round++;if(round>=5||lives<=0)finish();else loadRound()}
+function finish(){ $("stats").style.display="none";$("progress").style.width="100%";showScreen("result");$("finalScore").textContent=score;let stars=score>=40?3:score>=20?2:1;$("resultStars").textContent="⭐".repeat(stars)+"☆".repeat(3-stars);$("resultMascot").textContent=lives===0?"💪":"🏆";$("resultTitle").textContent=lives===0?"¡Buen esfuerzo, explorador!":"¡Aventura completada!";$("resultText").textContent=`Terminaste ${levels[level].name}. Lograste ${score} puntos y resolviste ${round} desafíos. ¡Cada intento te ayuda a aprender!`;$("resultEval").innerHTML=`<h3>📋 Observación de aprendizajes · Nivel ${level}</h3><p>El docente puede marcar los indicadores observados:</p>${levels[level].eval.map((x,i)=>`<label style="display:block;margin:9px 0"><input type="checkbox"> ${x}</label>`).join("")}<p style="font-size:13px;color:#6b7280">Sugerencia: registrar si lo realiza de manera autónoma, con apoyo visual o con material concreto.</p>`}
+function replay(){startLevel(level)}
+function confirmExit(){if(confirm("¿Quieres salir de esta aventura? El progreso de esta ronda no se guardará.")){ $("stats").style.display="none";showLevels()}}
+$("evaluation").innerHTML=Object.entries(levels).map(([k,v])=>`<h3>${v.emoji} Nivel ${k}: ${v.name}</h3><ul>${v.eval.map(x=>`<li>${x}</li>`).join("")}</ul>`).join("");
+</script>
+</body></html>

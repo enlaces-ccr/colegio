@@ -1,0 +1,4370 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Mundo de los Números: Aventura Animal (90 Juegos · Kínder)</title>
+<style>
+  :root {
+    --bg-sky: #e0f4ff;
+    --bg-meadow: #d8f8d0;
+    --primary: #ff7b00;
+    --primary-dark: #d96200;
+    --secondary: #2ec4b6;
+    --secondary-dark: #1f9d91;
+    --accent: #ffbe0b;
+    --accent-dark: #d99e00;
+    --purple: #8338ec;
+    --purple-dark: #6222bd;
+    --green: #38b000;
+    --green-dark: #288000;
+    --red: #ff4d6d;
+    --red-dark: #c9184a;
+    --card-bg: #ffffff;
+    --text-dark: #232946;
+    --text-muted: #525b76;
+    --radius-xl: 28px;
+    --radius-lg: 20px;
+    --radius-md: 14px;
+    --font-main: 'Fredoka', 'Nunito', 'Comic Sans MS', 'Trebuchet MS', system-ui, -apple-system, sans-serif;
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    font-family: var(--font-main);
+    color: var(--text-dark);
+    background: linear-gradient(180deg, #b8e8ff 0%, #e7f9ff 52%, #c9f2b8 53%, #9be082 100%);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow-x: hidden;
+  }
+
+  .bg-decor {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+  }
+  .cloud {
+    position: absolute;
+    background: rgba(255, 255, 255, 0.85);
+    border-radius: 999px;
+    animation: floatCloud 35s linear infinite;
+  }
+  .cloud::before, .cloud::after {
+    content: '';
+    position: absolute;
+    background: inherit;
+    border-radius: 50%;
+  }
+  .c1 { width: 130px; height: 44px; top: 6%; left: -150px; animation-duration: 38s; }
+  .c1::before { width: 60px; height: 60px; top: -28px; left: 20px; }
+  .c1::after { width: 46px; height: 46px; top: -18px; left: 66px; }
+  .c2 { width: 160px; height: 50px; top: 16%; left: -200px; animation-duration: 48s; animation-delay: 12s; }
+  .c2::before { width: 72px; height: 72px; top: -34px; left: 26px; }
+  .c2::after { width: 54px; height: 54px; top: -22px; left: 82px; }
+
+  @keyframes floatCloud {
+    from { transform: translateX(0); }
+    to { transform: translateX(calc(100vw + 350px)); }
+  }
+
+  #app {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 1060px;
+    margin: 0 auto;
+    padding: 12px 16px 24px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .btn-toy {
+    font-family: var(--font-main);
+    font-weight: 800;
+    border: none;
+    border-radius: var(--radius-lg);
+    padding: 13px 24px;
+    font-size: 1.18rem;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    transition: transform 0.12s ease, box-shadow 0.12s ease;
+    text-decoration: none;
+  }
+  .btn-toy:active { transform: translateY(4px); }
+
+  .btn-orange { background: var(--primary); color: #fff; box-shadow: 0 6px 0 var(--primary-dark); }
+  .btn-orange:active { box-shadow: 0 2px 0 var(--primary-dark); }
+
+  .btn-green { background: var(--green); color: #fff; box-shadow: 0 6px 0 var(--green-dark); }
+  .btn-green:active { box-shadow: 0 2px 0 var(--green-dark); }
+
+  .btn-teal { background: var(--secondary); color: #fff; box-shadow: 0 6px 0 var(--secondary-dark); }
+  .btn-teal:active { box-shadow: 0 2px 0 var(--secondary-dark); }
+
+  .btn-purple { background: var(--purple); color: #fff; box-shadow: 0 6px 0 var(--purple-dark); }
+  .btn-purple:active { box-shadow: 0 2px 0 var(--purple-dark); }
+
+  .btn-yellow { background: var(--accent); color: var(--text-dark); box-shadow: 0 6px 0 var(--accent-dark); }
+  .btn-yellow:active { box-shadow: 0 2px 0 var(--accent-dark); }
+
+  .btn-white { background: #fff; color: var(--text-dark); border: 3px solid #d8e2dc; box-shadow: 0 5px 0 #cbd5e1; }
+  .btn-white:active { box-shadow: 0 2px 0 #cbd5e1; }
+
+  .screen {
+    display: none;
+    flex-direction: column;
+    flex: 1;
+    animation: fadeIn 0.35s ease;
+  }
+  .screen.active { display: flex; }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .start-card {
+    background: rgba(255, 255, 255, 0.96);
+    border-radius: var(--radius-xl);
+    padding: 22px 20px;
+    box-shadow: 0 12px 30px rgba(35, 41, 70, 0.14);
+    border: 5px solid #ffffff;
+    text-align: center;
+    margin: auto 0;
+  }
+  .title-badge {
+    display: inline-block;
+    background: #fff3b0;
+    color: #9c6600;
+    font-weight: 800;
+    padding: 6px 18px;
+    border-radius: 999px;
+    font-size: 0.95rem;
+    margin-bottom: 6px;
+    border: 2px solid #ffd166;
+  }
+  .main-title {
+    font-size: clamp(1.85rem, 4.4vw, 2.9rem);
+    margin: 4px 0 6px;
+    color: #1d3557;
+    line-height: 1.15;
+    text-shadow: 2px 2px 0 #ffe8a3;
+  }
+  .animal-parade {
+    font-size: clamp(2rem, 4.8vw, 2.95rem);
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin: 8px 0 14px;
+    flex-wrap: wrap;
+  }
+  .animal-parade span {
+    display: inline-block;
+    animation: bounceSlow 2.2s infinite ease-in-out;
+  }
+  .animal-parade span:nth-child(2) { animation-delay: 0.2s; }
+  .animal-parade span:nth-child(3) { animation-delay: 0.4s; }
+  .animal-parade span:nth-child(4) { animation-delay: 0.6s; }
+  .animal-parade span:nth-child(5) { animation-delay: 0.8s; }
+  .animal-parade span:nth-child(6) { animation-delay: 1.0s; }
+
+  @keyframes bounceSlow {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+  }
+
+  .brief-instructions {
+    background: #f0f9ff;
+    border: 3px dashed #7cc6fe;
+    border-radius: var(--radius-lg);
+    padding: 11px 16px;
+    max-width: 760px;
+    margin: 0 auto 14px;
+    font-size: 1.08rem;
+    line-height: 1.42;
+    color: #1e3a5f;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .buddy-picker {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+  }
+  .buddy-label { font-weight: 800; font-size: 1.02rem; color: var(--text-muted); }
+  .buddy-btn {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    border: 3px solid #e2e8f0;
+    background: #f8fafc;
+    font-size: 1.7rem;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .buddy-btn.selected {
+    border-color: var(--primary);
+    background: #fff3e0;
+    transform: scale(1.14);
+    box-shadow: 0 4px 10px rgba(255, 123, 0, 0.25);
+  }
+
+  .levels-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 14px;
+    margin: 12px 0 18px;
+  }
+  .level-card {
+    background: #ffffff;
+    border-radius: var(--radius-lg);
+    padding: 15px;
+    border: 4px solid #e2e8f0;
+    cursor: pointer;
+    transition: all 0.18s ease;
+    text-align: center;
+    position: relative;
+  }
+  .level-card:hover { transform: translateY(-4px); }
+  .level-card.lvl-1 { border-color: #80ed99; background: linear-gradient(180deg, #f3fff6 0%, #ffffff 100%); }
+  .level-card.lvl-2 { border-color: #4cc9f0; background: linear-gradient(180deg, #f0fbff 0%, #ffffff 100%); }
+  .level-card.lvl-3 { border-color: #c77dff; background: linear-gradient(180deg, #faf2ff 0%, #ffffff 100%); }
+  .level-card.selected-lvl {
+    box-shadow: 0 0 0 4px var(--accent), 0 10px 20px rgba(0,0,0,0.1);
+    transform: translateY(-3px);
+  }
+  .level-icon { font-size: 2.4rem; margin-bottom: 4px; }
+  .level-title { font-size: 1.2rem; font-weight: 900; margin: 2px 0; }
+  .level-range {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-weight: 800;
+    font-size: 0.9rem;
+    margin: 4px 0 6px;
+  }
+  .lvl-1 .level-range { background: #d8f3dc; color: #1b4332; }
+  .lvl-2 .level-range { background: #caf0f8; color: #023e8a; }
+  .lvl-3 .level-range { background: #f3d5ff; color: #5a189a; }
+  .level-desc { font-size: 0.92rem; color: var(--text-muted); margin: 0; line-height: 1.35; }
+
+  .start-actions {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 8px;
+  }
+  .btn-play-big {
+    font-size: 1.42rem;
+    padding: 15px 34px;
+    border-radius: 999px;
+  }
+
+  .top-hud {
+    background: rgba(255, 255, 255, 0.96);
+    border-radius: var(--radius-lg);
+    padding: 10px 14px;
+    box-shadow: 0 6px 18px rgba(35, 41, 70, 0.1);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+  }
+  .hud-left, .hud-right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .icon-btn {
+    width: 44px;
+    height: 44px;
+    border-radius: 14px;
+    border: 3px solid #e2e8f0;
+    background: #fff;
+    font-size: 1.35rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 3px 0 #cbd5e1;
+  }
+  .icon-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 #cbd5e1; }
+
+  .hud-pill {
+    background: #f8fafc;
+    border: 2px solid #e2e8f0;
+    border-radius: 999px;
+    padding: 6px 13px;
+    font-weight: 800;
+    font-size: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .hud-score { background: #fff9db; border-color: #ffd43b; color: #8f5d00; }
+  .hud-lives { background: #fff0f3; border-color: #ffccd5; letter-spacing: 2px; font-size: 1.1rem; }
+
+  .progress-wrap {
+    flex: 1;
+    min-width: 145px;
+    max-width: 270px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .progress-label {
+    font-size: 0.85rem;
+    font-weight: 800;
+    color: var(--text-muted);
+    display: flex;
+    justify-content: space-between;
+  }
+  .progress-track {
+    height: 15px;
+    background: #e2e8f0;
+    border-radius: 999px;
+    overflow: hidden;
+    border: 2px solid #cbd5e1;
+  }
+  .progress-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #38b000, #70e000);
+    border-radius: 999px;
+    transition: width 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  .game-board {
+    background: rgba(255, 255, 255, 0.97);
+    border-radius: var(--radius-xl);
+    padding: 16px 18px 20px;
+    box-shadow: 0 12px 28px rgba(35, 41, 70, 0.12);
+    border: 5px solid #ffffff;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .challenge-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    background: #f4f9ff;
+    border: 3px solid #cce3ff;
+    border-radius: var(--radius-lg);
+    padding: 11px 15px;
+  }
+  .speak-btn {
+    width: 58px;
+    height: 58px;
+    min-width: 58px;
+    border-radius: 50%;
+    background: var(--primary);
+    color: #fff;
+    border: none;
+    font-size: 1.75rem;
+    cursor: pointer;
+    box-shadow: 0 5px 0 var(--primary-dark);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: pulseRing 2.5s infinite;
+  }
+  .speak-btn:active { transform: translateY(3px); box-shadow: 0 2px 0 var(--primary-dark); }
+
+  @keyframes pulseRing {
+    0% { box-shadow: 0 5px 0 var(--primary-dark), 0 0 0 0 rgba(255, 123, 0, 0.45); }
+    70% { box-shadow: 0 5px 0 var(--primary-dark), 0 0 0 12px rgba(255, 123, 0, 0); }
+    100% { box-shadow: 0 5px 0 var(--primary-dark), 0 0 0 0 rgba(255, 123, 0, 0); }
+  }
+
+  .instruction-box { flex: 1; text-align: left; }
+  .game-tag {
+    display: inline-block;
+    font-size: 0.8rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: #e0fbfc;
+    color: #006d77;
+    margin-bottom: 4px;
+  }
+  .instruction-text {
+    font-size: clamp(1.15rem, 2.7vw, 1.5rem);
+    font-weight: 900;
+    margin: 0;
+    color: var(--text-dark);
+    line-height: 1.25;
+  }
+
+  .habitat-stage {
+    border-radius: var(--radius-lg);
+    padding: 16px;
+    min-height: 210px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    position: relative;
+    border: 3px solid rgba(0,0,0,0.06);
+  }
+  .theme-granja { background: linear-gradient(180deg, #fff8e7 0%, #e9f5db 100%); border-color: #cfe1b9; }
+  .theme-bosque { background: linear-gradient(180deg, #e8f8f5 0%, #d8f3dc 100%); border-color: #b7e4c7; }
+  .theme-marinos { background: linear-gradient(180deg, #e0fbfc 0%, #bde0fe 100%); border-color: #90e0ef; }
+  .theme-dinosaurios { background: linear-gradient(180deg, #fff1e6 0%, #fde4cf 100%); border-color: #f4a261; }
+  .theme-insectos { background: linear-gradient(180deg, #fefae0 0%, #e9edc9 100%); border-color: #ccd5ae; }
+  .theme-selva { background: linear-gradient(180deg, #ecfdf5 0%, #bbf7d0 100%); border-color: #86efac; }
+
+  .stage-hint {
+    font-size: 0.94rem;
+    font-weight: 700;
+    color: var(--text-muted);
+    background: rgba(255,255,255,0.88);
+    padding: 4px 14px;
+    border-radius: 999px;
+  }
+
+  .animals-arena {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 11px;
+    max-width: 800px;
+    width: 100%;
+  }
+  .animal-token {
+    width: 74px;
+    height: 74px;
+    background: #ffffff;
+    border-radius: 22px;
+    border: 3px solid #e2e8f0;
+    box-shadow: 0 5px 0 #cbd5e1;
+    font-size: 2.65rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    position: relative;
+    transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+  }
+  .animal-token.compact {
+    width: 60px;
+    height: 60px;
+    font-size: 2.05rem;
+    border-radius: 17px;
+  }
+  .animal-token:hover { transform: scale(1.06); }
+  .animal-token.counted {
+    background: #fff9db;
+    border-color: #fcc419;
+    box-shadow: 0 5px 0 #f59f00;
+    animation: popToken 0.3s ease;
+  }
+  .count-badge {
+    position: absolute;
+    top: -9px;
+    right: -9px;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--primary);
+    color: #fff;
+    font-size: 0.95rem;
+    font-weight: 900;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+  }
+
+  @keyframes popToken {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.2) rotate(-5deg); }
+    100% { transform: scale(1.04); }
+  }
+
+  .grouping-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    width: 100%;
+    align-items: stretch;
+  }
+  @media (max-width: 680px) {
+    .grouping-layout { grid-template-columns: 1fr; }
+  }
+  .group-pool, .group-target-box {
+    background: rgba(255, 255, 255, 0.92);
+    border-radius: var(--radius-lg);
+    padding: 12px;
+    min-height: 150px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+  }
+  .group-pool { border: 3px dashed #94a3b8; }
+  .group-target-box {
+    border: 4px solid var(--primary);
+    background: #fffdf7;
+    box-shadow: inset 0 0 18px rgba(255, 190, 11, 0.15);
+  }
+  .box-header {
+    font-weight: 900;
+    font-size: 1.02rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .target-counter-pill {
+    background: var(--primary);
+    color: #fff;
+    padding: 3px 12px;
+    border-radius: 999px;
+    font-size: 1.08rem;
+  }
+
+  .compare-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    width: 100%;
+  }
+  @media (max-width: 640px) {
+    .compare-layout { grid-template-columns: 1fr; }
+  }
+  .compare-card {
+    background: rgba(255, 255, 255, 0.95);
+    border: 4px solid #3a86ff;
+    box-shadow: 0 7px 0 #2563eb;
+    border-radius: var(--radius-lg);
+    padding: 14px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    transition: transform 0.15s ease;
+  }
+  .compare-card:hover { transform: translateY(-3px); }
+  .compare-card:active { transform: translateY(3px); box-shadow: 0 2px 0 #2563eb; }
+  .compare-title {
+    font-weight: 900;
+    font-size: 1.05rem;
+    color: #1d3557;
+    background: #eff6ff;
+    padding: 4px 14px;
+    border-radius: 999px;
+  }
+  .compare-items {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    font-size: 2.2rem;
+  }
+  .compare-items.compact-cmp { font-size: 1.75rem; gap: 6px; }
+
+  .sequence-track {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    padding: 8px 4px;
+  }
+  .seq-node {
+    width: 80px;
+    height: 86px;
+    border-radius: 22px;
+    background: #ffffff;
+    border: 4px solid #3a86ff;
+    box-shadow: 0 6px 0 #2563eb;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.15rem;
+    font-weight: 900;
+    color: #1d3557;
+    position: relative;
+  }
+  .seq-node .node-deco { font-size: 1.05rem; line-height: 1; margin-bottom: 2px; }
+  .seq-node.missing {
+    background: #fff3b0;
+    border: 4px dashed var(--primary);
+    box-shadow: 0 6px 0 var(--primary-dark);
+    color: var(--primary-dark);
+    animation: pulseBox 1.6s infinite;
+  }
+  .seq-node.solved {
+    background: #d8f3dc;
+    border-color: var(--green);
+    box-shadow: 0 6px 0 var(--green-dark);
+    color: var(--green-dark);
+  }
+  .seq-arrow { font-size: 1.5rem; font-weight: 900; color: #64748b; }
+  @keyframes pulseBox {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.06); }
+  }
+
+  .options-bar {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+    padding-top: 4px;
+  }
+  .num-option-btn {
+    min-width: 94px;
+    min-height: 88px;
+    padding: 10px 18px;
+    border-radius: 22px;
+    background: #ffffff;
+    border: 4px solid #3a86ff;
+    box-shadow: 0 7px 0 #2563eb;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    transition: transform 0.12s ease;
+  }
+  .num-option-btn:hover { transform: translateY(-3px); }
+  .num-option-btn:active { transform: translateY(4px); box-shadow: 0 2px 0 #2563eb; }
+  .num-big { font-size: 2.3rem; font-weight: 900; line-height: 1; color: #1e293b; }
+  .dots-mini {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 3px;
+    max-width: 66px;
+  }
+  .dot-pip { width: 8px; height: 8px; border-radius: 50%; background: var(--primary); }
+
+  .keypad-panel {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+  }
+  .slate-display-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  .number-slate {
+    min-width: 126px;
+    height: 84px;
+    background: #1e293b;
+    color: #fde047;
+    border: 5px solid #94a3b8;
+    border-radius: 20px;
+    font-size: 3rem;
+    font-weight: 900;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    letter-spacing: 3px;
+    box-shadow: inset 0 4px 10px rgba(0,0,0,0.4);
+  }
+  .ten-frame-visual {
+    display: grid;
+    grid-template-columns: repeat(10, 18px);
+    grid-template-rows: repeat(2, 18px);
+    gap: 4px;
+    background: #f1f5f9;
+    padding: 8px;
+    border-radius: 12px;
+    border: 2px solid #cbd5e1;
+  }
+  .tf-cell {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: #e2e8f0;
+    transition: background 0.2s ease, transform 0.2s ease;
+  }
+  .tf-cell.filled { background: var(--green); transform: scale(1.1); }
+  .digit-keys {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    max-width: 620px;
+  }
+  .digit-key {
+    width: 56px;
+    height: 56px;
+    border-radius: 16px;
+    border: 3px solid #cbd5e1;
+    background: #ffffff;
+    box-shadow: 0 5px 0 #94a3b8;
+    font-family: var(--font-main);
+    font-size: 1.7rem;
+    font-weight: 900;
+    color: var(--text-dark);
+    cursor: pointer;
+  }
+  .digit-key:active { transform: translateY(3px); box-shadow: 0 2px 0 #94a3b8; }
+  .digit-key.key-clear { background: #ffe5ec; border-color: #ffb3c6; color: #c9184a; width: auto; padding: 0 16px; font-size: 1.15rem; }
+  .digit-key.key-ok { background: var(--green); border-color: var(--green-dark); box-shadow: 0 5px 0 var(--green-dark); color: #fff; width: auto; padding: 0 22px; font-size: 1.25rem; }
+
+  .feedback-banner {
+    min-height: 44px;
+    border-radius: 16px;
+    padding: 8px 16px;
+    font-size: 1.12rem;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    text-align: center;
+    opacity: 0;
+    transition: opacity 0.25s ease;
+  }
+  .feedback-banner.show { opacity: 1; }
+  .feedback-banner.ok { background: #d8f3dc; color: #1b4332; border: 2px solid #74c69d; }
+  .feedback-banner.err { background: #fff3bf; color: #8f5d00; border: 2px solid #ffd43b; }
+
+  .shake { animation: shakeAnim 0.4s ease; }
+  @keyframes shakeAnim {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-8px); }
+    50% { transform: translateX(8px); }
+    75% { transform: translateX(-5px); }
+  }
+
+  .summary-card {
+    background: rgba(255, 255, 255, 0.97);
+    border-radius: var(--radius-xl);
+    padding: 24px 20px;
+    box-shadow: 0 14px 34px rgba(35, 41, 70, 0.16);
+    text-align: center;
+    margin: auto 0;
+  }
+  .trophy-big { font-size: 4.3rem; animation: bounceSlow 1.8s infinite; }
+  .stats-row {
+    display: flex;
+    justify-content: center;
+    gap: 14px;
+    flex-wrap: wrap;
+    margin: 14px 0;
+  }
+  .stat-box {
+    background: #f8fafc;
+    border: 3px solid #e2e8f0;
+    border-radius: 20px;
+    padding: 12px 20px;
+    min-width: 140px;
+  }
+  .stat-val { font-size: 1.9rem; font-weight: 900; color: var(--primary); }
+  .stat-lbl { font-size: 0.92rem; font-weight: 800; color: var(--text-muted); }
+
+  .skills-rubric-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 10px;
+    text-align: left;
+    margin: 14px 0 20px;
+  }
+  .rubric-item {
+    background: #f0fdf4;
+    border: 2px solid #bbf7d0;
+    border-radius: 14px;
+    padding: 9px 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 0.9rem;
+    font-weight: 700;
+  }
+  .rubric-item.pending {
+    background: #f8fafc;
+    border-color: #e2e8f0;
+    color: var(--text-muted);
+  }
+
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.65);
+    z-index: 100;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 14px;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal-window {
+    background: #ffffff;
+    border-radius: 24px;
+    width: 100%;
+    max-width: 980px;
+    max-height: 90vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+  }
+  .modal-head {
+    background: #1d3557;
+    color: #fff;
+    padding: 14px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .modal-head h2 { margin: 0; font-size: 1.22rem; }
+  .modal-tabs {
+    display: flex;
+    gap: 8px;
+    padding: 10px 18px;
+    background: #f1f5f9;
+    border-bottom: 2px solid #e2e8f0;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  .tab-btn {
+    padding: 7px 14px;
+    border-radius: 999px;
+    border: 2px solid #cbd5e1;
+    background: #fff;
+    font-family: var(--font-main);
+    font-weight: 800;
+    cursor: pointer;
+    font-size: 0.9rem;
+  }
+  .tab-btn.active {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+  }
+  .search-input {
+    margin-left: auto;
+    padding: 7px 14px;
+    border-radius: 999px;
+    border: 2px solid #cbd5e1;
+    font-family: var(--font-main);
+    font-size: 0.9rem;
+    min-width: 210px;
+    user-select: text;
+  }
+  .modal-body {
+    padding: 16px 20px;
+    overflow-y: auto;
+    user-select: text;
+    line-height: 1.45;
+  }
+  .ped-card {
+    border: 2px solid #e2e8f0;
+    border-radius: 16px;
+    padding: 14px 16px;
+    margin-bottom: 12px;
+    background: #fafafa;
+  }
+  .ped-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 8px;
+    border-bottom: 2px dashed #e2e8f0;
+    padding-bottom: 6px;
+  }
+  .ped-title { font-size: 1.08rem; font-weight: 900; color: #1d3557; }
+  .ped-badge {
+    font-size: 0.8rem;
+    font-weight: 800;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: #dbeafe;
+    color: #1e40af;
+  }
+  .ped-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 6px 16px;
+    font-size: 0.92rem;
+  }
+  .ped-grid p { margin: 3px 0; }
+
+  .jump-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
+    gap: 10px;
+  }
+  .jump-item {
+    border: 2px solid #cbd5e1;
+    border-radius: 14px;
+    padding: 10px 12px;
+    background: #fff;
+    text-align: left;
+    cursor: pointer;
+    font-family: var(--font-main);
+    font-weight: 800;
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .jump-item:hover { border-color: var(--primary); background: #fff8f0; }
+  .jump-item.current { border-color: var(--green); background: #f0fdf4; }
+
+  #confetti-canvas {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 90;
+  }
+
+  @media (max-width: 600px) {
+    .animal-token { width: 62px; height: 62px; font-size: 2.15rem; }
+    .animal-token.compact { width: 52px; height: 52px; font-size: 1.85rem; }
+    .num-option-btn { min-width: 80px; min-height: 80px; }
+    .seq-node { width: 66px; height: 74px; font-size: 1.8rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="bg-decor">
+  <div class="cloud c1"></div>
+  <div class="cloud c2"></div>
+</div>
+<canvas id="confetti-canvas"></canvas>
+
+<div id="app">
+  <!-- ================= SCREEN 1: INICIO ================= -->
+  <section id="start-screen" class="screen active">
+    <div class="start-card">
+      <div class="title-badge">🎓 Kínder · Pensamiento Matemático (4 y 5 años) · 90 Actividades</div>
+      <h1 class="main-title">🐾 Mundo de los Números:<br>Aventura Animal 🐾</h1>
+
+      <div class="animal-parade" aria-hidden="true">
+        <span>🐄</span><span>🦊</span><span>🐙</span><span>🦕</span><span>🐝</span><span>🦁</span>
+      </div>
+
+      <div class="brief-instructions">
+        <button class="icon-btn" onclick="speakIntro()" title="Escuchar instrucciones">🔊</button>
+        <span>
+          <strong>¡Hola!</strong> Ayuda a los animalitos a <strong>contar, agrupar, comparar y descubrir números</strong> del 1 al 20.
+          Toca cada animal para contarlo y elige tu nivel favorito.
+        </span>
+      </div>
+
+      <div class="buddy-picker">
+        <span class="buddy-label">Elige tu compañero:</span>
+        <button class="buddy-btn selected" data-buddy="🦁" onclick="selectBuddy(this)">🦁</button>
+        <button class="buddy-btn" data-buddy="🦊" onclick="selectBuddy(this)">🦊</button>
+        <button class="buddy-btn" data-buddy="🦕" onclick="selectBuddy(this)">🦕</button>
+        <button class="buddy-btn" data-buddy="🐙" onclick="selectBuddy(this)">🐙</button>
+        <button class="buddy-btn" data-buddy="🐝" onclick="selectBuddy(this)">🐝</button>
+        <button class="buddy-btn" data-buddy="🐄" onclick="selectBuddy(this)">🐄</button>
+      </div>
+
+      <div class="levels-grid">
+        <div class="level-card lvl-1 selected-lvl" onclick="selectStartLevel(1, this)">
+          <div class="level-icon">🌱</div>
+          <div class="level-title">Nivel 1: Exploradores</div>
+          <div class="level-range">Números del 1 al 5 · 30 Juegos</div>
+          <p class="level-desc">Contar pequeñas colecciones, agrupar animalitos, comparar grupos y completar trenes (Actividades 1 a 30).</p>
+        </div>
+
+        <div class="level-card lvl-2" onclick="selectStartLevel(2, this)">
+          <div class="level-icon">🧭</div>
+          <div class="level-title">Nivel 2: Aventureros</div>
+          <div class="level-range">Números del 1 al 10 · 30 Juegos</div>
+          <p class="level-desc">Contar hasta 10, descubrir antecesor y sucesor, comparar y escribir cantidades (Actividades 31 a 60).</p>
+        </div>
+
+        <div class="level-card lvl-3" onclick="selectStartLevel(3, this)">
+          <div class="level-icon">🏆</div>
+          <div class="level-title">Nivel 3: Expertos</div>
+          <div class="level-range">Números del 1 al 20 · 30 Juegos</div>
+          <p class="level-desc">Contar hasta 20, series ascendentes y descendentes, antecesor/sucesor y retos combinados (Actividades 61 a 90).</p>
+        </div>
+      </div>
+
+      <div class="start-actions">
+        <button class="btn-toy btn-green btn-play-big" onclick="startGame(selectedLevel, false)">
+          ▶️ ¡JUGAR NIVEL! (30 Juegos)
+        </button>
+        <button class="btn-toy btn-orange" onclick="startGame(selectedLevel, true)">
+          ⚡ Sesión Rápida (10 Juegos)
+        </button>
+        <button class="btn-toy btn-teal" onclick="startGame('all', false)">
+          🚀 Maratón Total (90 Juegos)
+        </button>
+        <button class="btn-toy btn-white" onclick="openTeacherModal()">
+          👩‍🏫 Guía Docente (90 Juegos y Evaluación)
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SCREEN 2: JUEGO ACTIVO ================= -->
+  <section id="game-screen" class="screen">
+    <header class="top-hud">
+      <div class="hud-left">
+        <button class="icon-btn" onclick="goHome()" title="Volver al inicio">🏠</button>
+        <button class="icon-btn" id="sound-toggle-btn" onclick="toggleMute()" title="Activar/Desactivar sonido">🔊</button>
+        <button class="icon-btn" onclick="openJumpModal()" title="Elegir actividad de la lista">📋</button>
+        <div class="hud-pill" id="hud-level-badge">🌱 Nivel 1</div>
+      </div>
+
+      <div class="progress-wrap">
+        <div class="progress-label">
+          <span id="hud-buddy-track">🦁 Progreso</span>
+          <span id="hud-step-text">1 / 30</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="hud-progress-fill"></div>
+        </div>
+      </div>
+
+      <div class="hud-right">
+        <div class="hud-pill hud-score">⭐ <span id="hud-score">0</span></div>
+        <div class="hud-pill hud-lives" id="hud-lives">❤️❤️❤️❤️❤️</div>
+      </div>
+    </header>
+
+    <main class="game-board" id="game-board">
+      <div class="challenge-header">
+        <button class="speak-btn" onclick="speakCurrentChallenge()" title="Escuchar instrucción">🔊</button>
+        <div class="instruction-box">
+          <span class="game-tag" id="challenge-meta">Actividad 1 · Granja · Conteo</span>
+          <h2 class="instruction-text" id="challenge-instruction">Cargando desafío...</h2>
+        </div>
+      </div>
+
+      <div class="habitat-stage theme-granja" id="habitat-stage"></div>
+
+      <div class="feedback-banner" id="feedback-banner"></div>
+
+      <div class="options-bar" id="options-bar"></div>
+    </main>
+  </section>
+
+  <!-- ================= SCREEN 3: RESUMEN FINAL ================= -->
+  <section id="end-screen" class="screen">
+    <div class="summary-card">
+      <div class="trophy-big" id="end-trophy">🏆</div>
+      <h1 class="main-title" id="end-title">¡Felicitaciones, Explorador!</h1>
+      <p style="font-size:1.12rem; color:var(--text-muted); margin:4px 0 12px;" id="end-subtitle">
+        Completaste los desafíos matemáticos con los animalitos.
+      </p>
+
+      <div class="stats-row">
+        <div class="stat-box">
+          <div class="stat-val" id="end-score">0</div>
+          <div class="stat-lbl">⭐ Puntos</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-val" id="end-completed">30/30</div>
+          <div class="stat-lbl">🎯 Juegos Logrados</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-val" id="end-level-name">Nivel 1</div>
+          <div class="stat-lbl">🏅 Nivel Jugado</div>
+        </div>
+      </div>
+
+      <h3 style="margin:10px 0 6px; color:#1d3557;">📋 Indicadores de Evaluación Observados</h3>
+      <div class="skills-rubric-grid" id="end-rubric-grid"></div>
+
+      <div class="start-actions">
+        <button class="btn-toy btn-orange btn-play-big" onclick="replaySameMode()">
+          🔄 Volver a jugar
+        </button>
+        <button class="btn-toy btn-green" id="btn-next-level" onclick="playNextLevel()">
+          ➡️ Siguiente Nivel
+        </button>
+        <button class="btn-toy btn-white" onclick="openTeacherModal()">
+          👩‍🏫 Ver Guía y Rúbrica (90 Juegos)
+        </button>
+        <button class="btn-toy btn-white" onclick="goHome()">
+          🏠 Inicio
+        </button>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ================= MODAL GUÍA DOCENTE (90 JUEGOS + EVALUACIÓN) ================= -->
+<div class="modal-backdrop" id="teacher-modal" onclick="closeModalBackdrop(event, 'teacher-modal')">
+  <div class="modal-window">
+    <div class="modal-head">
+      <h2>👩‍🏫 Guía Pedagógica Docente: 90 Juegos (30 por Nivel) y Evaluación</h2>
+      <button class="btn-toy btn-orange" style="padding:7px 14px; font-size:0.95rem;" onclick="closeModal('teacher-modal')">✖ Cerrar</button>
+    </div>
+    <div class="modal-tabs">
+      <button class="tab-btn active" id="tab-lvl1" onclick="switchTeacherTab('lvl1', this)">🌱 Nivel 1 (1–30)</button>
+      <button class="tab-btn" id="tab-lvl2" onclick="switchTeacherTab('lvl2', this)">🧭 Nivel 2 (31–60)</button>
+      <button class="tab-btn" id="tab-lvl3" onclick="switchTeacherTab('lvl3', this)">🏆 Nivel 3 (61–90)</button>
+      <button class="tab-btn" id="tab-eval" onclick="switchTeacherTab('eval', this)">📊 Estrategias y Evaluación</button>
+      <input type="text" class="search-input" id="teacher-search" placeholder="🔍 Buscar actividad o habilidad..." oninput="filterTeacherCards()">
+    </div>
+    <div class="modal-body" id="teacher-modal-body"></div>
+  </div>
+</div>
+
+<!-- ================= MODAL SELECTOR RÁPIDO DE ACTIVIDAD ================= -->
+<div class="modal-backdrop" id="jump-modal" onclick="closeModalBackdrop(event, 'jump-modal')">
+  <div class="modal-window" style="max-width:780px;">
+    <div class="modal-head">
+      <h2>📋 Ir directamente a una actividad de esta sesión</h2>
+      <button class="btn-toy btn-orange" style="padding:7px 14px; font-size:0.95rem;" onclick="closeModal('jump-modal')">✖ Cerrar</button>
+    </div>
+    <div class="modal-body">
+      <div class="jump-grid" id="jump-grid"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+const SoundFX = (() => {
+  let ctx = null;
+  let muted = false;
+
+  function ensureCtx() {
+    if (!ctx) {
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (AudioCtx) ctx = new AudioCtx();
+    }
+    if (ctx && ctx.state === 'suspended') ctx.resume();
+  }
+
+  function playTone(freq, duration = 0.16, type = 'sine', gainVal = 0.18, delay = 0) {
+    if (muted) return;
+    ensureCtx();
+    if (!ctx) return;
+    const now = ctx.currentTime + delay;
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = type;
+    osc.frequency.setValueAtTime(freq, now);
+    gain.gain.setValueAtTime(0.001, now);
+    gain.gain.exponentialRampToValueAtTime(gainVal, now + 0.02);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start(now);
+    osc.stop(now + duration + 0.02);
+  }
+
+  return {
+    isMuted: () => muted,
+    toggleMute: () => {
+      muted = !muted;
+      if (muted && 'speechSynthesis' in window) window.speechSynthesis.cancel();
+      return muted;
+    },
+    pop: (step = 1) => {
+      const baseScale = [261.63, 293.66, 329.63, 349.23, 392.00, 440.00, 493.88, 523.25];
+      const freq = baseScale[(step - 1) % baseScale.length] * (step > 8 ? 1.25 : 1);
+      playTone(freq, 0.15, 'triangle', 0.22, 0);
+    },
+    click: () => playTone(480, 0.08, 'sine', 0.12, 0),
+    success: () => {
+      playTone(523.25, 0.14, 'triangle', 0.22, 0);
+      playTone(659.25, 0.14, 'triangle', 0.22, 0.11);
+      playTone(783.99, 0.28, 'triangle', 0.25, 0.22);
+    },
+    levelComplete: () => {
+      const notes = [523.25, 659.25, 783.99, 1046.50];
+      notes.forEach((n, i) => playTone(n, 0.22, 'triangle', 0.24, i * 0.13));
+    },
+    gentleTryAgain: () => {
+      playTone(310, 0.18, 'sine', 0.16, 0);
+      playTone(260, 0.24, 'sine', 0.16, 0.16);
+    }
+  };
+})();
+
+function speakText(text) {
+  if (SoundFX.isMuted()) return;
+  if (!('speechSynthesis' in window)) return;
+  try {
+    window.speechSynthesis.cancel();
+    const utter = new SpeechSynthesisUtterance(text);
+    utter.lang = 'es-ES';
+    utter.rate = 0.92;
+    utter.pitch = 1.12;
+    window.speechSynthesis.speak(utter);
+  } catch (e) {}
+}
+
+function speakIntro() {
+  SoundFX.click();
+  speakText('¡Hola! Bienvenido al Mundo de los Números. Elige tu animal compañero, selecciona un nivel y toca el botón verde Jugar.');
+}
+
+const GAMES_DB = [
+  {
+    "id": 1,
+    "level": 1,
+    "levelName": "Nivel 1: Exploradores (1 al 5)",
+    "title": "1. El Gallinero Despierto",
+    "habitat": "Granja",
+    "themeClass": "theme-granja",
+    "skillKey": "conteo_1a1",
+    "skillLabel": "Conteo ordenado (1 al 3)",
+    "objective": "Contar colecciones pequeñas hasta 3 manteniendo la correspondencia uno a uno.",
+    "instructionChild": "Toca cada pollito para contarlo y elige cuántos hay.",
+    "materials": "Pollitos de juguete o fichas amarillas, cartón con dibujo de corral, tarjetas numéricas del 1 al 3.",
+    "steps": "1. Colocar 3 pollitos sobre el corral. 2. Pedir al niño que toque cada pollito diciendo su número en voz alta. 3. Asociar el total con el número 3.",
+    "modality": "Individual o en parejas en rincón de matemáticas.",
+    "variant": "Aumentar a 5 pollitos dispersos en el corral.",
+    "type": "count_pick",
+    "animal": "🐥",
+    "count": 3,
+    "options": [
+      1,
+      2,
+      3
+    ],
+    "answer": 3,
+    "answerText": "3 pollitos"
+  },
+  {
+    "id": 2,
+    "level": 1,
+    "levelName": "Nivel 1: Exploradores (1 al 5)",
+    "title": "2. Un Solo Sol en la Selva",
+    "habitat": "Selva",
+    "themeClass": "theme-selva",
+    "skillKey": "reconocimiento",
+    "skillLabel": "Reconocer el número 1 y la unidad",
+    "objective": "Identificar la cantidad unitaria (1) y asociarla con el símbolo numérico 1.",
+    "instructionChild": "Mira al tucán solitario. Tócalo y elige el número 1.",
+    "materials": "Tarjeta grande con el número 1, un peluche o figura de tucán y una ficha.",
+    "steps": "1. Mostrar un único elemento en la mesa. 2. Verbalizar 'hay uno'. 3. Seleccionar el símbolo 1 entre las tarjetas.",
+    "modality": "Individual.",
+    "variant": "Buscar en la sala objetos de los que haya solo 1 unidad.",
+    "type": "count_pick",
+    "animal": "🦜",
+    "count": 1,
+    "options": [
+      1,
+      2,
+      3
+    ],
+    "answer": 1,
+    "answerText": "1 tucán"
+  },
+  {
+    "id": 3,
+    "level": 1,
+    "levelName": "Nivel 1: Exploradores (1 al 5)",
+    "title": "3. Huevos en el Nido de Dino",
+    "habitat": "Dinosaurios",
+    "themeClass": "theme-dinosaurios",
+    "skillKey": "conteo_1a1",
+    "skillLabel": "Conteo y subitización (2 elementos)",
+    "objective": "Reconocer instantáneamente y contar colecciones de 2 elementos.",
+    "instructionChild": "Cuenta los huevos de dinosaurio en el nido y elige su número.",
+    "materials": "Nido hecho con lana o papel kraft y 2 huevos de plástico.",
+    "steps": "1. Observar el nido y tocar cada huevo. 2. Asociar la pareja de huevos con el número 2.",
+    "modality": "Individual.",
+    "variant": "Comparar un nido con 2 huevos y otro con 4 huevos.",
+    "type": "count_pick",
+    "animal": "🥚",
+    "count": 2,
+    "options": [
+      1,
+      2,
+      4
+    ],
+    "answer": 2,
+    "answerText": "2 huevos"
+  },
+  {
+    "id": 4,
+    "level": 1,
+    "levelName": "Nivel 1: Exploradores (1 al 5)",
+    "title": "4. Saltos de Rana en el Estanque",
+    "habitat": "Bosque",
+    "themeClass": "theme-bosque",
+    "skillKey": "reconocimiento",
+    "skillLabel": "Reconocer números y cantidades (1 al 4)",
+    "objective": "Reconocer grafías numéricas del 1 al 4 y asociarlas con una colección de animales.",
+    "instructionChild": "¿Cuántas ranitas saltan en el estanque? Toca su número.",
+    "materials": "Aros verdes en el suelo (hojas de nenúfar) y tarjetas grandes con números 1 al 4.",
+    "steps": "1. Juego motor: 4 niños actúan como ranitas saltando dentro de los aros. 2. El grupo cuenta cuántas ranas hay y levanta el cartel correcto.",
+    "modality": "Juego de movimiento grupal y refuerzo digital.",
+    "variant": "Mostrar primero el número y pedir que esa cantidad de niños salte como ranas.",
+    "type": "count_pick",
+    "animal": "🐸",
+    "count": 4,
+    "options": [
+      2,
+      3,
+      4
+    ],
+    "answer": 4,
+    "answerText": "4 ranitas"
+  },
+  {
+    "id": 5,
+    "level": 1,
+    "levelName": "Nivel 1: Exploradores (1 al 5)",
+    "title": "5. El Tractor de los Cerditos",
+    "habitat": "Granja",
+    "themeClass": "theme-granja",
+    "skillKey": "agrupacion",
+    "skillLabel": "Agrupar elementos según cantidad (3)",
+    "objective": "Formar un conjunto de exactamente 3 elementos a partir de una colección mayor.",
+    "instructionChild": "Sube exactamente 3 cerditos al tractor de la granja.",
+    "materials": "Caja decorada como tractor y 5 figuras de cerditos.",
+    "steps": "1. Presentar 5 cerditos en el corral. 2. Solicitar que suban solo 3 al tractor. 3. Verificar contando los cerditos dentro.",
+    "modality": "Pequeños grupos con material concreto.",
+    "variant": "Pedir que suban 3 cerditos y luego preguntar cuántos quedaron afuera.",
+    "type": "group_animals",
+    "animal": "🐖",
+    "poolCount": 5,
+    "targetCount": 3,
+    "containerName": "🚜 Tractor",
+    "answer": 3,
+    "answerText": "3 cerditos en el tractor"
+  },
+  {
+    "id": 6,
+    "level": 1,
+    "levelName": "Nivel 1: Exploradores (1 al 5)",
+    "title": "6. Burbujas del Arrecife",
+    "habitat": "Marinos",
+    "themeClass": "theme-marinos",
+    "skillKey": "relacion_num_cant",
+    "skillLabel": "Contar y asociar cantidad hasta 5",
+    "objective": "Contar ordenadamente hasta 5 elementos y vincular el cardinal final con su símbolo.",
+    "instructionChild": "Cuenta los pececitos de colores y toca el número correcto.",
+    "materials": "Pecera de cartulina azul, 5 peces de goma EVA y pinzas de ropa.",
+    "steps": "1. Contar los peces tocándolos de izquierda a derecha. 2. Colocar una pinza sobre el número 5 en la tira numérica.",
+    "modality": "Individual.",
+    "variant": "Mezclar peces de dos colores y contar todos juntos hasta 5.",
+    "type": "count_pick",
+    "animal": "🐠",
+    "count": 5,
+    "options": [
+      3,
+      4,
+      5
+    ],
+    "answer": 5,
+    "answerText": "5 pececitos"
+  },
+  {
+    "id": 7,
+    "level": 1,
+    "levelName": "Nivel 1: Exploradores (1 al 5)",
+    "title": "7. El Tren de las Mariquitas",
+    "habitat": "Insectos",
+    "themeClass": "theme-insectos",
+    "skillKey": "secuencias",
+    "skillLabel": "Completar secuencia numérica simple (1-2-3)",
+    "objective": "Identificar el número faltante en una serie ordenada del 1 al 3.",
+    "instructionChild": "¡Se cayó un número del tren! ¿Qué vagón falta entre el 1 y el 3?",
+    "materials": "3 cajas de zapatos unidas como vagones con carteles 1, vacío y 3.",
+    "steps": "1. Recorrer el tren diciendo 1... (silencio)... 3. 2. Descubrir qué número falta y colocar la tarjeta 2.",
+    "modality": "En parejas.",
+    "variant": "Ocultar el último vagón (3) o presentar la serie del 1 al 4.",
+    "type": "sequence_fill",
+    "deco": "🐞",
+    "sequence": [
+      1,
+      null,
+      3
+    ],
+    "options": [
+      2,
+      4,
+      5
+    ],
+    "answer": 2,
+    "answerText": "Número 2"
+  },
+  {
+    "id": 8,
+    "level": 1,
+    "levelName": "Nivel 1: Exploradores (1 al 5)",
+    "title": "8. Plátanos para el Mono Tití",
+    "habitat": "Selva",
+    "themeClass": "theme-selva",
+    "skillKey": "agrupacion",
+    "skillLabel": "Agrupar hasta 4 elementos",
+    "objective": "Seleccionar y agrupar una cantidad dada (4) en un contenedor.",
+    "instructionChild": "Pon 4 plátanos dulces en la canasta del mono.",
+    "materials": "Canasta de mimbre, plátanos de plástico o fichas amarillas y dado del 1 al 4.",
+    "steps": "1. Mostrar la tarjeta con el número 4. 2. El niño deposita plátanos contando 1, 2, 3 y 4.",
+    "modality": "Individual o en parejas.",
+    "variant": "Lanzar un dado adaptado (1 a 4) para decidir cuántos plátanos dar al mono.",
+    "type": "group_animals",
+    "animal": "🍌",
+    "poolCount": 5,
+    "targetCount": 4,
+    "containerName": "🐒 Canasta del Mono",
+    "answer": 4,
+    "answerText": "4 plátanos"
+  },
+  {
+    "id": 9,
+    "level": 1,
+    "levelName": "Nivel 1: Exploradores (1 al 5)",
+    "title": "9. ¿Dónde hay MÁS vaquitas?",
+    "habitat": "Granja",
+    "themeClass": "theme-granja",
+    "skillKey": "relacion_num_cant",
+    "skillLabel": "Comparar colecciones (más elementos, 1 al 5)",
+    "objective": "Comparar visualmente y mediante conteo dos grupos pequeños hasta 5 para identificar cuál tiene más.",
+    "instructionChild": "Mira los dos corrales. Toca el corral donde hay MÁS vaquitas.",
+    "materials": "Dos platos de cartón y figuras de vacas (2 en uno y 4 en otro).",
+    "steps": "1. Contar las vacas de cada plato. 2. Comparar las cantidades y señalar el grupo mayor (4).",
+    "modality": "En parejas.",
+    "variant": "Preguntar dónde hay MENOS vaquitas.",
+    "type": "compare_groups",
+    "compareMode": "more",
+    "animal": "🐄",
+    "leftCount": 2,
+    "rightCount": 4,
+    "answer": "right",
+    "answerText": "El corral derecho (4 vaquitas > 2 vaquitas)"
+  },
+  {
+    "id": 10,
+    "level": 1,
+    "levelName": "Nivel 1: Exploradores (1 al 5)",
+    "title": "10. La Cueva de los Zorritos",
+    "habitat": "Bosque",
+    "themeClass": "theme-bosque",
+    "skillKey": "agrupacion",
+    "skillLabel": "Formar grupos de 5 elementos",
+    "objective": "Agrupar 5 animales dentro de un espacio delimitado.",
+    "instructionChild": "¡Viene la noche! Guarda 5 zorritos dentro de su cueva.",
+    "materials": "Caja túnel como cueva y 5 figuras de zorros.",
+    "steps": "1. Contar en voz alta mientras cada zorrito entra a la cueva hasta llegar a 5.",
+    "modality": "Pequeños grupos.",
+    "variant": "Pedir que entren 3 zorritos primero y luego 2 más para completar 5.",
+    "type": "group_animals",
+    "animal": "🦊",
+    "poolCount": 5,
+    "targetCount": 5,
+    "containerName": "🏕️ Cueva del Bosque",
+    "answer": 5,
+    "answerText": "5 zorritos"
+  },
+  {
+    "id": 11,
+    "level": 1,
+    "levelName": "Nivel 1: Exploradores (1 al 5)",
+    "title": "11. Piedras del Río Saltarín",
+    "habitat": "Bosque",
+    "themeClass": "theme-bosque",
+    "skillKey": "secuencias",
+    "skillLabel": "Completar serie numérica hasta 5",
+    "objective": "Completar una secuencia numérica ascendente del 2 al 5.",
+    "instructionChild": "Ayuda al castor a cruzar el río. ¿Qué piedra falta?",
+    "materials": "Cojines o círculos de cartón en el suelo numerados 2, 3, ?, 5.",
+    "steps": "1. Saltar sobre las piedras diciendo 2, 3... 2. Elegir la piedra con el número 4.",
+    "modality": "Juego de movimiento en sala o patio.",
+    "variant": "Quitar dos piedras de la secuencia del 1 al 5.",
+    "type": "sequence_fill",
+    "deco": "🦫",
+    "sequence": [
+      2,
+      3,
+      null,
+      5
+    ],
+    "options": [
+      1,
+      4,
+      5
+    ],
+    "answer": 4,
+    "answerText": "Número 4"
+  },
+  {
+    "id": 12,
+    "level": 1,
+    "levelName": "Nivel 1: Exploradores (1 al 5)",
+    "title": "12. Pizarra de los Leones",
+    "habitat": "Selva",
+    "themeClass": "theme-selva",
+    "skillKey": "escritura",
+    "skillLabel": "Representar cantidad escribiendo el número (3)",
+    "objective": "Contar una colección de 3 elementos y registrar su cardinal en la pizarra numérica.",
+    "instructionChild": "Cuenta los leones y escribe el número en la pizarra.",
+    "materials": "Pizarra individual con plumón o bandeja con sémola/arena para trazar números.",
+    "steps": "1. Contar los 3 leones uno por uno. 2. Trazar o marcar el número 3 en la pizarra.",
+    "modality": "Individual.",
+    "variant": "Copiar el trazo del número 3 en bandeja sensorial antes de marcarlo.",
+    "type": "write_number",
+    "animal": "🦁",
+    "count": 3,
+    "answer": 3,
+    "answerText": "Escribir el número 3"
+  },
+  {
+    "id": 13,
+    "level": 1,
+    "levelName": "Nivel 1: Exploradores (1 al 5)",
+    "title": "13. Tentáculos del Pulpo Amigo",
+    "habitat": "Marinos",
+    "themeClass": "theme-marinos",
+    "skillKey": "conteo_1a1",
+    "skillLabel": "Conteo ordenado hasta 4",
+    "objective": "Contar 4 animales marinos dispersos respetando el orden numérico.",
+    "instructionChild": "Toca cada pulpito morado para contarlo y elige su número.",
+    "materials": "4 pulpitos de goma EVA y tarjetas del 1 al 5.",
+    "steps": "1. Contar tocando cada pulpo. 2. Identificar el símbolo 4.",
+    "modality": "Individual.",
+    "variant": "Contar 4 pulpos dispuestos en círculo sin repetir ninguno.",
+    "type": "count_pick",
+    "animal": "🐙",
+    "count": 4,
+    "options": [
+      2,
+      4,
+      5
+    ],
+    "answer": 4,
+    "answerText": "4 pulpitos"
+  },
+  {
+    "id": 14,
+    "level": 1,
+    "levelName": "Nivel 1: Exploradores (1 al 5)",
+    "title": "14. Hojas para el Triceratops",
+    "habitat": "Dinosaurios",
+    "themeClass": "theme-dinosaurios",
+    "skillKey": "agrupacion",
+    "skillLabel": "Agrupar 2 elementos",
+    "objective": "Formar un grupo de 2 elementos a partir de una colección de 5.",
+    "instructionChild": "Dale exactamente 2 hojas verdes al dinosaurio bebé.",
+    "materials": "5 hojas de árbol (reales o de cartulina) y figura de dinosaurio.",
+    "steps": "1. Seleccionar 2 hojas contando 1 y 2. 2. Confirmar la colección formada.",
+    "modality": "Individual.",
+    "variant": "Dar 2 hojas a un dinosaurio y 3 hojas a otro.",
+    "type": "group_animals",
+    "animal": "🌿",
+    "poolCount": 5,
+    "targetCount": 2,
+    "containerName": "🦕 Plato del Dino",
+    "answer": 2,
+    "answerText": "2 hojas"
+  },
+  {
+    "id": 15,
+    "level": 1,
+    "levelName": "Nivel 1: Exploradores (1 al 5)",
+    "title": "15. ¿Dónde hay MENOS abejitas?",
+    "habitat": "Insectos",
+    "themeClass": "theme-insectos",
+    "skillKey": "relacion_num_cant",
+    "skillLabel": "Comparar colecciones (menos elementos, 1 al 5)",
+    "objective": "Comparar dos grupos de insectos hasta 5 e identificar el grupo con menor cantidad.",
+    "instructionChild": "Observa las dos flores. Toca donde hay MENOS abejitas.",
+    "materials": "Dos flores de cartulina y abejas de juguete (5 en una y 2 en otra).",
+    "steps": "1. Contar las abejas de cada flor. 2. Señalar la flor que tiene menos (2).",
+    "modality": "En parejas.",
+    "variant": "Igualar ambos grupos agregando abejas donde hay menos.",
+    "type": "compare_groups",
+    "compareMode": "less",
+    "animal": "🐝",
+    "leftCount": 5,
+    "rightCount": 2,
+    "answer": "right",
+    "answerText": "La flor derecha (2 abejitas < 5 abejitas)"
+  },
+  {
+    "id": 16,
+    "level": 1,
+    "levelName": "Nivel 1: Exploradores (1 al 5)",
+    "title": "16. El Vagón Final de la Granja",
+    "habitat": "Granja",
+    "themeClass": "theme-granja",
+    "skillKey": "secuencias",
+    "skillLabel": "Completar secuencia ascendente (1-2-3-4)",
+    "objective": "Identificar el número que continúa una serie ascendente hasta 4.",
+    "instructionChild": "Completa el último vagón del tren: 1, 2, 3, ¿cuál sigue?",
+    "materials": "4 bloques encajables numerados del 1 al 4.",
+    "steps": "1. Contar 1, 2, 3 siguiendo los vagones. 2. Colocar el bloque número 4 al final.",
+    "modality": "Individual.",
+    "variant": "Continuar la serie hasta el vagón 5.",
+    "type": "sequence_fill",
+    "deco": "🚜",
+    "sequence": [
+      1,
+      2,
+      3,
+      null
+    ],
+    "options": [
+      2,
+      4,
+      5
+    ],
+    "answer": 4,
+    "answerText": "Número 4"
+  },
+  {
+    "id": 17,
+    "level": 1,
+    "levelName": "Nivel 1: Exploradores (1 al 5)",
+    "title": "17. Pizarra de los Cangrejos",
+    "habitat": "Marinos",
+    "themeClass": "theme-marinos",
+    "skillKey": "escritura",
+    "skillLabel": "Contar y escribir el número 4",
+    "objective": "Contar 4 animales marinos y escribir el símbolo 4 en la pizarra.",
+    "instructionChild": "Cuenta los cangrejos de la playa y escribe el número en la pizarra.",
+    "materials": "4 fichas de cangrejos y pizarra acrílica.",
+    "steps": "1. Tocar cada cangrejo contando hasta 4. 2. Escribir el número 4 en la pizarra.",
+    "modality": "Individual.",
+    "variant": "Representar el 4 con los dedos de una mano antes de escribirlo.",
+    "type": "write_number",
+    "animal": "🦀",
+    "count": 4,
+    "answer": 4,
+    "answerText": "Escribir el número 4"
+  },
+  {
+    "id": 18,
+    "level": 1,
+    "levelName": "Nivel 1: Exploradores (1 al 5)",
+    "title": "18. Flores para las Mariposas",
+    "habitat": "Insectos",
+    "themeClass": "theme-insectos",
+    "skillKey": "conteo_1a1",
+    "skillLabel": "Conteo ordenado hasta 5",
+    "objective": "Contar 5 mariposas respetando la correspondencia uno a uno.",
+    "instructionChild": "Cuenta las mariposas que vuelan y elige cuántos hay.",
+    "materials": "5 mariposas de papel y tarjetas numéricas del 1 al 5.",
+    "steps": "1. Señalar cada mariposa diciendo su número. 2. Reconocer el total: 5.",
+    "modality": "Individual.",
+    "variant": "Agrupar las 5 mariposas por color y volver a contarlas.",
+    "type": "count_pick",
+    "animal": "🦋",
+    "count": 5,
+    "options": [
+      1,
+      3,
+      5
+    ],
+    "answer": 5,
+    "answerText": "5 mariposas"
+  },
+  {
+    "id": 19,
+    "level": 1,
+    "levelName": "Nivel 1: Exploradores (1 al 5)",
+    "title": "19. Balsa de los Hipopótamos",
+    "habitat": "Selva",
+    "themeClass": "theme-selva",
+    "skillKey": "agrupacion",
+    "skillLabel": "Agrupar 4 animales en transporte",
+    "objective": "Formar un grupo exacto de 4 animales dentro de una balsa.",
+    "instructionChild": "Sube 4 hipopótamos a la balsa para cruzar el río.",
+    "materials": "Cartón azul como río, bandeja como balsa y 5 figuras de hipopótamos.",
+    "steps": "1. Colocar 4 hipopótamos en la balsa contando uno por uno. 2. Verificar que quede 1 en la orilla.",
+    "modality": "En parejas.",
+    "variant": "Subir 5 hipopótamos si la balsa es más grande.",
+    "type": "group_animals",
+    "animal": "🦛",
+    "poolCount": 5,
+    "targetCount": 4,
+    "containerName": "🛶 Balsa del Río",
+    "answer": 4,
+    "answerText": "4 hipopótamos"
+  },
+  {
+    "id": 20,
+    "level": 1,
+    "levelName": "Nivel 1: Exploradores (1 al 5)",
+    "title": "20. El Primer Vagón del Bosque",
+    "habitat": "Bosque",
+    "themeClass": "theme-bosque",
+    "skillKey": "secuencias",
+    "skillLabel": "Identificar inicio de secuencia (1-2-3-4)",
+    "objective": "Reconocer el número inicial (1) en una secuencia ordenada.",
+    "instructionChild": "¿Con qué número empieza el tren del bosque? Falta el primero.",
+    "materials": "Tira numérica con el primer casillero en blanco seguido de 2, 3, 4.",
+    "steps": "1. Observar los números 2, 3, 4. 2. Descubrir que antes del 2 va el 1.",
+    "modality": "Individual.",
+    "variant": "Completar una tira donde falten el 1 y el 3.",
+    "type": "sequence_fill",
+    "deco": "🐿️",
+    "sequence": [
+      null,
+      2,
+      3,
+      4
+    ],
+    "options": [
+      1,
+      3,
+      5
+    ],
+    "answer": 1,
+    "answerText": "Número 1"
+  },
+  {
+    "id": 21,
+    "level": 1,
+    "levelName": "Nivel 1: Exploradores (1 al 5)",
+    "title": "21. Pizarra de las Estrellas de Mar",
+    "habitat": "Marinos",
+    "themeClass": "theme-marinos",
+    "skillKey": "escritura",
+    "skillLabel": "Contar y escribir el número 5",
+    "objective": "Contar 5 estrellas de mar y escribir el número 5 en la pizarra.",
+    "instructionChild": "Cuenta todas las estrellas de mar y escribe el número 5 en la pizarra.",
+    "materials": "5 estrellas de mar y pizarra con cuadrícula.",
+    "steps": "1. Contar las 5 estrellas. 2. Observar cómo se llenan 5 espacios en la caja de puntos y escribir 5.",
+    "modality": "Individual.",
+    "variant": "Escribir todos los números del 1 al 5 en orden.",
+    "type": "write_number",
+    "animal": "⭐",
+    "count": 5,
+    "answer": 5,
+    "answerText": "Escribir el número 5"
+  },
+  {
+    "id": 22,
+    "level": 1,
+    "levelName": "Nivel 1: Exploradores (1 al 5)",
+    "title": "22. ¿Dónde hay MÁS dinosaurios?",
+    "habitat": "Dinosaurios",
+    "themeClass": "theme-dinosaurios",
+    "skillKey": "relacion_num_cant",
+    "skillLabel": "Comparar colecciones (4 vs 5)",
+    "objective": "Distinguir entre colecciones cercanas (4 y 5) mediante conteo preciso.",
+    "instructionChild": "Cuenta ambos grupos con cuidado. Toca donde hay MÁS dinosaurios.",
+    "materials": "9 dinosaurios separados en dos grupos (5 y 4).",
+    "steps": "1. Contar el grupo izquierdo (5) y el derecho (4). 2. Concluir que 5 es más que 4.",
+    "modality": "En parejas.",
+    "variant": "Agregar un dinosaurio al grupo de 4 para que ambos tengan 5.",
+    "type": "compare_groups",
+    "compareMode": "more",
+    "animal": "🦖",
+    "leftCount": 5,
+    "rightCount": 4,
+    "answer": "left",
+    "answerText": "El grupo izquierdo (5 > 4)"
+  },
+  {
+    "id": 23,
+    "level": 1,
+    "levelName": "Nivel 1: Exploradores (1 al 5)",
+    "title": "23. Zanahorias para el Conejito",
+    "habitat": "Granja",
+    "themeClass": "theme-granja",
+    "skillKey": "agrupacion",
+    "skillLabel": "Agrupar 5 zanahorias",
+    "objective": "Formar una colección completa de 5 elementos.",
+    "instructionChild": "El conejito tiene mucha hambre. Pon 5 zanahorias en su cesta.",
+    "materials": "Cesta pequeña y 5 zanahorias de juguete o palitos naranjas.",
+    "steps": "1. Depositar 5 zanahorias contando hasta 5. 2. Verificar que la cesta tenga 5.",
+    "modality": "Individual.",
+    "variant": "Repartir las 5 zanahorias entre dos conejos (3 y 2).",
+    "type": "group_animals",
+    "animal": "🥕",
+    "poolCount": 5,
+    "targetCount": 5,
+    "containerName": "🐰 Cesta del Conejo",
+    "answer": 5,
+    "answerText": "5 zanahorias"
+  },
+  {
+    "id": 24,
+    "level": 1,
+    "levelName": "Nivel 1: Exploradores (1 al 5)",
+    "title": "24. El Camino de los Caracoles",
+    "habitat": "Insectos",
+    "themeClass": "theme-insectos",
+    "skillKey": "secuencias",
+    "skillLabel": "Completar secuencia completa (1 al 5)",
+    "objective": "Completar una secuencia de 5 números del 1 al 5.",
+    "instructionChild": "Completa el camino de los caracoles: 1, 2, ¿qué sigue?, 4, 5.",
+    "materials": "5 tarjetas circulares numeradas del 1 al 5.",
+    "steps": "1. Recitar la serie del 1 al 5. 2. Colocar el número 3 en el centro.",
+    "modality": "Individual.",
+    "variant": "Desordenar las 5 tarjetas y pedir al niño que las ordene del 1 al 5.",
+    "type": "sequence_fill",
+    "deco": "🐌",
+    "sequence": [
+      1,
+      2,
+      null,
+      4,
+      5
+    ],
+    "options": [
+      2,
+      3,
+      5
+    ],
+    "answer": 3,
+    "answerText": "Número 3"
+  },
+  {
+    "id": 25,
+    "level": 1,
+    "levelName": "Nivel 1: Exploradores (1 al 5)",
+    "title": "25. Ovejitas Dormilonas",
+    "habitat": "Granja",
+    "themeClass": "theme-granja",
+    "skillKey": "conteo_1a1",
+    "skillLabel": "Conteo y asociación (3 elementos)",
+    "objective": "Contar 3 ovejas y asociar rápidamente la cantidad con su número.",
+    "instructionChild": "Cuenta las ovejitas antes de dormir y toca su número.",
+    "materials": "3 pompones de algodón y corral de cartón.",
+    "steps": "1. Tocar cada oveja diciendo 1, 2, 3. 2. Seleccionar el número 3.",
+    "modality": "Individual.",
+    "variant": "Contar con los ojos cerrados cuántas palmadas da la educadora (hasta 5).",
+    "type": "count_pick",
+    "animal": "🐑",
+    "count": 3,
+    "options": [
+      2,
+      3,
+      5
+    ],
+    "answer": 3,
+    "answerText": "3 ovejitas"
+  },
+  {
+    "id": 26,
+    "level": 1,
+    "levelName": "Nivel 1: Exploradores (1 al 5)",
+    "title": "26. Pizarra de los Koalas",
+    "habitat": "Selva",
+    "themeClass": "theme-selva",
+    "skillKey": "escritura",
+    "skillLabel": "Contar y escribir el número 2",
+    "objective": "Contar una pareja de animales y escribir el número 2.",
+    "instructionChild": "Cuenta los koalas abrazados al árbol y escribe el número en la pizarra.",
+    "materials": "2 figuras de koalas y pizarra individual.",
+    "steps": "1. Contar 1, 2. 2. Escribir el número 2 en la pizarra.",
+    "modality": "Individual.",
+    "variant": "Dibujar 2 hojas de eucalipto junto al número 2.",
+    "type": "write_number",
+    "animal": "🐨",
+    "count": 2,
+    "answer": 2,
+    "answerText": "Escribir el número 2"
+  },
+  {
+    "id": 27,
+    "level": 1,
+    "levelName": "Nivel 1: Exploradores (1 al 5)",
+    "title": "27. ¿Dónde hay MENOS ballenas?",
+    "habitat": "Marinos",
+    "themeClass": "theme-marinos",
+    "skillKey": "relacion_num_cant",
+    "skillLabel": "Comparar colecciones (1 vs 3)",
+    "objective": "Comparar una colección unitaria (1) con una colección de 3 elementos.",
+    "instructionChild": "Mira el océano. Toca el lado donde hay MENOS ballenas.",
+    "materials": "4 ballenas de juguete separadas en 1 y 3.",
+    "steps": "1. Observar ambos grupos. 2. Tocar el grupo que tiene solo 1 ballena.",
+    "modality": "Individual.",
+    "variant": "Preguntar cuántas ballenas faltan para tener 3 en ambos lados.",
+    "type": "compare_groups",
+    "compareMode": "less",
+    "animal": "🐋",
+    "leftCount": 1,
+    "rightCount": 3,
+    "answer": "left",
+    "answerText": "El lado izquierdo (1 ballena < 3 ballenas)"
+  },
+  {
+    "id": 28,
+    "level": 1,
+    "levelName": "Nivel 1: Exploradores (1 al 5)",
+    "title": "28. El Último Vagón al 5",
+    "habitat": "Dinosaurios",
+    "themeClass": "theme-dinosaurios",
+    "skillKey": "secuencias",
+    "skillLabel": "Completar secuencia hasta 5 (1-2-3-4-5)",
+    "objective": "Identificar el número 5 como cierre de la primera pentada numérica.",
+    "instructionChild": "¡El tren de los dinos llega al 5! Completa el último vagón.",
+    "materials": "Tren de 5 vagones con números del 1 al 5.",
+    "steps": "1. Contar los vagones 1, 2, 3, 4. 2. Colocar el 5 al final.",
+    "modality": "Grupal o individual.",
+    "variant": "Contar los dedos de una mano del 1 al 5.",
+    "type": "sequence_fill",
+    "deco": "🦕",
+    "sequence": [
+      1,
+      2,
+      3,
+      4,
+      null
+    ],
+    "options": [
+      3,
+      4,
+      5
+    ],
+    "answer": 5,
+    "answerText": "Número 5"
+  },
+  {
+    "id": 29,
+    "level": 1,
+    "levelName": "Nivel 1: Exploradores (1 al 5)",
+    "title": "29. Erizo en el Bosque de Otoño",
+    "habitat": "Bosque",
+    "themeClass": "theme-bosque",
+    "skillKey": "agrupacion",
+    "skillLabel": "Agrupar 3 manzanas",
+    "objective": "Formar un grupo de 3 elementos con precisión.",
+    "instructionChild": "Ayuda al erizo a juntar 3 manzanas rojas en su madriguera.",
+    "materials": "5 manzanas de juguete o pompones rojos y plato.",
+    "steps": "1. Contar 3 manzanas y colocarlas en el plato. 2. Comprobar que sobren 2.",
+    "modality": "Individual.",
+    "variant": "Juntar 4 manzanas y luego 5.",
+    "type": "group_animals",
+    "animal": "🍎",
+    "poolCount": 5,
+    "targetCount": 3,
+    "containerName": "🦔 Madriguera",
+    "answer": 3,
+    "answerText": "3 manzanas"
+  },
+  {
+    "id": 30,
+    "level": 1,
+    "levelName": "Nivel 1: Exploradores (1 al 5)",
+    "title": "30. Gran Desafío Explorador (1 al 5)",
+    "habitat": "Selva",
+    "themeClass": "theme-selva",
+    "skillKey": "combinado",
+    "skillLabel": "Desafío combinado: Agrupar (4) + Sucesor (5)",
+    "objective": "Integrar agrupación de 4 elementos y reconocer que el número siguiente es el 5.",
+    "instructionChild": "Paso 1: Reúne 4 tigres en la selva. Paso 2: Elige el número que viene DESPUÉS del 4.",
+    "materials": "5 tigres de juguete y tarjetas del 1 al 5.",
+    "steps": "1. Agrupar 4 tigres. 2. Reflexionar: si llega 1 tigre más, ¿qué número sigue después del 4? (5).",
+    "modality": "Desafío de cierre de Nivel 1.",
+    "variant": "Reunir 3 tigres y decir qué número viene después (4).",
+    "type": "combo_challenge",
+    "animal": "🐯",
+    "poolCount": 5,
+    "targetCount": 4,
+    "containerName": "🌴 Claro de la Selva",
+    "options": [
+      3,
+      4,
+      5
+    ],
+    "answer": 5,
+    "answerText": "Agrupar 4 y elegir el 5"
+  },
+  {
+    "id": 31,
+    "level": 2,
+    "levelName": "Nivel 2: Aventureros (1 al 10)",
+    "title": "31. El Rebaño de 6 Ovejas",
+    "habitat": "Granja",
+    "themeClass": "theme-granja",
+    "skillKey": "conteo_1a1",
+    "skillLabel": "Contar colecciones hasta 6",
+    "objective": "Ampliar el rango de conteo ordenado pasando del 5 al 6.",
+    "instructionChild": "Cuenta las 6 ovejitas del prado y toca su número.",
+    "materials": "6 pompones blancos y tablero de pradera.",
+    "steps": "1. Contar 5 ovejas y agregar 1 más para llegar a 6. 2. Reconocer el símbolo 6.",
+    "modality": "Individual.",
+    "variant": "Contar 6 ovejas organizadas en dos grupos de 3.",
+    "type": "count_pick",
+    "animal": "🐑",
+    "count": 6,
+    "options": [
+      5,
+      6,
+      7
+    ],
+    "answer": 6,
+    "answerText": "6 ovejitas"
+  },
+  {
+    "id": 32,
+    "level": 2,
+    "levelName": "Nivel 2: Aventureros (1 al 10)",
+    "title": "32. Submarino de los Cangrejos",
+    "habitat": "Marinos",
+    "themeClass": "theme-marinos",
+    "skillKey": "agrupacion",
+    "skillLabel": "Agrupar hasta 6 elementos",
+    "objective": "Agrupar una colección exacta de 6 animales marinos.",
+    "instructionChild": "Sube 6 cangrejos rojos al submarino explorador.",
+    "materials": "Plantilla de submarino y 9 fichas de cangrejos.",
+    "steps": "1. Mover 6 cangrejos dentro del submarino contando en voz alta. 2. Revisar el contador.",
+    "modality": "En parejas.",
+    "variant": "Agrupar 8 cangrejos en dos ventanas de 4 y 4.",
+    "type": "group_animals",
+    "animal": "🦀",
+    "poolCount": 9,
+    "targetCount": 6,
+    "containerName": "🚤 Submarino",
+    "answer": 6,
+    "answerText": "6 cangrejos"
+  },
+  {
+    "id": 33,
+    "level": 2,
+    "levelName": "Nivel 2: Aventureros (1 al 10)",
+    "title": "33. ¿Quién va antes del Erizo?",
+    "habitat": "Bosque",
+    "themeClass": "theme-bosque",
+    "skillKey": "antecesor_sucesor",
+    "skillLabel": "Identificar el antecesor (del 6 → 5)",
+    "objective": "Identificar el número que está inmediatamente antes (antecesor) en la recta numérica.",
+    "instructionChild": "El erizo está en la casilla 6. ¿Qué número va ANTES del 6?",
+    "materials": "Recta numérica gigante en el piso del 1 al 10.",
+    "steps": "1. Ubicarse en el número 6. 2. Dar un paso hacia atrás para descubrir el antecesor (5).",
+    "modality": "Juego de movimiento en recta numérica.",
+    "variant": "Encontrar el antecesor del 8 y del 10.",
+    "type": "before_after",
+    "mode": "before",
+    "deco": "🦔",
+    "targetNum": 6,
+    "options": [
+      4,
+      5,
+      7
+    ],
+    "answer": 5,
+    "answerText": "Antecesor: 5"
+  },
+  {
+    "id": 34,
+    "level": 2,
+    "levelName": "Nivel 2: Aventureros (1 al 10)",
+    "title": "34. Siete Caballitos en el Establo",
+    "habitat": "Granja",
+    "themeClass": "theme-granja",
+    "skillKey": "conteo_1a1",
+    "skillLabel": "Conteo ordenado hasta 7",
+    "objective": "Contar 7 elementos manteniendo correspondencia uno a uno sin saltar ninguno.",
+    "instructionChild": "Toca cada caballito para contarlo y elige cuántos hay.",
+    "materials": "7 figuras de caballos y tarjetas numéricas del 5 al 8.",
+    "steps": "1. Contar los 7 caballos de izquierda a derecha. 2. Asociar con el número 7.",
+    "modality": "Individual.",
+    "variant": "Formar un grupo de 7 caballos usando 5 en un corral y 2 en otro.",
+    "type": "count_pick",
+    "animal": "🐎",
+    "count": 7,
+    "options": [
+      6,
+      7,
+      8
+    ],
+    "answer": 7,
+    "answerText": "7 caballitos"
+  },
+  {
+    "id": 35,
+    "level": 2,
+    "levelName": "Nivel 2: Aventureros (1 al 10)",
+    "title": "35. El Tren de los Dinosaurios",
+    "habitat": "Dinosaurios",
+    "themeClass": "theme-dinosaurios",
+    "skillKey": "secuencias",
+    "skillLabel": "Completar secuencia numérica (5 al 8)",
+    "objective": "Completar una serie numérica ascendente iniciada desde un número distinto de 1.",
+    "instructionChild": "Completa el número perdido en el tren de los dinosaurios.",
+    "materials": "Tarjetas de vagones con números del 5 al 10.",
+    "steps": "1. Leer la serie: 5, 6, espacio vacío, 8. 2. Seleccionar el número 7 para unir el tren.",
+    "modality": "Individual o en parejas.",
+    "variant": "Completar la serie del 6 al 10 con dos vagones ocultos.",
+    "type": "sequence_fill",
+    "deco": "🦕",
+    "sequence": [
+      5,
+      6,
+      null,
+      8
+    ],
+    "options": [
+      4,
+      7,
+      9
+    ],
+    "answer": 7,
+    "answerText": "Número 7"
+  },
+  {
+    "id": 36,
+    "level": 2,
+    "levelName": "Nivel 2: Aventureros (1 al 10)",
+    "title": "36. El Salto del Delfín",
+    "habitat": "Marinos",
+    "themeClass": "theme-marinos",
+    "skillKey": "antecesor_sucesor",
+    "skillLabel": "Identificar el sucesor (del 7 → 8)",
+    "objective": "Identificar el número que viene inmediatamente después (sucesor).",
+    "instructionChild": "El delfín saltó por el aro 7. ¿Qué número viene DESPUÉS del 7?",
+    "materials": "Aros numerados del 1 al 10.",
+    "steps": "1. Ubicar el aro 7 en la secuencia. 2. Mirar el aro siguiente para identificar el 8.",
+    "modality": "Pequeños grupos.",
+    "variant": "Preguntar por el sucesor del 9 (introduciendo el 10).",
+    "type": "before_after",
+    "mode": "after",
+    "deco": "🐬",
+    "targetNum": 7,
+    "options": [
+      6,
+      8,
+      9
+    ],
+    "answer": 8,
+    "answerText": "Sucesor: 8"
+  },
+  {
+    "id": 37,
+    "level": 2,
+    "levelName": "Nivel 2: Aventureros (1 al 10)",
+    "title": "37. Mariposas en el Jardín",
+    "habitat": "Insectos",
+    "themeClass": "theme-insectos",
+    "skillKey": "escritura",
+    "skillLabel": "Contar y escribir el número 7",
+    "objective": "Determinar el cardinal de una colección de 7 elementos y escribir su símbolo.",
+    "instructionChild": "Cuenta las mariposas y escribe el número en la pizarra.",
+    "materials": "Flores de cartulina, 7 mariposas y pizarra acrílica.",
+    "steps": "1. Contar todas las mariposas tocándolas una a una. 2. Escribir el número 7 en la pizarra.",
+    "modality": "Individual.",
+    "variant": "Dibujar 7 puntos en una tarjeta y escribir el 7 al lado.",
+    "type": "write_number",
+    "animal": "🦋",
+    "count": 7,
+    "answer": 7,
+    "answerText": "Escribir el número 7"
+  },
+  {
+    "id": 38,
+    "level": 2,
+    "levelName": "Nivel 2: Aventureros (1 al 10)",
+    "title": "38. Bellotas para las Ardillas",
+    "habitat": "Bosque",
+    "themeClass": "theme-bosque",
+    "skillKey": "agrupacion",
+    "skillLabel": "Agrupar 7 elementos",
+    "objective": "Construir una colección de 7 elementos a partir de una colección de 10.",
+    "instructionChild": "Guarda 7 bellotas en el tronco hueco de las ardillas.",
+    "materials": "10 bellotas o semillas grandes y un recipiente.",
+    "steps": "1. Contar hasta 7 mientras se guardan las bellotas. 2. Verificar que queden 3 afuera.",
+    "modality": "Individual.",
+    "variant": "Agrupar 8 bellotas en dos grupos iguales de 4.",
+    "type": "group_animals",
+    "animal": "🌰",
+    "poolCount": 10,
+    "targetCount": 7,
+    "containerName": "🐿️ Tronco Hueco",
+    "answer": 7,
+    "answerText": "7 bellotas"
+  },
+  {
+    "id": 39,
+    "level": 2,
+    "levelName": "Nivel 2: Aventureros (1 al 10)",
+    "title": "39. ¿Dónde hay MÁS pingüinos?",
+    "habitat": "Marinos",
+    "themeClass": "theme-marinos",
+    "skillKey": "relacion_num_cant",
+    "skillLabel": "Comparar colecciones (6 vs 8)",
+    "objective": "Comparar dos colecciones mayores a 5 (6 y 8) mediante conteo.",
+    "instructionChild": "Cuenta los pingüinos en cada hielo. Toca donde hay MÁS.",
+    "materials": "Dos hojas blancas (icebergs) y 14 fichas de pingüinos (6 y 8).",
+    "steps": "1. Contar los pingüinos de cada lado. 2. Identificar que 8 es mayor que 6.",
+    "modality": "En parejas.",
+    "variant": "Mover 1 pingüino del grupo de 8 al de 6 para que ambos tengan 7.",
+    "type": "compare_groups",
+    "compareMode": "more",
+    "animal": "🐧",
+    "leftCount": 6,
+    "rightCount": 8,
+    "answer": "right",
+    "answerText": "El hielo derecho (8 > 6)"
+  },
+  {
+    "id": 40,
+    "level": 2,
+    "levelName": "Nivel 2: Aventureros (1 al 10)",
+    "title": "40. Ocho Arañitas Tejedoras",
+    "habitat": "Insectos",
+    "themeClass": "theme-insectos",
+    "skillKey": "conteo_1a1",
+    "skillLabel": "Conteo ordenado hasta 8",
+    "objective": "Contar colecciones de 8 elementos sin repetir ni omitir ninguno.",
+    "instructionChild": "Cuenta las arañitas en su telaraña y toca el número correcto.",
+    "materials": "Telaraña dibujada en cartulina y 8 arañas de plástico.",
+    "steps": "1. Tocar cada araña para marcarla con su número. 2. Reconocer el 8.",
+    "modality": "Individual.",
+    "variant": "Contar las 8 patas de una araña de juguete.",
+    "type": "count_pick",
+    "animal": "🕷️",
+    "count": 8,
+    "options": [
+      6,
+      8,
+      10
+    ],
+    "answer": 8,
+    "answerText": "8 arañitas"
+  },
+  {
+    "id": 41,
+    "level": 2,
+    "levelName": "Nivel 2: Aventureros (1 al 10)",
+    "title": "41. Pizarra de los Pulpos",
+    "habitat": "Marinos",
+    "themeClass": "theme-marinos",
+    "skillKey": "escritura",
+    "skillLabel": "Contar y escribir el número 8",
+    "objective": "Contar 8 elementos y escribir el número 8 observando su representación en caja de diez.",
+    "instructionChild": "Cuenta los pulpitos y escribe el número 8 en la pizarra.",
+    "materials": "Caja de diez (ten-frame), 8 fichas y pizarra.",
+    "steps": "1. Contar los 8 pulpitos. 2. Observar que faltan 2 espacios para llegar a 10 y escribir el 8.",
+    "modality": "Individual.",
+    "variant": "Escribir el número 8 en el aire y luego en la pizarra.",
+    "type": "write_number",
+    "animal": "🐙",
+    "count": 8,
+    "answer": 8,
+    "answerText": "Escribir el número 8"
+  },
+  {
+    "id": 42,
+    "level": 2,
+    "levelName": "Nivel 2: Aventureros (1 al 10)",
+    "title": "42. Antes del León Dormilón",
+    "habitat": "Selva",
+    "themeClass": "theme-selva",
+    "skillKey": "antecesor_sucesor",
+    "skillLabel": "Identificar antecesor (del 9 → 8)",
+    "objective": "Determinar el antecesor de números cercanos a la decena (9).",
+    "instructionChild": "El león duerme en la roca 9. ¿Qué número va ANTES del 9?",
+    "materials": "Tarjetas numéricas del 1 al 10 ordenadas en la mesa.",
+    "steps": "1. Señalar el 9. 2. Mirar la tarjeta inmediatamente a la izquierda (8).",
+    "modality": "Individual.",
+    "variant": "Encontrar el antecesor del 7 y del 10.",
+    "type": "before_after",
+    "mode": "before",
+    "deco": "🦁",
+    "targetNum": 9,
+    "options": [
+      7,
+      8,
+      10
+    ],
+    "answer": 8,
+    "answerText": "Antecesor: 8"
+  },
+  {
+    "id": 43,
+    "level": 2,
+    "levelName": "Nivel 2: Aventureros (1 al 10)",
+    "title": "43. Panal de Abejas Trabajadoras",
+    "habitat": "Insectos",
+    "themeClass": "theme-insectos",
+    "skillKey": "agrupacion",
+    "skillLabel": "Agrupar hasta 9 elementos",
+    "objective": "Formar una colección de 9 elementos a partir de un grupo de 10.",
+    "instructionChild": "Lleva 9 abejas al panal para hacer miel.",
+    "materials": "Hexágono amarillo (panal) y 10 fichas de abejas.",
+    "steps": "1. Contar cuidadosamente cada abeja que entra al panal hasta completar 9.",
+    "modality": "Individual.",
+    "variant": "Agrupar 10 abejas y verificar usando una caja de diez.",
+    "type": "group_animals",
+    "animal": "🐝",
+    "poolCount": 10,
+    "targetCount": 9,
+    "containerName": "🍯 Panal de Miel",
+    "answer": 9,
+    "answerText": "9 abejas"
+  },
+  {
+    "id": 44,
+    "level": 2,
+    "levelName": "Nivel 2: Aventureros (1 al 10)",
+    "title": "44. Huellas de T-Rex",
+    "habitat": "Dinosaurios",
+    "themeClass": "theme-dinosaurios",
+    "skillKey": "secuencias",
+    "skillLabel": "Completar secuencia hasta 10 (7-8-9-10)",
+    "objective": "Completar una secuencia numérica cercana a la decena.",
+    "instructionChild": "Sigue las huellas del T-Rex. ¿Qué número falta?",
+    "materials": "Huellas de dinosaurio recortadas en cartulina con números 7 al 10.",
+    "steps": "1. Recorrer la serie 7, ?, 9, 10. 2. Elegir el número 8 para completar el camino.",
+    "modality": "En parejas.",
+    "variant": "Presentar la secuencia en orden descendente: 10, 9, ?, 7.",
+    "type": "sequence_fill",
+    "deco": "🦖",
+    "sequence": [
+      7,
+      null,
+      9,
+      10
+    ],
+    "options": [
+      6,
+      8,
+      10
+    ],
+    "answer": 8,
+    "answerText": "Número 8"
+  },
+  {
+    "id": 45,
+    "level": 2,
+    "levelName": "Nivel 2: Aventureros (1 al 10)",
+    "title": "45. Nueve Polluelos en el Corral",
+    "habitat": "Granja",
+    "themeClass": "theme-granja",
+    "skillKey": "conteo_1a1",
+    "skillLabel": "Conteo ordenado hasta 9",
+    "objective": "Contar 9 elementos con precisión usando marcas visuales.",
+    "instructionChild": "Cuenta los 9 pollitos del corral y toca su número.",
+    "materials": "9 pollitos de juguete y tira numérica hasta el 10.",
+    "steps": "1. Tocar cada pollito en orden. 2. Asociar el conteo final con el 9.",
+    "modality": "Individual.",
+    "variant": "Agregar 1 pollito más para completar la decena (10).",
+    "type": "count_pick",
+    "animal": "🐤",
+    "count": 9,
+    "options": [
+      7,
+      8,
+      9
+    ],
+    "answer": 9,
+    "answerText": "9 pollitos"
+  },
+  {
+    "id": 46,
+    "level": 2,
+    "levelName": "Nivel 2: Aventureros (1 al 10)",
+    "title": "46. ¿Dónde hay MENOS monitos?",
+    "habitat": "Selva",
+    "themeClass": "theme-selva",
+    "skillKey": "relacion_num_cant",
+    "skillLabel": "Comparar colecciones (9 vs 7)",
+    "objective": "Comparar dos colecciones grandes hasta 10 para identificar la menor.",
+    "instructionChild": "Cuenta los monitos en los árboles. Toca donde hay MENOS.",
+    "materials": "Dos árboles de cartulina y 16 fichas de monos (9 y 7).",
+    "steps": "1. Contar ambos grupos. 2. Identificar que 7 es menor que 9.",
+    "modality": "En parejas.",
+    "variant": "Preguntar cuántos monitos más tiene el árbol izquierdo (2).",
+    "type": "compare_groups",
+    "compareMode": "less",
+    "animal": "🐒",
+    "leftCount": 9,
+    "rightCount": 7,
+    "answer": "right",
+    "answerText": "El árbol derecho (7 < 9)"
+  },
+  {
+    "id": 47,
+    "level": 2,
+    "levelName": "Nivel 2: Aventureros (1 al 10)",
+    "title": "47. Pizarra de los Búhos",
+    "habitat": "Bosque",
+    "themeClass": "theme-bosque",
+    "skillKey": "escritura",
+    "skillLabel": "Contar y escribir el número 9",
+    "objective": "Contar 9 elementos y registrar el símbolo 9.",
+    "instructionChild": "Cuenta los búhos nocturnos y escribe el número 9 en la pizarra.",
+    "materials": "9 figuras de búhos y pizarra.",
+    "steps": "1. Contar los 9 búhos. 2. Escribir el número 9 en la pizarra.",
+    "modality": "Individual.",
+    "variant": "Diferenciar visualmente el 6 y el 9.",
+    "type": "write_number",
+    "animal": "🦉",
+    "count": 9,
+    "answer": 9,
+    "answerText": "Escribir el número 9"
+  },
+  {
+    "id": 48,
+    "level": 2,
+    "levelName": "Nivel 2: Aventureros (1 al 10)",
+    "title": "48. Después del Cocodrilo 9",
+    "habitat": "Selva",
+    "themeClass": "theme-selva",
+    "skillKey": "antecesor_sucesor",
+    "skillLabel": "Identificar el sucesor del 9 (10)",
+    "objective": "Reconocer el 10 como el sucesor inmediato del 9.",
+    "instructionChild": "El cocodrilo está en la piedra 9. ¿Qué número viene DESPUÉS del 9?",
+    "materials": "Recta numérica del 1 al 10.",
+    "steps": "1. Ubicar el 9 al final de los números de una cifra. 2. Dar un salto al 10.",
+    "modality": "Individual o grupal.",
+    "variant": "Contar los 10 dedos de ambas manos.",
+    "type": "before_after",
+    "mode": "after",
+    "deco": "🐊",
+    "targetNum": 9,
+    "options": [
+      8,
+      9,
+      10
+    ],
+    "answer": 10,
+    "answerText": "Sucesor: 10"
+  },
+  {
+    "id": 49,
+    "level": 2,
+    "levelName": "Nivel 2: Aventureros (1 al 10)",
+    "title": "49. Desfile de 10 Elefantes",
+    "habitat": "Selva",
+    "themeClass": "theme-selva",
+    "skillKey": "relacion_num_cant",
+    "skillLabel": "Contar y asociar hasta la decena (10)",
+    "objective": "Consolidar el conteo hasta 10 y reconocer el número de dos cifras 10.",
+    "instructionChild": "¡Gran desfile! Cuenta los 10 elefantes y toca su número.",
+    "materials": "10 figuras de elefantes en fila y tarjetas numéricas hasta 10.",
+    "steps": "1. Contar los 10 elefantes desde el primero hasta el último. 2. Reconocer que el 10 se forma con el 1 y el 0.",
+    "modality": "Grupal e individual.",
+    "variant": "Ordenar los elefantes del más pequeño al más grande mientras se cuentan.",
+    "type": "count_pick",
+    "animal": "🐘",
+    "count": 10,
+    "options": [
+      8,
+      9,
+      10
+    ],
+    "answer": 10,
+    "answerText": "10 elefantes"
+  },
+  {
+    "id": 50,
+    "level": 2,
+    "levelName": "Nivel 2: Aventureros (1 al 10)",
+    "title": "50. Arca de los 10 Animalitos",
+    "habitat": "Granja",
+    "themeClass": "theme-granja",
+    "skillKey": "agrupacion",
+    "skillLabel": "Agrupar una decena (10 elementos)",
+    "objective": "Formar una colección completa de 10 elementos.",
+    "instructionChild": "Reúne exactamente 10 cerditos en el corral grande.",
+    "materials": "Caja de diez (ten-frame) gigante y 12 fichas de cerditos.",
+    "steps": "1. Colocar 10 cerditos contando hasta 10. 2. Verificar que sobren 2 afuera.",
+    "modality": "Individual o en parejas.",
+    "variant": "Llenar una caja de diez con 5 cerditos arriba y 5 abajo.",
+    "type": "group_animals",
+    "animal": "🐷",
+    "poolCount": 12,
+    "targetCount": 10,
+    "containerName": "🏡 Corral Grande",
+    "answer": 10,
+    "answerText": "10 cerditos"
+  },
+  {
+    "id": 51,
+    "level": 2,
+    "levelName": "Nivel 2: Aventureros (1 al 10)",
+    "title": "51. Pizarra de las Tortugas (10)",
+    "habitat": "Marinos",
+    "themeClass": "theme-marinos",
+    "skillKey": "escritura",
+    "skillLabel": "Escribir el número 10",
+    "objective": "Contar una colección de 10 elementos y escribir el número 10.",
+    "instructionChild": "Cuenta las 10 tortugas marinas y escribe el número 10 en la pizarra.",
+    "materials": "Caja de diez, 10 fichas verdes y pizarra.",
+    "steps": "1. Contar las 10 tortugas observando cómo se llena la fila superior de la caja de diez. 2. Escribir 10.",
+    "modality": "Individual.",
+    "variant": "Escribir también el número 9 si quitamos una tortuga.",
+    "type": "write_number",
+    "animal": "🐢",
+    "count": 10,
+    "answer": 10,
+    "answerText": "Escribir el número 10"
+  },
+  {
+    "id": 52,
+    "level": 2,
+    "levelName": "Nivel 2: Aventureros (1 al 10)",
+    "title": "52. El Puente de los Castores",
+    "habitat": "Bosque",
+    "themeClass": "theme-bosque",
+    "skillKey": "secuencias",
+    "skillLabel": "Completar secuencia (4-5-6-7-8)",
+    "objective": "Completar una serie numérica intermedia del 4 al 8.",
+    "instructionChild": "Falta un tronco en el puente: 4, 5, ¿cuál sigue?, 7, 8.",
+    "materials": "Palitos de helado numerados del 4 al 8.",
+    "steps": "1. Contar 4, 5... 2. Colocar el 6 para poder llegar al 7 y 8.",
+    "modality": "Individual.",
+    "variant": "Ordenar palitos del 1 al 10.",
+    "type": "sequence_fill",
+    "deco": "🦫",
+    "sequence": [
+      4,
+      5,
+      null,
+      7,
+      8
+    ],
+    "options": [
+      5,
+      6,
+      9
+    ],
+    "answer": 6,
+    "answerText": "Número 6"
+  },
+  {
+    "id": 53,
+    "level": 2,
+    "levelName": "Nivel 2: Aventureros (1 al 10)",
+    "title": "53. Antes de la Decena (10 → 9)",
+    "habitat": "Dinosaurios",
+    "themeClass": "theme-dinosaurios",
+    "skillKey": "antecesor_sucesor",
+    "skillLabel": "Antecesor del 10 (9)",
+    "objective": "Identificar el 9 como el antecesor inmediato del 10.",
+    "instructionChild": "El volcán está en el número 10. ¿Qué número va ANTES del 10?",
+    "materials": "Tira numérica del 1 al 10.",
+    "steps": "1. Ubicar el 10. 2. Retroceder un espacio para encontrar el 9.",
+    "modality": "Individual.",
+    "variant": "Hacer cuenta regresiva desde 10 hasta 5.",
+    "type": "before_after",
+    "mode": "before",
+    "deco": "🌋",
+    "targetNum": 10,
+    "options": [
+      8,
+      9,
+      10
+    ],
+    "answer": 9,
+    "answerText": "Antecesor: 9"
+  },
+  {
+    "id": 54,
+    "level": 2,
+    "levelName": "Nivel 2: Aventureros (1 al 10)",
+    "title": "54. ¿Dónde hay MÁS mariquitas?",
+    "habitat": "Insectos",
+    "themeClass": "theme-insectos",
+    "skillKey": "relacion_num_cant",
+    "skillLabel": "Comparar colecciones cercanas (9 vs 10)",
+    "objective": "Distinguir entre 9 y 10 elementos mediante conteo ordenado.",
+    "instructionChild": "¡Casi iguales! Cuenta con atención y toca donde hay MÁS mariquitas.",
+    "materials": "Dos hojas grandes con 9 y 10 mariquitas.",
+    "steps": "1. Contar ambos grupos tocando cada insecto. 2. Descubrir que 10 es más que 9.",
+    "modality": "En parejas.",
+    "variant": "Agregar 1 mariquita al grupo de 9 para igualar a 10.",
+    "type": "compare_groups",
+    "compareMode": "more",
+    "animal": "🐞",
+    "leftCount": 10,
+    "rightCount": 9,
+    "answer": "left",
+    "answerText": "La hoja izquierda (10 > 9)"
+  },
+  {
+    "id": 55,
+    "level": 2,
+    "levelName": "Nivel 2: Aventureros (1 al 10)",
+    "title": "55. Pescados para la Foca",
+    "habitat": "Marinos",
+    "themeClass": "theme-marinos",
+    "skillKey": "agrupacion",
+    "skillLabel": "Agrupar 8 pescados",
+    "objective": "Formar una colección de 8 elementos a partir de 11.",
+    "instructionChild": "Alimenta a la foca con exactamente 8 pescados plateados.",
+    "materials": "Balde de juguete y 11 peces de cartón.",
+    "steps": "1. Depositar 8 peces en el balde contando en voz alta. 2. Confirmar.",
+    "modality": "Individual.",
+    "variant": "Agrupar 8 peces en parejas de 2.",
+    "type": "group_animals",
+    "animal": "🐟",
+    "poolCount": 11,
+    "targetCount": 8,
+    "containerName": "🦭 Balde de la Foca",
+    "answer": 8,
+    "answerText": "8 pescados"
+  },
+  {
+    "id": 56,
+    "level": 2,
+    "levelName": "Nivel 2: Aventureros (1 al 10)",
+    "title": "56. Pizarra de las Vaquitas (6)",
+    "habitat": "Granja",
+    "themeClass": "theme-granja",
+    "skillKey": "escritura",
+    "skillLabel": "Contar y escribir el número 6",
+    "objective": "Contar 6 elementos y escribir correctamente el número 6.",
+    "instructionChild": "Cuenta las vaquitas del establo y escribe el número 6 en la pizarra.",
+    "materials": "6 figuras de vacas y pizarra.",
+    "steps": "1. Contar las 6 vacas. 2. Escribir el 6 en la pizarra.",
+    "modality": "Individual.",
+    "variant": "Trazar el 6 en plastilina o arena.",
+    "type": "write_number",
+    "animal": "🐄",
+    "count": 6,
+    "answer": 6,
+    "answerText": "Escribir el número 6"
+  },
+  {
+    "id": 57,
+    "level": 2,
+    "levelName": "Nivel 2: Aventureros (1 al 10)",
+    "title": "57. El Vagón Perdido al 10",
+    "habitat": "Insectos",
+    "themeClass": "theme-insectos",
+    "skillKey": "secuencias",
+    "skillLabel": "Completar secuencia (6-7-8-9-10)",
+    "objective": "Completar la secuencia numérica de la segunda pentada (6 al 10).",
+    "instructionChild": "Completa el tren de las orugas: 6, 7, 8, ¿cuál sigue?, 10.",
+    "materials": "5 tarjetas del 6 al 10.",
+    "steps": "1. Contar 6, 7, 8... 2. Elegir el 9 antes del 10.",
+    "modality": "Individual.",
+    "variant": "Contar hacia atrás desde el 10 al 6.",
+    "type": "sequence_fill",
+    "deco": "🐛",
+    "sequence": [
+      6,
+      7,
+      8,
+      null,
+      10
+    ],
+    "options": [
+      7,
+      9,
+      10
+    ],
+    "answer": 9,
+    "answerText": "Número 9"
+  },
+  {
+    "id": 58,
+    "level": 2,
+    "levelName": "Nivel 2: Aventureros (1 al 10)",
+    "title": "58. Sucesor del Zorro 6",
+    "habitat": "Bosque",
+    "themeClass": "theme-bosque",
+    "skillKey": "antecesor_sucesor",
+    "skillLabel": "Identificar sucesor (6 → 7)",
+    "objective": "Determinar el número inmediatamente posterior al 6.",
+    "instructionChild": "El zorro saltó a la piedra 6. ¿Qué número viene DESPUÉS del 6?",
+    "materials": "Recta numérica del 1 al 10.",
+    "steps": "1. Señalar el 6. 2. Avanzar un paso al 7.",
+    "modality": "Individual.",
+    "variant": "Decir tanto el antecesor (5) como el sucesor (7) del 6.",
+    "type": "before_after",
+    "mode": "after",
+    "deco": "🦊",
+    "targetNum": 6,
+    "options": [
+      5,
+      7,
+      8
+    ],
+    "answer": 7,
+    "answerText": "Sucesor: 7"
+  },
+  {
+    "id": 59,
+    "level": 2,
+    "levelName": "Nivel 2: Aventureros (1 al 10)",
+    "title": "59. ¿Dónde hay MENOS estegosaurios?",
+    "habitat": "Dinosaurios",
+    "themeClass": "theme-dinosaurios",
+    "skillKey": "relacion_num_cant",
+    "skillLabel": "Comparar colecciones (5 vs 8)",
+    "objective": "Comparar una colección de 5 con una de 8 para identificar la menor.",
+    "instructionChild": "Observa los dos valles. Toca donde hay MENOS dinosaurios.",
+    "materials": "13 dinosaurios divididos en grupos de 5 y 8.",
+    "steps": "1. Contar ambos grupos. 2. Señalar el grupo de 5.",
+    "modality": "En parejas.",
+    "variant": "Preguntar cuántos dinosaurios faltan en el grupo de 5 para llegar a 8.",
+    "type": "compare_groups",
+    "compareMode": "less",
+    "animal": "🦕",
+    "leftCount": 5,
+    "rightCount": 8,
+    "answer": "left",
+    "answerText": "El valle izquierdo (5 < 8)"
+  },
+  {
+    "id": 60,
+    "level": 2,
+    "levelName": "Nivel 2: Aventureros (1 al 10)",
+    "title": "60. Gran Desafío Aventurero (1 al 10)",
+    "habitat": "Marinos",
+    "themeClass": "theme-marinos",
+    "skillKey": "combinado",
+    "skillLabel": "Desafío combinado: Agrupar (8) + Sucesor (9)",
+    "objective": "Combinar agrupación de 8 elementos con la identificación de su sucesor (9).",
+    "instructionChild": "Paso 1: Reúne 8 delfines en la laguna. Paso 2: Elige el número que viene DESPUÉS del 8.",
+    "materials": "10 delfines de juguete y tarjetas numéricas del 7 al 10.",
+    "steps": "1. Agrupar 8 delfines. 2. Identificar que el número que sigue al 8 es el 9.",
+    "modality": "Desafío de cierre de Nivel 2.",
+    "variant": "Reunir 9 delfines y elegir el 10.",
+    "type": "combo_challenge",
+    "animal": "🐬",
+    "poolCount": 10,
+    "targetCount": 8,
+    "containerName": "🌊 Laguna Azul",
+    "options": [
+      7,
+      9,
+      10
+    ],
+    "answer": 9,
+    "answerText": "Agrupar 8 y elegir el 9"
+  },
+  {
+    "id": 61,
+    "level": 3,
+    "levelName": "Nivel 3: Expertos (1 al 20)",
+    "title": "61. Once Estrellas en el Océano",
+    "habitat": "Marinos",
+    "themeClass": "theme-marinos",
+    "skillKey": "conteo_1a1",
+    "skillLabel": "Conteo ordenado hasta 11",
+    "objective": "Dar el salto más allá de la decena (10 + 1 = 11) manteniendo correspondencia uno a uno.",
+    "instructionChild": "Cuenta las 11 estrellas de mar y toca el número 11.",
+    "materials": "11 estrellas de mar de cartón y tira numérica hasta el 20.",
+    "steps": "1. Contar hasta 10 y agregar 1 más para llegar a 11. 2. Reconocer el número 11.",
+    "modality": "Individual.",
+    "variant": "Separar 10 estrellas en un círculo y 1 afuera.",
+    "type": "count_pick",
+    "animal": "⭐",
+    "count": 11,
+    "options": [
+      10,
+      11,
+      12
+    ],
+    "answer": 11,
+    "answerText": "11 estrellas de mar"
+  },
+  {
+    "id": 62,
+    "level": 3,
+    "levelName": "Nivel 3: Expertos (1 al 20)",
+    "title": "62. Expedición de 12 Hormigas",
+    "habitat": "Insectos",
+    "themeClass": "theme-insectos",
+    "skillKey": "agrupacion",
+    "skillLabel": "Formar grupos de 12 elementos",
+    "objective": "Construir una colección de 12 elementos con precisión.",
+    "instructionChild": "Reúne 12 hormigas fuertes para cargar la hoja gigante.",
+    "materials": "Hoja verde de cartulina y 15 fichas de hormigas.",
+    "steps": "1. Colocar hormigas sobre la hoja contando hasta 12. 2. Verificar el contador.",
+    "modality": "Pequeños grupos.",
+    "variant": "Formar dos filas de 6 hormigas cada una para llegar a 12.",
+    "type": "group_animals",
+    "animal": "🐜",
+    "poolCount": 15,
+    "targetCount": 12,
+    "containerName": "🍃 Hoja Gigante",
+    "answer": 12,
+    "answerText": "12 hormigas"
+  },
+  {
+    "id": 63,
+    "level": 3,
+    "levelName": "Nivel 3: Expertos (1 al 20)",
+    "title": "63. Cohete de los Dinosaurios",
+    "habitat": "Dinosaurios",
+    "themeClass": "theme-dinosaurios",
+    "skillKey": "secuencias",
+    "skillLabel": "Serie ascendente (11 al 15)",
+    "objective": "Completar una serie numérica ascendente entre el 11 y el 15.",
+    "instructionChild": "Completa la secuencia del cohete: 11, 12, ¿cuál sigue?, 14, 15.",
+    "materials": "Tarjetas numéricas del 10 al 20.",
+    "steps": "1. Contar en voz alta desde el 11. 2. Identificar que entre el 12 y el 14 va el 13.",
+    "modality": "Individual o en parejas.",
+    "variant": "Completar la serie del 15 al 20.",
+    "type": "sequence_fill",
+    "deco": "🚀",
+    "sequence": [
+      11,
+      12,
+      null,
+      14,
+      15
+    ],
+    "options": [
+      10,
+      13,
+      16
+    ],
+    "answer": 13,
+    "answerText": "Número 13"
+  },
+  {
+    "id": 64,
+    "level": 3,
+    "levelName": "Nivel 3: Expertos (1 al 20)",
+    "title": "64. Trece Bellotas del Bosque",
+    "habitat": "Bosque",
+    "themeClass": "theme-bosque",
+    "skillKey": "conteo_1a1",
+    "skillLabel": "Conteo ordenado hasta 13",
+    "objective": "Contar 13 elementos dispersos sin perder el orden.",
+    "instructionChild": "Cuenta todas las bellotas del bosque y elige el número 13.",
+    "materials": "13 bellotas y recta numérica hasta 20.",
+    "steps": "1. Tocar cada bellota para marcarla. 2. Identificar el símbolo 13.",
+    "modality": "Individual.",
+    "variant": "Agrupar 10 bellotas y contar las 3 restantes.",
+    "type": "count_pick",
+    "animal": "🌰",
+    "count": 13,
+    "options": [
+      12,
+      13,
+      14
+    ],
+    "answer": 13,
+    "answerText": "13 bellotas"
+  },
+  {
+    "id": 65,
+    "level": 3,
+    "levelName": "Nivel 3: Expertos (1 al 20)",
+    "title": "65. El Vecino del Búho Sabio",
+    "habitat": "Bosque",
+    "themeClass": "theme-bosque",
+    "skillKey": "antecesor_sucesor",
+    "skillLabel": "Antecesor de números hasta 20 (14 → 13)",
+    "objective": "Identificar el antecesor de un número de la segunda decena (14).",
+    "instructionChild": "El búho vive en el árbol 14. ¿Qué número va ANTES del 14?",
+    "materials": "Recta numérica del 1 al 20 en la pared.",
+    "steps": "1. Señalar el 14 en la recta numérica. 2. Observar el número inmediatamente anterior (13).",
+    "modality": "Individual.",
+    "variant": "Encontrar el antecesor del 17 y del 20.",
+    "type": "before_after",
+    "mode": "before",
+    "deco": "🦉",
+    "targetNum": 14,
+    "options": [
+      12,
+      13,
+      15
+    ],
+    "answer": 13,
+    "answerText": "Antecesor: 13"
+  },
+  {
+    "id": 66,
+    "level": 3,
+    "levelName": "Nivel 3: Expertos (1 al 20)",
+    "title": "66. Pizarra de los 12 Polluelos",
+    "habitat": "Granja",
+    "themeClass": "theme-granja",
+    "skillKey": "escritura",
+    "skillLabel": "Contar y escribir el número 12",
+    "objective": "Contar una docena (12) y escribir el número de dos cifras 12.",
+    "instructionChild": "Cuenta los 12 pollitos y escribe el número 12 en la pizarra.",
+    "materials": "12 pollitos de juguete y pizarra con doble caja de diez.",
+    "steps": "1. Contar los 12 pollitos. 2. Observar 10 puntos arriba y 2 abajo, y escribir 12.",
+    "modality": "Individual.",
+    "variant": "Escribir el 11 y el 12 en la pizarra.",
+    "type": "write_number",
+    "animal": "🐥",
+    "count": 12,
+    "answer": 12,
+    "answerText": "Escribir el número 12"
+  },
+  {
+    "id": 67,
+    "level": 3,
+    "levelName": "Nivel 3: Expertos (1 al 20)",
+    "title": "67. Rebaño de 14 Ovejitas",
+    "habitat": "Granja",
+    "themeClass": "theme-granja",
+    "skillKey": "agrupacion",
+    "skillLabel": "Agrupar 14 elementos",
+    "objective": "Formar una colección exacta de 14 elementos.",
+    "instructionChild": "Guarda 14 ovejas en el granero antes de que llueva.",
+    "materials": "Caja granero y 18 pompones blancos.",
+    "steps": "1. Contar 14 ovejas al ingresar al granero. 2. Verificar el total.",
+    "modality": "Individual.",
+    "variant": "Formar dos grupos de 7 ovejas para sumar 14.",
+    "type": "group_animals",
+    "animal": "🐑",
+    "poolCount": 18,
+    "targetCount": 14,
+    "containerName": "🏚️ Granero",
+    "answer": 14,
+    "answerText": "14 ovejas"
+  },
+  {
+    "id": 68,
+    "level": 3,
+    "levelName": "Nivel 3: Expertos (1 al 20)",
+    "title": "68. ¿Dónde hay MÁS pececitos?",
+    "habitat": "Marinos",
+    "themeClass": "theme-marinos",
+    "skillKey": "relacion_num_cant",
+    "skillLabel": "Comparar colecciones (12 vs 14)",
+    "objective": "Comparar dos colecciones de la segunda decena (12 y 14) mediante conteo.",
+    "instructionChild": "Cuenta los peces de cada cardumen. Toca donde hay MÁS.",
+    "materials": "26 fichas de peces divididas en 12 y 14.",
+    "steps": "1. Contar ambos cardúmenes. 2. Identificar que 14 es mayor que 12.",
+    "modality": "En parejas.",
+    "variant": "Igualar ambos cardúmenes en 13 peces cada uno.",
+    "type": "compare_groups",
+    "compareMode": "more",
+    "animal": "🐠",
+    "leftCount": 12,
+    "rightCount": 14,
+    "answer": "right",
+    "answerText": "El cardumen derecho (14 > 12)"
+  },
+  {
+    "id": 69,
+    "level": 3,
+    "levelName": "Nivel 3: Expertos (1 al 20)",
+    "title": "69. Cuenta Regresiva en la Selva",
+    "habitat": "Selva",
+    "themeClass": "theme-selva",
+    "skillKey": "secuencias",
+    "skillLabel": "Serie descendente (15 al 11)",
+    "objective": "Completar una serie numérica descendente (hacia atrás) del 15 al 11.",
+    "instructionChild": "¡Los loros bajan contando hacia atrás! 15, 14, ¿cuál falta?, 12, 11.",
+    "materials": "Escalera numérica del 10 al 15.",
+    "steps": "1. Contar hacia atrás: 15, 14... 2. Descubrir que el número faltante es el 13.",
+    "modality": "Grupal e individual.",
+    "variant": "Realizar cuenta regresiva desde el 20 hasta el 15.",
+    "type": "sequence_fill",
+    "deco": "🦜",
+    "sequence": [
+      15,
+      14,
+      null,
+      12,
+      11
+    ],
+    "options": [
+      10,
+      13,
+      16
+    ],
+    "answer": 13,
+    "answerText": "Número 13"
+  },
+  {
+    "id": 70,
+    "level": 3,
+    "levelName": "Nivel 3: Expertos (1 al 20)",
+    "title": "70. Cardumen de 15 Peces Globo",
+    "habitat": "Marinos",
+    "themeClass": "theme-marinos",
+    "skillKey": "escritura",
+    "skillLabel": "Contar y escribir hasta 15",
+    "objective": "Contar una colección de 15 elementos y escribir correctamente el número 15.",
+    "instructionChild": "Cuenta los 15 peces globo y escribe el número 15 en la pizarra.",
+    "materials": "15 fichas de peces y pizarra numérica.",
+    "steps": "1. Contar los 15 peces de forma ordenada. 2. Escribir 15 (1 y 5) en la pizarra.",
+    "modality": "Individual.",
+    "variant": "Representar el 15 usando una caja de diez llena y 5 fichas sueltas.",
+    "type": "write_number",
+    "animal": "🐡",
+    "count": 15,
+    "answer": 15,
+    "answerText": "Escribir el número 15"
+  },
+  {
+    "id": 71,
+    "level": 3,
+    "levelName": "Nivel 3: Expertos (1 al 20)",
+    "title": "71. Festival de 16 Luciérnagas",
+    "habitat": "Insectos",
+    "themeClass": "theme-insectos",
+    "skillKey": "agrupacion",
+    "skillLabel": "Agrupar hasta 16 elementos",
+    "objective": "Formar colecciones mayores a 15 elementos mediante conteo controlado.",
+    "instructionChild": "Junta 16 luciérnagas brillantes en el frasco mágico.",
+    "materials": "Frasco transparente y 20 cuentas amarillas (luciérnagas).",
+    "steps": "1. Introducir las luciérnagas una por una contando hasta 16. 2. Verificar el total.",
+    "modality": "Individual.",
+    "variant": "Juntar 18 luciérnagas y comprobar cuántas sobraron afuera.",
+    "type": "group_animals",
+    "animal": "✨",
+    "poolCount": 20,
+    "targetCount": 16,
+    "containerName": "🫙 Frasco Mágico",
+    "answer": 16,
+    "answerText": "16 luciérnagas"
+  },
+  {
+    "id": 72,
+    "level": 3,
+    "levelName": "Nivel 3: Expertos (1 al 20)",
+    "title": "72. Dieciséis Cangrejos en la Roca",
+    "habitat": "Marinos",
+    "themeClass": "theme-marinos",
+    "skillKey": "conteo_1a1",
+    "skillLabel": "Conteo ordenado hasta 16",
+    "objective": "Contar 16 elementos respetando la correspondencia uno a uno.",
+    "instructionChild": "Cuenta los 16 cangrejos de la playa y toca su número.",
+    "materials": "16 fichas de cangrejos y tira numérica hasta el 20.",
+    "steps": "1. Tocar cada cangrejo para marcarlo. 2. Reconocer el número 16.",
+    "modality": "Individual.",
+    "variant": "Contar de 2 en 2 con ayuda del docente hasta 16.",
+    "type": "count_pick",
+    "animal": "🦀",
+    "count": 16,
+    "options": [
+      14,
+      16,
+      18
+    ],
+    "answer": 16,
+    "answerText": "16 cangrejos"
+  },
+  {
+    "id": 73,
+    "level": 3,
+    "levelName": "Nivel 3: Expertos (1 al 20)",
+    "title": "73. Sucesor del Tigre 15",
+    "habitat": "Selva",
+    "themeClass": "theme-selva",
+    "skillKey": "antecesor_sucesor",
+    "skillLabel": "Sucesor hasta 20 (15 → 16)",
+    "objective": "Identificar el número inmediatamente posterior al 15.",
+    "instructionChild": "El tigre está en la huella 15. ¿Qué número viene DESPUÉS del 15?",
+    "materials": "Recta numérica del 10 al 20.",
+    "steps": "1. Señalar el 15. 2. Avanzar una casilla hacia la derecha para encontrar el 16.",
+    "modality": "Individual.",
+    "variant": "Identificar el antecesor (14) y el sucesor (16) del 15.",
+    "type": "before_after",
+    "mode": "after",
+    "deco": "🐯",
+    "targetNum": 15,
+    "options": [
+      14,
+      16,
+      17
+    ],
+    "answer": 16,
+    "answerText": "Sucesor: 16"
+  },
+  {
+    "id": 74,
+    "level": 3,
+    "levelName": "Nivel 3: Expertos (1 al 20)",
+    "title": "74. Pizarra de los 17 Dinosaurios",
+    "habitat": "Dinosaurios",
+    "themeClass": "theme-dinosaurios",
+    "skillKey": "escritura",
+    "skillLabel": "Contar y escribir el número 17",
+    "objective": "Contar 17 elementos y registrar el símbolo 17.",
+    "instructionChild": "Cuenta los 17 dinosaurios y escribe el número 17 en la pizarra.",
+    "materials": "17 dinosaurios pequeños y pizarra con doble caja de diez.",
+    "steps": "1. Contar los 17 dinosaurios. 2. Observar 10 + 7 puntos en la pizarra y escribir 17.",
+    "modality": "Individual.",
+    "variant": "Escribir el número 17 y dibujar 17 rayitas.",
+    "type": "write_number",
+    "animal": "🦖",
+    "count": 17,
+    "answer": 17,
+    "answerText": "Escribir el número 17"
+  },
+  {
+    "id": 75,
+    "level": 3,
+    "levelName": "Nivel 3: Expertos (1 al 20)",
+    "title": "75. El Tren Ascendente al 19",
+    "habitat": "Granja",
+    "themeClass": "theme-granja",
+    "skillKey": "secuencias",
+    "skillLabel": "Serie ascendente (15 al 19)",
+    "objective": "Completar una serie numérica ascendente entre el 15 y el 19.",
+    "instructionChild": "Completa el tren de la granja: 15, 16, ¿cuál sigue?, 18, 19.",
+    "materials": "Tarjetas numéricas del 15 al 20.",
+    "steps": "1. Contar 15, 16... 2. Elegir el 17 para continuar hasta 19.",
+    "modality": "En parejas.",
+    "variant": "Ordenar tarjetas mezcladas del 14 al 19.",
+    "type": "sequence_fill",
+    "deco": "🚜",
+    "sequence": [
+      15,
+      16,
+      null,
+      18,
+      19
+    ],
+    "options": [
+      14,
+      17,
+      20
+    ],
+    "answer": 17,
+    "answerText": "Número 17"
+  },
+  {
+    "id": 76,
+    "level": 3,
+    "levelName": "Nivel 3: Expertos (1 al 20)",
+    "title": "76. ¿Dónde hay MENOS abejitas?",
+    "habitat": "Insectos",
+    "themeClass": "theme-insectos",
+    "skillKey": "relacion_num_cant",
+    "skillLabel": "Comparar colecciones (17 vs 15)",
+    "objective": "Comparar dos colecciones grandes (17 y 15) mediante conteo ordenado.",
+    "instructionChild": "Cuenta ambos enjambres con paciencia. Toca donde hay MENOS abejas.",
+    "materials": "32 fichas de abejas separadas en grupos de 17 y 15.",
+    "steps": "1. Contar ambos grupos tocando cada abeja. 2. Identificar que 15 es menor que 17.",
+    "modality": "En parejas.",
+    "variant": "Preguntar cuántas abejas sobran en el grupo de 17 (2).",
+    "type": "compare_groups",
+    "compareMode": "less",
+    "animal": "🐝",
+    "leftCount": 17,
+    "rightCount": 15,
+    "answer": "right",
+    "answerText": "El enjambre derecho (15 < 17)"
+  },
+  {
+    "id": 77,
+    "level": 3,
+    "levelName": "Nivel 3: Expertos (1 al 20)",
+    "title": "77. Antes del Ciervo 18",
+    "habitat": "Bosque",
+    "themeClass": "theme-bosque",
+    "skillKey": "antecesor_sucesor",
+    "skillLabel": "Antecesor hasta 20 (18 → 17)",
+    "objective": "Identificar el antecesor de números cercanos al 20 (18).",
+    "instructionChild": "El ciervo está en el sendero 18. ¿Qué número va ANTES del 18?",
+    "materials": "Recta numérica del 10 al 20.",
+    "steps": "1. Ubicar el 18. 2. Retroceder un paso hacia la izquierda para encontrar el 17.",
+    "modality": "Individual.",
+    "variant": "Encontrar el antecesor del 16 y del 19.",
+    "type": "before_after",
+    "mode": "before",
+    "deco": "🦌",
+    "targetNum": 18,
+    "options": [
+      16,
+      17,
+      19
+    ],
+    "answer": 17,
+    "answerText": "Antecesor: 17"
+  },
+  {
+    "id": 78,
+    "level": 3,
+    "levelName": "Nivel 3: Expertos (1 al 20)",
+    "title": "78. La Gran Manada de 18 Caballos",
+    "habitat": "Granja",
+    "themeClass": "theme-granja",
+    "skillKey": "escritura",
+    "skillLabel": "Contar y escribir hasta 20 (18)",
+    "objective": "Contar una colección extensa (18 elementos) y registrar su cantidad en la pizarra.",
+    "instructionChild": "Cuenta los 18 caballitos de la pradera y escribe el número 18.",
+    "materials": "Dos cajas de diez y 18 fichas de caballos.",
+    "steps": "1. Contar los 18 animales tocándolos ordenadamente. 2. Escribir el número 18 en la pizarra.",
+    "modality": "Individual.",
+    "variant": "Observar que al 18 le faltan solo 2 para llegar a 20.",
+    "type": "write_number",
+    "animal": "🐎",
+    "count": 18,
+    "answer": 18,
+    "answerText": "Escribir el número 18"
+  },
+  {
+    "id": 79,
+    "level": 3,
+    "levelName": "Nivel 3: Expertos (1 al 20)",
+    "title": "79. El Siguiente Salto al 19",
+    "habitat": "Selva",
+    "themeClass": "theme-selva",
+    "skillKey": "antecesor_sucesor",
+    "skillLabel": "Sucesor hasta el 20 (18 → 19)",
+    "objective": "Identificar el sucesor de números grandes hasta el 20.",
+    "instructionChild": "La rana arborícola está en la hoja 18. ¿Qué número viene DESPUÉS?",
+    "materials": "Tarjetas gigantes del 15 al 20.",
+    "steps": "1. Ubicar el 18 y avanzar una posición hacia la derecha para llegar al 19.",
+    "modality": "En parejas.",
+    "variant": "Preguntar por el sucesor del 19 (20).",
+    "type": "before_after",
+    "mode": "after",
+    "deco": "🦎",
+    "targetNum": 18,
+    "options": [
+      17,
+      19,
+      20
+    ],
+    "answer": 19,
+    "answerText": "Sucesor: 19"
+  },
+  {
+    "id": 80,
+    "level": 3,
+    "levelName": "Nivel 3: Expertos (1 al 20)",
+    "title": "80. Dieciocho Plátanos para la Tropa",
+    "habitat": "Selva",
+    "themeClass": "theme-selva",
+    "skillKey": "agrupacion",
+    "skillLabel": "Agrupar 18 elementos",
+    "objective": "Construir una colección precisa de 18 elementos.",
+    "instructionChild": "Reúne 18 plátanos maduros en la canasta de la selva.",
+    "materials": "20 fichas amarillas y canasta.",
+    "steps": "1. Contar 18 elementos al colocarlos en la canasta. 2. Verificar que sobren 2 afuera.",
+    "modality": "Individual.",
+    "variant": "Repartir los 18 plátanos en dos grupos de 9.",
+    "type": "group_animals",
+    "animal": "🍌",
+    "poolCount": 20,
+    "targetCount": 18,
+    "containerName": "🦍 Canasta de la Tropa",
+    "answer": 18,
+    "answerText": "18 plátanos"
+  },
+  {
+    "id": 81,
+    "level": 3,
+    "levelName": "Nivel 3: Expertos (1 al 20)",
+    "title": "81. Diecinueve Mariposas Monarca",
+    "habitat": "Insectos",
+    "themeClass": "theme-insectos",
+    "skillKey": "conteo_1a1",
+    "skillLabel": "Conteo ordenado hasta 19",
+    "objective": "Contar 19 elementos en orden sin omitir ni repetir.",
+    "instructionChild": "Cuenta las 19 mariposas del bosque y toca el número 19.",
+    "materials": "19 mariposas recortadas y recta numérica hasta 20.",
+    "steps": "1. Tocar cada mariposa contando hasta 19. 2. Seleccionar el símbolo 19.",
+    "modality": "Individual.",
+    "variant": "Agregar 1 mariposa más para llegar a la meta de 20.",
+    "type": "count_pick",
+    "animal": "🦋",
+    "count": 19,
+    "options": [
+      17,
+      18,
+      19
+    ],
+    "answer": 19,
+    "answerText": "19 mariposas"
+  },
+  {
+    "id": 82,
+    "level": 3,
+    "levelName": "Nivel 3: Expertos (1 al 20)",
+    "title": "82. Despegue Descendente desde 20",
+    "habitat": "Dinosaurios",
+    "themeClass": "theme-dinosaurios",
+    "skillKey": "secuencias",
+    "skillLabel": "Serie descendente (20 al 16)",
+    "objective": "Completar una serie numérica descendente desde el 20 hasta el 16.",
+    "instructionChild": "¡Cuenta regresiva desde el 20! 20, 19, ¿cuál falta?, 17, 16.",
+    "materials": "Escalera numérica del 15 al 20 en el piso.",
+    "steps": "1. Caminar hacia atrás diciendo 20, 19... 2. Descubrir que falta el 18.",
+    "modality": "Juego de movimiento.",
+    "variant": "Continuar la cuenta regresiva hasta el 10.",
+    "type": "sequence_fill",
+    "deco": "🚀",
+    "sequence": [
+      20,
+      19,
+      null,
+      17,
+      16
+    ],
+    "options": [
+      15,
+      18,
+      20
+    ],
+    "answer": 18,
+    "answerText": "Número 18"
+  },
+  {
+    "id": 83,
+    "level": 3,
+    "levelName": "Nivel 3: Expertos (1 al 20)",
+    "title": "83. Antes del Gran 20 (20 → 19)",
+    "habitat": "Marinos",
+    "themeClass": "theme-marinos",
+    "skillKey": "antecesor_sucesor",
+    "skillLabel": "Antecesor del 20 (19)",
+    "objective": "Identificar el 19 como el antecesor inmediato del 20.",
+    "instructionChild": "La ballena llegó a la boya 20. ¿Qué número va ANTES del 20?",
+    "materials": "Recta numérica del 1 al 20.",
+    "steps": "1. Ubicar el 20 al final de la recta. 2. Mirar la casilla anterior (19).",
+    "modality": "Individual.",
+    "variant": "Nombrar los últimos tres números antes del 20 (17, 18, 19).",
+    "type": "before_after",
+    "mode": "before",
+    "deco": "🐋",
+    "targetNum": 20,
+    "options": [
+      18,
+      19,
+      20
+    ],
+    "answer": 19,
+    "answerText": "Antecesor: 19"
+  },
+  {
+    "id": 84,
+    "level": 3,
+    "levelName": "Nivel 3: Expertos (1 al 20)",
+    "title": "84. Pizarra de los 19 Erizos",
+    "habitat": "Bosque",
+    "themeClass": "theme-bosque",
+    "skillKey": "escritura",
+    "skillLabel": "Contar y escribir el número 19",
+    "objective": "Contar 19 elementos y escribir el número 19 en la pizarra.",
+    "instructionChild": "Cuenta los 19 erizos y escribe el número 19 en la pizarra.",
+    "materials": "19 fichas y pizarra con doble caja de diez.",
+    "steps": "1. Contar los 19 erizos. 2. Observar que solo queda 1 círculo vacío en la caja de 20 y escribir 19.",
+    "modality": "Individual.",
+    "variant": "Escribir el 19 y luego el 20.",
+    "type": "write_number",
+    "animal": "🦔",
+    "count": 19,
+    "answer": 19,
+    "answerText": "Escribir el número 19"
+  },
+  {
+    "id": 85,
+    "level": 3,
+    "levelName": "Nivel 3: Expertos (1 al 20)",
+    "title": "85. ¿Dónde hay MÁS tortugas?",
+    "habitat": "Marinos",
+    "themeClass": "theme-marinos",
+    "skillKey": "relacion_num_cant",
+    "skillLabel": "Comparar colecciones grandes (18 vs 20)",
+    "objective": "Comparar una colección de 18 con una de 20 elementos.",
+    "instructionChild": "Cuenta las tortugas en ambas playas. Toca donde hay MÁS.",
+    "materials": "38 fichas de tortugas divididas en 18 y 20.",
+    "steps": "1. Contar ambos grupos con calma. 2. Identificar que 20 es más que 18.",
+    "modality": "En parejas.",
+    "variant": "Agregar 2 tortugas al grupo de 18 para empatar en 20.",
+    "type": "compare_groups",
+    "compareMode": "more",
+    "animal": "🐢",
+    "leftCount": 20,
+    "rightCount": 18,
+    "answer": "left",
+    "answerText": "La playa izquierda (20 > 18)"
+  },
+  {
+    "id": 86,
+    "level": 3,
+    "levelName": "Nivel 3: Expertos (1 al 20)",
+    "title": "86. Veinte Polluelos en la Granja",
+    "habitat": "Granja",
+    "themeClass": "theme-granja",
+    "skillKey": "conteo_1a1",
+    "skillLabel": "Conteo ordenado hasta la meta 20",
+    "objective": "Contar una colección completa de 20 elementos manteniendo correspondencia uno a uno.",
+    "instructionChild": "¡Meta 20! Cuenta todos los pollitos del corral y toca el número 20.",
+    "materials": "20 pollitos de juguete y dos cajas de diez.",
+    "steps": "1. Contar los 20 pollitos uno por uno. 2. Reconocer el número 20 (dos decenas).",
+    "modality": "Individual.",
+    "variant": "Organizar los 20 pollitos en dos grupos de 10.",
+    "type": "count_pick",
+    "animal": "🐤",
+    "count": 20,
+    "options": [
+      18,
+      19,
+      20
+    ],
+    "answer": 20,
+    "answerText": "20 pollitos"
+  },
+  {
+    "id": 87,
+    "level": 3,
+    "levelName": "Nivel 3: Expertos (1 al 20)",
+    "title": "87. El Tren Final hasta el 20",
+    "habitat": "Selva",
+    "themeClass": "theme-selva",
+    "skillKey": "secuencias",
+    "skillLabel": "Completar secuencia ascendente (16 al 20)",
+    "objective": "Completar la última pentada numérica hasta el 20.",
+    "instructionChild": "¡Llegamos al 20! Completa el vagón que falta: 16, 17, 18, ¿cuál sigue?, 20.",
+    "materials": "5 tarjetas del 16 al 20.",
+    "steps": "1. Contar 16, 17, 18... 2. Elegir el 19 antes del 20.",
+    "modality": "Individual.",
+    "variant": "Recitar toda la serie del 1 al 20 sin apoyo visual.",
+    "type": "sequence_fill",
+    "deco": "🦁",
+    "sequence": [
+      16,
+      17,
+      18,
+      null,
+      20
+    ],
+    "options": [
+      17,
+      19,
+      20
+    ],
+    "answer": 19,
+    "answerText": "Número 19"
+  },
+  {
+    "id": 88,
+    "level": 3,
+    "levelName": "Nivel 3: Expertos (1 al 20)",
+    "title": "88. Pizarra Maestra del 20",
+    "habitat": "Insectos",
+    "themeClass": "theme-insectos",
+    "skillKey": "escritura",
+    "skillLabel": "Contar y escribir el número 20",
+    "objective": "Contar 20 elementos, observar la caja de veinte completa y escribir el número 20.",
+    "instructionChild": "Cuenta las 20 abejas y escribe el número 20 en la pizarra.",
+    "materials": "20 fichas de abejas y pizarra con doble caja de diez.",
+    "steps": "1. Contar las 20 abejas. 2. Observar los 20 círculos verdes llenos y escribir 20.",
+    "modality": "Individual.",
+    "variant": "Escribir el 10 y el 20 comparando ambas decenas.",
+    "type": "write_number",
+    "animal": "🐝",
+    "count": 20,
+    "answer": 20,
+    "answerText": "Escribir el número 20"
+  },
+  {
+    "id": 89,
+    "level": 3,
+    "levelName": "Nivel 3: Expertos (1 al 20)",
+    "title": "89. Desafío Combinado: Grupo 14 + Sucesor",
+    "habitat": "Dinosaurios",
+    "themeClass": "theme-dinosaurios",
+    "skillKey": "combinado",
+    "skillLabel": "Desafío combinado: Agrupar (14) + Sucesor (15)",
+    "objective": "Integrar agrupación de 14 elementos y determinar su sucesor inmediato (15).",
+    "instructionChild": "Paso 1: Reúne 14 dinosaurios en el valle. Paso 2: Elige el número que viene DESPUÉS del 14.",
+    "materials": "18 dinosaurios de juguete, aro grande y tarjetas numéricas del 13 al 16.",
+    "steps": "1. Agrupar 14 dinosaurios dentro del aro. 2. Reflexionar: si llega 1 más, ¿qué número sigue después del 14? (15).",
+    "modality": "En parejas o individual.",
+    "variant": "Reunir 16 dinosaurios y descubrir el sucesor (17).",
+    "type": "combo_challenge",
+    "animal": "🦕",
+    "poolCount": 18,
+    "targetCount": 14,
+    "containerName": "🌋 Valle Jurásico",
+    "options": [
+      13,
+      15,
+      16
+    ],
+    "answer": 15,
+    "answerText": "Agrupar 14 y elegir el 15"
+  },
+  {
+    "id": 90,
+    "level": 3,
+    "levelName": "Nivel 3: Expertos (1 al 20)",
+    "title": "90. Gran Final Maestro del 20",
+    "habitat": "Bosque",
+    "themeClass": "theme-bosque",
+    "skillKey": "combinado",
+    "skillLabel": "Desafío final combinado: Agrupar (19) + Sucesor (20)",
+    "objective": "Culminar el aprendizaje de Kínder agrupando 19 elementos y descubriendo el 20 como sucesor.",
+    "instructionChild": "Paso 1: Reúne 19 zorritos en el bosque. Paso 2: Elige el número que viene DESPUÉS del 19.",
+    "materials": "20 figuras de animales del bosque y tarjetas numéricas del 18 al 20.",
+    "steps": "1. Agrupar 19 zorritos en el bosque. 2. Descubrir que si entra el último zorrito completamos el número 20.",
+    "modality": "Gran desafío final individual o grupal.",
+    "variant": "Celebrar contando del 1 al 20 con aplausos.",
+    "type": "combo_challenge",
+    "animal": "🦊",
+    "poolCount": 20,
+    "targetCount": 19,
+    "containerName": "🌲 Bosque Encantado",
+    "options": [
+      18,
+      19,
+      20
+    ],
+    "answer": 20,
+    "answerText": "Agrupar 19 y elegir el 20"
+  }
+];
+
+let selectedLevel = 1;
+let currentMode = 1;
+let currentQuickMode = false;
+let buddyEmoji = '🦁';
+let playlist = [];
+let currentIdx = 0;
+let score = 0;
+let lives = 5;
+let completedIds = new Set();
+let countedSet = new Set();
+let groupedIndices = new Set();
+let slateInput = '';
+let comboStep1Done = false;
+let isTransitioning = false;
+
+const RUBRIC_INDICATORS = [
+  { key: 'conteo_1a1', label: '1. Cuentan respetando correspondencia 1 a 1' },
+  { key: 'reconocimiento', label: '2. Reconocen números escritos' },
+  { key: 'relacion_num_cant', label: '3. Relacionan números con cantidades y comparan' },
+  { key: 'agrupacion', label: '4. Agrupan elementos según cantidad' },
+  { key: 'secuencias', label: '5. Completan secuencias numéricas' },
+  { key: 'antecesor_sucesor', label: '6. Identifican antecesor y sucesor' },
+  { key: 'escritura', label: '7. Representan cantidades escribiendo números' }
+];
+let masteredSkills = new Set();
+
+function selectBuddy(btn) {
+  SoundFX.click();
+  document.querySelectorAll('.buddy-btn').forEach(b => b.classList.remove('selected'));
+  btn.classList.add('selected');
+  buddyEmoji = btn.dataset.buddy;
+}
+
+function selectStartLevel(lvl, cardEl) {
+  SoundFX.click();
+  selectedLevel = lvl;
+  document.querySelectorAll('.level-card').forEach(c => c.classList.remove('selected-lvl'));
+  cardEl.classList.add('selected-lvl');
+}
+
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+
+function goHome() {
+  SoundFX.click();
+  if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+  showScreen('start-screen');
+}
+
+function toggleMute() {
+  const m = SoundFX.toggleMute();
+  document.getElementById('sound-toggle-btn').textContent = m ? '🔇' : '🔊';
+}
+
+function startGame(mode, isQuick = false) {
+  SoundFX.click();
+  currentMode = mode;
+  currentQuickMode = isQuick;
+
+  if (mode === 'all') {
+    playlist = [...GAMES_DB];
+  } else {
+    const levelGames = GAMES_DB.filter(g => g.level === mode);
+    if (isQuick) {
+      playlist = levelGames.filter((_, idx) => idx % 3 === 0).slice(0, 10);
+    } else {
+      playlist = levelGames;
+    }
+  }
+
+  currentIdx = 0;
+  score = 0;
+  lives = 5;
+  completedIds.clear();
+  masteredSkills.clear();
+  isTransitioning = false;
+
+  updateHUD();
+  showScreen('game-screen');
+  renderChallenge();
+}
+
+function replaySameMode() {
+  startGame(currentMode, currentQuickMode);
+}
+
+function playNextLevel() {
+  if (currentMode === 1) startGame(2, currentQuickMode);
+  else if (currentMode === 2) startGame(3, currentQuickMode);
+  else startGame('all', false);
+}
+
+function updateHUD() {
+  const badge = document.getElementById('hud-level-badge');
+  const g = playlist[currentIdx] || playlist[0];
+  if (currentMode === 'all') {
+    badge.textContent = `🚀 Nivel ${g.level}`;
+  } else if (currentMode === 1) {
+    badge.textContent = '🌱 Nivel 1 (1–5)';
+  } else if (currentMode === 2) {
+    badge.textContent = '🧭 Nivel 2 (1–10)';
+  } else {
+    badge.textContent = '🏆 Nivel 3 (1–20)';
+  }
+
+  document.getElementById('hud-buddy-track').textContent = `${buddyEmoji} Progreso`;
+  document.getElementById('hud-step-text').textContent = `${Math.min(currentIdx + 1, playlist.length)} / ${playlist.length}`;
+  const pct = (currentIdx / playlist.length) * 100;
+  document.getElementById('hud-progress-fill').style.width = `${pct}%`;
+
+  document.getElementById('hud-score').textContent = score;
+  document.getElementById('hud-lives').textContent = '❤️'.repeat(Math.max(0, lives)) + '🤍'.repeat(Math.max(0, 5 - lives));
+}
+
+function speakCurrentChallenge() {
+  const g = playlist[currentIdx];
+  if (g) speakText(g.instructionChild);
+}
+
+function renderChallenge() {
+  isTransitioning = false;
+  countedSet.clear();
+  groupedIndices.clear();
+  slateInput = '';
+  comboStep1Done = false;
+
+  const g = playlist[currentIdx];
+  updateHUD();
+
+  document.getElementById('challenge-meta').textContent = `Actividad ${g.id} · ${g.habitat} · ${g.skillLabel}`;
+  document.getElementById('challenge-instruction').textContent = g.instructionChild;
+
+  const fb = document.getElementById('feedback-banner');
+  fb.className = 'feedback-banner';
+  fb.textContent = '';
+
+  const stage = document.getElementById('habitat-stage');
+  stage.className = `habitat-stage ${g.themeClass}`;
+  stage.innerHTML = '';
+
+  const optionsBar = document.getElementById('options-bar');
+  optionsBar.innerHTML = '';
+
+  if (g.type === 'count_pick') {
+    renderCountPick(g, stage, optionsBar);
+  } else if (g.type === 'group_animals') {
+    renderGroupAnimals(g, stage, optionsBar, false);
+  } else if (g.type === 'compare_groups') {
+    renderCompareGroups(g, stage);
+  } else if (g.type === 'sequence_fill') {
+    renderSequenceFill(g, stage, optionsBar);
+  } else if (g.type === 'before_after') {
+    renderBeforeAfter(g, stage, optionsBar);
+  } else if (g.type === 'write_number') {
+    renderWriteNumber(g, stage, optionsBar);
+  } else if (g.type === 'combo_challenge') {
+    renderComboChallenge(g, stage, optionsBar);
+  }
+
+  setTimeout(() => speakText(g.instructionChild), 250);
+}
+
+function renderCountPick(g, stage, optionsBar) {
+  const hint = document.createElement('div');
+  hint.className = 'stage-hint';
+  hint.textContent = '👆 Toca cada animalito para contarlo uno por uno';
+  stage.appendChild(hint);
+
+  const arena = document.createElement('div');
+  arena.className = 'animals-arena';
+  const isCompact = g.count > 10;
+
+  for (let i = 0; i < g.count; i++) {
+    const token = document.createElement('button');
+    token.type = 'button';
+    token.className = `animal-token ${isCompact ? 'compact' : ''}`;
+    token.textContent = g.animal;
+    token.onclick = () => handleCountTap(token, i);
+    arena.appendChild(token);
+  }
+  stage.appendChild(arena);
+
+  g.options.forEach(opt => {
+    optionsBar.appendChild(createNumberOptionBtn(opt, () => checkAnswer(opt, g.answer)));
+  });
+}
+
+function handleCountTap(token, index) {
+  if (!countedSet.has(index)) {
+    countedSet.add(index);
+    const num = countedSet.size;
+    token.classList.add('counted');
+    const badge = document.createElement('span');
+    badge.className = 'count-badge';
+    badge.textContent = num;
+    token.appendChild(badge);
+    SoundFX.pop(num);
+    speakText(String(num));
+  } else {
+    const badge = token.querySelector('.count-badge');
+    if (badge) {
+      SoundFX.pop(parseInt(badge.textContent, 10));
+      speakText(badge.textContent);
+    }
+  }
+}
+
+function renderGroupAnimals(g, stage, optionsBar, isComboStep1) {
+  const layout = document.createElement('div');
+  layout.className = 'grouping-layout';
+
+  const poolBox = document.createElement('div');
+  poolBox.className = 'group-pool';
+  poolBox.innerHTML = `<div class="box-header">🌿 Disponibles (Toca para mover)</div>`;
+  const poolArena = document.createElement('div');
+  poolArena.className = 'animals-arena';
+  poolArena.id = 'pool-arena';
+
+  const targetBox = document.createElement('div');
+  targetBox.className = 'group-target-box';
+  targetBox.innerHTML = `
+    <div class="box-header">
+      <span>${g.containerName}</span>
+      <span class="target-counter-pill" id="group-counter">0 / ${g.targetCount}</span>
+    </div>
+  `;
+  const targetArena = document.createElement('div');
+  targetArena.className = 'animals-arena';
+  targetArena.id = 'target-arena';
+
+  const isCompact = g.poolCount > 10;
+
+  for (let i = 0; i < g.poolCount; i++) {
+    const token = document.createElement('button');
+    token.type = 'button';
+    token.className = `animal-token ${isCompact ? 'compact' : ''}`;
+    token.textContent = g.animal;
+    token.dataset.idx = i;
+    token.onclick = () => toggleGroupItem(token, i, g, poolArena, targetArena);
+    poolArena.appendChild(token);
+  }
+
+  poolBox.appendChild(poolArena);
+  targetBox.appendChild(targetArena);
+  layout.appendChild(poolBox);
+  layout.appendChild(targetBox);
+  stage.appendChild(layout);
+
+  const confirmBtn = document.createElement('button');
+  confirmBtn.className = 'btn-toy btn-green';
+  confirmBtn.style.fontSize = '1.3rem';
+  confirmBtn.innerHTML = `✅ ¡Listo! Ya puse ${g.targetCount}`;
+  confirmBtn.onclick = () => {
+    if (groupedIndices.size === g.targetCount) {
+      if (isComboStep1) {
+        SoundFX.success();
+        comboStep1Done = true;
+        showFeedback(true, `¡Muy bien! Reuniste ${g.targetCount}. Ahora elige el número que viene DESPUÉS del ${g.targetCount}.`);
+        speakText(`¡Muy bien! Ahora toca el número que viene después del ${g.targetCount}.`);
+        renderComboStep2(g, optionsBar);
+      } else {
+        checkAnswer(groupedIndices.size, g.targetCount);
+      }
+    } else {
+      const diff = g.targetCount - groupedIndices.size;
+      const msg = diff > 0
+        ? `Tienes ${groupedIndices.size}. ¡Faltan ${diff} más!`
+        : `Tienes ${groupedIndices.size}. ¡Saca ${Math.abs(diff)} para tener ${g.targetCount}!`;
+      handleWrongAttempt(msg);
+    }
+  };
+  optionsBar.appendChild(confirmBtn);
+}
+
+function toggleGroupItem(token, idx, g, poolArena, targetArena) {
+  if (isTransitioning || comboStep1Done) return;
+  if (groupedIndices.has(idx)) {
+    groupedIndices.delete(idx);
+    token.classList.remove('counted');
+    const b = token.querySelector('.count-badge');
+    if (b) b.remove();
+    poolArena.appendChild(token);
+    SoundFX.click();
+  } else {
+    groupedIndices.add(idx);
+    token.classList.add('counted');
+    targetArena.appendChild(token);
+    SoundFX.pop(groupedIndices.size);
+    speakText(String(groupedIndices.size));
+  }
+  const itemsInTarget = targetArena.querySelectorAll('.animal-token');
+  itemsInTarget.forEach((el, pos) => {
+    let b = el.querySelector('.count-badge');
+    if (!b) {
+      b = document.createElement('span');
+      b.className = 'count-badge';
+      el.appendChild(b);
+    }
+    b.textContent = pos + 1;
+  });
+  document.getElementById('group-counter').textContent = `${groupedIndices.size} / ${g.targetCount}`;
+}
+
+function renderCompareGroups(g, stage) {
+  const isMore = g.compareMode === 'more';
+  const hint = document.createElement('div');
+  hint.className = 'stage-hint';
+  hint.textContent = isMore
+    ? '🔍 Cuenta los dos grupos y toca el que tiene MÁS elementos'
+    : '🔍 Cuenta los dos grupos y toca el que tiene MENOS elementos';
+  stage.appendChild(hint);
+
+  const layout = document.createElement('div');
+  layout.className = 'compare-layout';
+
+  const isCompact = Math.max(g.leftCount, g.rightCount) > 10;
+
+  const leftCard = document.createElement('button');
+  leftCard.type = 'button';
+  leftCard.className = 'compare-card';
+  leftCard.innerHTML = `<span class="compare-title">⬅️ Grupo Izquierdo</span>`;
+  const leftItems = document.createElement('div');
+  leftItems.className = `compare-items ${isCompact ? 'compact-cmp' : ''}`;
+  for (let i = 0; i < g.leftCount; i++) {
+    leftItems.appendChild(Object.assign(document.createElement('span'), { textContent: g.animal }));
+  }
+  leftCard.appendChild(leftItems);
+  leftCard.onclick = () => checkAnswer('left', g.answer, `Izquierdo tiene ${g.leftCount} y derecho tiene ${g.rightCount}`);
+
+  const rightCard = document.createElement('button');
+  rightCard.type = 'button';
+  rightCard.className = 'compare-card';
+  rightCard.innerHTML = `<span class="compare-title">Grupo Derecho ➡️</span>`;
+  const rightItems = document.createElement('div');
+  rightItems.className = `compare-items ${isCompact ? 'compact-cmp' : ''}`;
+  for (let i = 0; i < g.rightCount; i++) {
+    rightItems.appendChild(Object.assign(document.createElement('span'), { textContent: g.animal }));
+  }
+  rightCard.appendChild(rightItems);
+  rightCard.onclick = () => checkAnswer('right', g.answer, `Izquierdo tiene ${g.leftCount} y derecho tiene ${g.rightCount}`);
+
+  layout.appendChild(leftCard);
+  layout.appendChild(rightCard);
+  stage.appendChild(layout);
+}
+
+function renderSequenceFill(g, stage, optionsBar) {
+  const hint = document.createElement('div');
+  hint.className = 'stage-hint';
+  hint.textContent = '🚂 Observa el orden de los números y completa el vagón vacío';
+  stage.appendChild(hint);
+
+  const track = document.createElement('div');
+  track.className = 'sequence-track';
+
+  g.sequence.forEach((val, idx) => {
+    const node = document.createElement('div');
+    node.className = val === null ? 'seq-node missing' : 'seq-node';
+    if (val === null) node.id = 'missing-seq-node';
+    node.innerHTML = `<span class="node-deco">${g.deco}</span><span>${val === null ? '?' : val}</span>`;
+    track.appendChild(node);
+
+    if (idx < g.sequence.length - 1) {
+      const arrow = document.createElement('span');
+      arrow.className = 'seq-arrow';
+      arrow.textContent = '➡️';
+      track.appendChild(arrow);
+    }
+  });
+  stage.appendChild(track);
+
+  g.options.forEach(opt => {
+    optionsBar.appendChild(createNumberOptionBtn(opt, () => {
+      if (opt === g.answer) {
+        const mNode = document.getElementById('missing-seq-node');
+        if (mNode) {
+          mNode.classList.remove('missing');
+          mNode.classList.add('solved');
+          mNode.innerHTML = `<span class="node-deco">${g.deco}</span><span>${opt}</span>`;
+        }
+      }
+      checkAnswer(opt, g.answer);
+    }));
+  });
+}
+
+function renderBeforeAfter(g, stage, optionsBar) {
+  const isBefore = g.mode === 'before';
+  const hint = document.createElement('div');
+  hint.className = 'stage-hint';
+  hint.textContent = isBefore
+    ? `⬅️ Buscamos el ANTECESOR (el número que va justo antes del ${g.targetNum})`
+    : `➡️ Buscamos el SUCESOR (el número que viene justo después del ${g.targetNum})`;
+  stage.appendChild(hint);
+
+  const track = document.createElement('div');
+  track.className = 'sequence-track';
+
+  const beforeNode = document.createElement('div');
+  beforeNode.className = isBefore ? 'seq-node missing' : 'seq-node';
+  if (isBefore) beforeNode.id = 'ba-missing-node';
+  beforeNode.innerHTML = `<span class="node-deco">${isBefore ? '❓' : '🍃'}</span><span>${isBefore ? '?' : g.targetNum - 1}</span>`;
+
+  const centerNode = document.createElement('div');
+  centerNode.className = 'seq-node';
+  centerNode.style.borderColor = '#ff7b00';
+  centerNode.style.background = '#fff8eb';
+  centerNode.innerHTML = `<span class="node-deco">${g.deco}</span><span>${g.targetNum}</span>`;
+
+  const afterNode = document.createElement('div');
+  afterNode.className = !isBefore ? 'seq-node missing' : 'seq-node';
+  if (!isBefore) afterNode.id = 'ba-missing-node';
+  afterNode.innerHTML = `<span class="node-deco">${!isBefore ? '❓' : '🍃'}</span><span>${!isBefore ? '?' : g.targetNum + 1}</span>`;
+
+  track.appendChild(beforeNode);
+  track.appendChild(Object.assign(document.createElement('span'), { className: 'seq-arrow', textContent: '➡️' }));
+  track.appendChild(centerNode);
+  track.appendChild(Object.assign(document.createElement('span'), { className: 'seq-arrow', textContent: '➡️' }));
+  track.appendChild(afterNode);
+
+  stage.appendChild(track);
+
+  g.options.forEach(opt => {
+    optionsBar.appendChild(createNumberOptionBtn(opt, () => {
+      if (opt === g.answer) {
+        const mNode = document.getElementById('ba-missing-node');
+        if (mNode) {
+          mNode.classList.remove('missing');
+          mNode.classList.add('solved');
+          mNode.innerHTML = `<span class="node-deco">⭐</span><span>${opt}</span>`;
+        }
+      }
+      checkAnswer(opt, g.answer);
+    }));
+  });
+}
+
+function renderWriteNumber(g, stage, optionsBar) {
+  const hint = document.createElement('div');
+  hint.className = 'stage-hint';
+  hint.textContent = '👆 Cuenta los animalitos y escribe el número usando los botones';
+  stage.appendChild(hint);
+
+  const arena = document.createElement('div');
+  arena.className = 'animals-arena';
+  const isCompact = g.count > 10;
+  for (let i = 0; i < g.count; i++) {
+    const token = document.createElement('button');
+    token.type = 'button';
+    token.className = `animal-token ${isCompact ? 'compact' : ''}`;
+    token.textContent = g.animal;
+    token.onclick = () => handleCountTap(token, i);
+    arena.appendChild(token);
+  }
+  stage.appendChild(arena);
+
+  const panel = document.createElement('div');
+  panel.className = 'keypad-panel';
+
+  const displayRow = document.createElement('div');
+  displayRow.className = 'slate-display-row';
+
+  const slate = document.createElement('div');
+  slate.className = 'number-slate';
+  slate.id = 'number-slate';
+  slate.textContent = '_';
+
+  const tenFrame = document.createElement('div');
+  tenFrame.className = 'ten-frame-visual';
+  tenFrame.title = 'Representación en puntos';
+  for (let c = 0; c < 20; c++) {
+    const cell = document.createElement('div');
+    cell.className = 'tf-cell';
+    tenFrame.appendChild(cell);
+  }
+
+  displayRow.appendChild(slate);
+  displayRow.appendChild(tenFrame);
+  panel.appendChild(displayRow);
+
+  const keysRow = document.createElement('div');
+  keysRow.className = 'digit-keys';
+
+  [1, 2, 3, 4, 5, 6, 7, 8, 9, 0].forEach(d => {
+    const k = document.createElement('button');
+    k.type = 'button';
+    k.className = 'digit-key';
+    k.textContent = d;
+    k.onclick = () => {
+      if (isTransitioning) return;
+      SoundFX.click();
+      if (slateInput.length >= 2) slateInput = '';
+      slateInput = (slateInput === '0') ? String(d) : slateInput + String(d);
+      updateSlateVisual();
+      speakText(slateInput);
+    };
+    keysRow.appendChild(k);
+  });
+
+  const clearBtn = document.createElement('button');
+  clearBtn.type = 'button';
+  clearBtn.className = 'digit-key key-clear';
+  clearBtn.textContent = '⌫ Borrar';
+  clearBtn.onclick = () => {
+    SoundFX.click();
+    slateInput = '';
+    updateSlateVisual();
+  };
+  keysRow.appendChild(clearBtn);
+
+  const okBtn = document.createElement('button');
+  okBtn.type = 'button';
+  okBtn.className = 'digit-key key-ok';
+  okBtn.textContent = '✅ Listo';
+  okBtn.onclick = () => {
+    if (!slateInput) {
+      handleWrongAttempt('¡Escribe primero un número en la pizarra!');
+      return;
+    }
+    checkAnswer(parseInt(slateInput, 10), g.answer);
+  };
+  keysRow.appendChild(okBtn);
+
+  panel.appendChild(keysRow);
+  optionsBar.appendChild(panel);
+}
+
+function updateSlateVisual() {
+  const slate = document.getElementById('number-slate');
+  if (slate) slate.textContent = slateInput || '_';
+  const val = parseInt(slateInput || '0', 10);
+  const cells = document.querySelectorAll('.tf-cell');
+  cells.forEach((cell, idx) => {
+    if (idx < val) cell.classList.add('filled');
+    else cell.classList.remove('filled');
+  });
+}
+
+function renderComboChallenge(g, stage, optionsBar) {
+  renderGroupAnimals(g, stage, optionsBar, true);
+}
+
+function renderComboStep2(g, optionsBar) {
+  optionsBar.innerHTML = '';
+  g.options.forEach(opt => {
+    optionsBar.appendChild(createNumberOptionBtn(opt, () => checkAnswer(opt, g.answer)));
+  });
+}
+
+function createNumberOptionBtn(num, onClickFn) {
+  const btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = 'num-option-btn';
+
+  const big = document.createElement('span');
+  big.className = 'num-big';
+  big.textContent = num;
+  btn.appendChild(big);
+
+  if (num <= 10) {
+    const dots = document.createElement('div');
+    dots.className = 'dots-mini';
+    for (let i = 0; i < num; i++) {
+      const p = document.createElement('span');
+      p.className = 'dot-pip';
+      dots.appendChild(p);
+    }
+    btn.appendChild(dots);
+  }
+
+  btn.onclick = onClickFn;
+  return btn;
+}
+
+function showFeedback(isOk, text) {
+  const fb = document.getElementById('feedback-banner');
+  fb.className = `feedback-banner show ${isOk ? 'ok' : 'err'}`;
+  fb.textContent = text;
+}
+
+function checkAnswer(chosen, expected, customDetail = '') {
+  if (isTransitioning) return;
+  const g = playlist[currentIdx];
+
+  if (chosen === expected) {
+    isTransitioning = true;
+    SoundFX.success();
+    score += 100;
+    completedIds.add(g.id);
+
+    if (g.skillKey === 'combinado') {
+      masteredSkills.add('agrupacion');
+      masteredSkills.add('antecesor_sucesor');
+    } else {
+      masteredSkills.add(g.skillKey);
+    }
+
+    updateHUD();
+    launchConfetti();
+    const labelStr = typeof expected === 'number' ? `el número ${expected}` : g.answerText;
+    const msg = `¡Excelente! ¡Lo lograste: ${labelStr}!`;
+    showFeedback(true, `🎉 ${msg}`);
+    speakText(msg);
+
+    setTimeout(() => {
+      currentIdx++;
+      if (currentIdx < playlist.length) {
+        renderChallenge();
+      } else {
+        finishGame();
+      }
+    }, 1800);
+  } else {
+    const hintStr = customDetail
+      ? `¡Casi! ${customDetail}. ¡Vuelve a contar y elige el correcto!`
+      : `¡Casi! El ${chosen} no es. ¡Intentemos contar otra vez!`;
+    handleWrongAttempt(hintStr);
+  }
+}
+
+function handleWrongAttempt(customMsg) {
+  SoundFX.gentleTryAgain();
+  if (lives > 1) {
+    lives--;
+  } else {
+    lives = 3;
+  }
+  updateHUD();
+  const board = document.getElementById('game-board');
+  board.classList.remove('shake');
+  void board.offsetWidth;
+  board.classList.add('shake');
+
+  showFeedback(false, `💡 ${customMsg}`);
+  speakText(customMsg);
+}
+
+function finishGame() {
+  SoundFX.levelComplete();
+  launchConfetti();
+  document.getElementById('hud-progress-fill').style.width = '100%';
+
+  const lvlTitle = currentMode === 'all'
+    ? 'Maratón Total (90 Juegos)'
+    : `Nivel ${currentMode} (${playlist.length} Juegos)`;
+
+  document.getElementById('end-title').textContent = `¡Felicitaciones ${buddyEmoji}!`;
+  document.getElementById('end-subtitle').textContent = `Completaste ${lvlTitle} con los animalitos.`;
+  document.getElementById('end-score').textContent = score;
+  document.getElementById('end-completed').textContent = `${completedIds.size} / ${playlist.length}`;
+  document.getElementById('end-level-name').textContent = lvlTitle;
+
+  const nextBtn = document.getElementById('btn-next-level');
+  nextBtn.style.display = (currentMode === 1 || currentMode === 2) ? 'inline-flex' : 'none';
+
+  const rubricGrid = document.getElementById('end-rubric-grid');
+  rubricGrid.innerHTML = '';
+  RUBRIC_INDICATORS.forEach(ind => {
+    const achieved = masteredSkills.has(ind.key);
+    const item = document.createElement('div');
+    item.className = `rubric-item ${achieved ? '' : 'pending'}`;
+    item.innerHTML = `<span>${ind.label}</span><span>${achieved ? '✅ Logrado' : '⏳ Por explorar'}</span>`;
+    rubricGrid.appendChild(item);
+  });
+
+  showScreen('end-screen');
+  speakText('¡Felicitaciones! Completaste todos los desafíos matemáticos.');
+}
+
+function launchConfetti() {
+  const canvas = document.getElementById('confetti-canvas');
+  const ctx = canvas.getContext('2d');
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+
+  const colors = ['#ff7b00', '#ffbe0b', '#38b000', '#2ec4b6', '#8338ec', '#ff4d6d'];
+  const particles = Array.from({ length: 65 }, () => ({
+    x: Math.random() * canvas.width,
+    y: -20 - Math.random() * 120,
+    r: 6 + Math.random() * 6,
+    c: colors[Math.floor(Math.random() * colors.length)],
+    vx: -2 + Math.random() * 4,
+    vy: 3 + Math.random() * 5,
+    rot: Math.random() * 360
+  }));
+
+  let frames = 0;
+  function draw() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    particles.forEach(p => {
+      p.x += p.vx;
+      p.y += p.vy;
+      p.rot += 6;
+      ctx.save();
+      ctx.translate(p.x, p.y);
+      ctx.rotate((p.rot * Math.PI) / 180);
+      ctx.fillStyle = p.c;
+      ctx.fillRect(-p.r / 2, -p.r / 2, p.r, p.r * 0.7);
+      ctx.restore();
+    });
+    frames++;
+    if (frames < 75) requestAnimationFrame(draw);
+    else ctx.clearRect(0, 0, canvas.width, canvas.height);
+  }
+  draw();
+}
+
+let activeTeacherTab = 'lvl1';
+
+function openTeacherModal() {
+  SoundFX.click();
+  document.getElementById('teacher-modal').classList.add('open');
+  document.getElementById('teacher-search').value = '';
+  switchTeacherTab('lvl1', document.getElementById('tab-lvl1'));
+}
+
+function openJumpModal() {
+  SoundFX.click();
+  const grid = document.getElementById('jump-grid');
+  grid.innerHTML = '';
+  playlist.forEach((g, idx) => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = `jump-item ${idx === currentIdx ? 'current' : ''}`;
+    btn.innerHTML = `<span style="font-size:1.35rem;">${g.animal || g.deco}</span><span>${g.title}</span>`;
+    btn.onclick = () => {
+      SoundFX.click();
+      currentIdx = idx;
+      closeModal('jump-modal');
+      renderChallenge();
+    };
+    grid.appendChild(btn);
+  });
+  document.getElementById('jump-modal').classList.add('open');
+}
+
+function closeModal(id) {
+  SoundFX.click();
+  document.getElementById(id).classList.remove('open');
+}
+
+function closeModalBackdrop(e, id) {
+  if (e.target.id === id) closeModal(id);
+}
+
+function switchTeacherTab(tabKey, btnEl) {
+  activeTeacherTab = tabKey;
+  document.querySelectorAll('.modal-tabs .tab-btn').forEach(b => b.classList.remove('active'));
+  if (btnEl) btnEl.classList.add('active');
+  renderTeacherBody();
+}
+
+function filterTeacherCards() {
+  renderTeacherBody();
+}
+
+function renderTeacherBody() {
+  const body = document.getElementById('teacher-modal-body');
+  const query = (document.getElementById('teacher-search').value || '').trim().toLowerCase();
+
+  if (activeTeacherTab === 'eval') {
+    body.innerHTML = `
+      <div class="ped-card">
+        <div class="ped-title">🎯 Estrategias Metodológicas para Aula de Kínder (4 y 5 años)</div>
+        <ul>
+          <li><strong>Progresión Gradual de 90 Actividades:</strong>
+            <ul>
+              <li><em>Nivel 1 (Actividades 1 a 30):</em> Ámbito numérico del 1 al 5. Subitización, conteo 1 a 1, agrupación concreta, comparación visual (más/menos) y trenes numéricos simples.</li>
+              <li><em>Nivel 2 (Actividades 31 a 60):</em> Ámbito numérico del 1 al 10. Introducción progresiva del 6 al 10, antecesor y sucesor, secuencias desde distintos puntos de partida y escritura en pizarra con caja de diez.</li>
+              <li><em>Nivel 3 (Actividades 61 a 90):</em> Ámbito numérico del 1 al 20. Conteo de la segunda decena, formación de grupos hasta 19, series ascendentes y descendentes, antecesor/sucesor hasta el 20 y desafíos combinados.</li>
+            </ul>
+          </li>
+          <li><strong>Modalidades de Implementación:</strong> Individual (con apoyo de audio 🔊), en parejas (un estudiante manipula fichas y otro verifica en pantalla), en pequeños grupos y mediante juegos motores en el suelo.</li>
+          <li><strong>Inclusión y Andamiaje Visual:</strong> Opciones con puntos (hasta 10), ten-frame doble de 20 casillas en la pizarra numérica y vidas autorregenerables para evitar la frustración.</li>
+        </ul>
+      </div>
+
+      <div class="ped-card">
+        <div class="ped-title">📊 Rúbrica de Evaluación Formativa por Nivel</div>
+        <p>Estado observado en la sesión actual del estudiante:</p>
+        <div class="skills-rubric-grid">
+          ${RUBRIC_INDICATORS.map(ind => {
+            const ok = masteredSkills.has(ind.key);
+            return `<div class="rubric-item ${ok ? '' : 'pending'}">
+              <span>${ind.label}</span>
+              <span>${ok ? '✅ Observado' : '⚪ Pendiente'}</span>
+            </div>`;
+          }).join('')}
+        </div>
+      </div>
+    `;
+    return;
+  }
+
+  const lvlNum = activeTeacherTab === 'lvl1' ? 1 : (activeTeacherTab === 'lvl2' ? 2 : 3);
+  let filtered = GAMES_DB.filter(g => g.level === lvlNum);
+  if (query) {
+    filtered = filtered.filter(g =>
+      g.title.toLowerCase().includes(query) ||
+      g.skillLabel.toLowerCase().includes(query) ||
+      g.habitat.toLowerCase().includes(query) ||
+      g.objective.toLowerCase().includes(query)
+    );
+  }
+
+  if (filtered.length === 0) {
+    body.innerHTML = `<p style="text-align:center; color:var(--text-muted); padding:24px;">No se encontraron actividades con "${query}" en este nivel.</p>`;
+    return;
+  }
+
+  body.innerHTML = filtered.map(g => `
+    <div class="ped-card">
+      <div class="ped-card-header">
+        <span class="ped-title">${g.animal || g.deco} ${g.title}</span>
+        <span class="ped-badge">${g.levelName} · ${g.habitat}</span>
+      </div>
+      <div class="ped-grid">
+        <p><strong>Habilidad matemática:</strong> ${g.skillLabel}</p>
+        <p><strong>Objetivo de aprendizaje:</strong> ${g.objective}</p>
+        <p><strong>Instrucción breve (niños/as):</strong> “${g.instructionChild}”</p>
+        <p><strong>Modalidad sugerida:</strong> ${g.modality}</p>
+        <p><strong>Materiales concretos:</strong> ${g.materials}</p>
+        <p><strong>Desarrollo paso a paso:</strong> ${g.steps}</p>
+        <p><strong>Desafío y Respuesta correcta:</strong> <span style="color:#1b4332; font-weight:800;">${g.answerText}</span></p>
+        <p><strong>Variante para aumentar dificultad:</strong> ${g.variant}</p>
+      </div>
+    </div>
+  `).join('');
+}
+</script>
+</body>
+</html>

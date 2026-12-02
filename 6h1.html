@@ -1,0 +1,1881 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Crónicas de Chile: Academia Shinobi del Saber (6° Básico)</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Bangers&family=Nunito:wght@400;600;700;800;900&display=swap');
+
+  :root {
+    --bg-dark: #0b0e1a;
+    --bg-panel: #14192d;
+    --bg-card: #1d2440;
+    --accent-gold: #ffcc00;
+    --accent-crimson: #ff2e55;
+    --accent-cyan: #00e5ff;
+    --accent-emerald: #00e676;
+    --accent-purple: #b388ff;
+    --text-main: #f4f6ff;
+    --text-muted: #9aa5ce;
+    --border-anime: #384473;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    user-select: none;
+  }
+
+  body {
+    font-family: 'Nunito', sans-serif;
+    background-color: var(--bg-dark);
+    color: var(--text-main);
+    min-height: 100vh;
+    overflow-x: hidden;
+    background-image:
+      radial-gradient(circle at 15% 20%, rgba(255, 46, 85, 0.14) 0%, transparent 40%),
+      radial-gradient(circle at 85% 80%, rgba(0, 229, 255, 0.14) 0%, transparent 40%),
+      repeating-linear-gradient(45deg, rgba(255,255,255,0.015) 0px, rgba(255,255,255,0.015) 2px, transparent 2px, transparent 10px);
+  }
+
+  /* Efecto rayos velocidad anime */
+  .speed-lines {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background: repeating-conic-gradient(from 0deg at 50% 50%, rgba(255,255,255,0.015) 0deg 2deg, transparent 2deg 12deg);
+    z-index: 0;
+  }
+
+  .container {
+    position: relative;
+    z-index: 1;
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 16px;
+  }
+
+  /* HEADER ANIME */
+  header.anime-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    background: linear-gradient(135deg, #161c36 0%, #261438 100%);
+    border: 3px solid var(--accent-gold);
+    border-radius: 18px;
+    padding: 14px 22px;
+    box-shadow: 0 8px 0 #05070e, 0 0 25px rgba(255, 204, 0, 0.25);
+    margin-bottom: 18px;
+    gap: 12px;
+  }
+
+  .brand-box {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .anime-emblem {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: radial-gradient(circle, var(--accent-crimson), #7a0022);
+    border: 3px solid var(--accent-gold);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Bangers', cursive;
+    font-size: 28px;
+    color: var(--accent-gold);
+    text-shadow: 2px 2px 0 #000;
+    box-shadow: 0 0 15px rgba(255, 46, 85, 0.6);
+    flex-shrink: 0;
+  }
+
+  .title-group h1 {
+    font-family: 'Bangers', cursive;
+    font-size: clamp(1.4rem, 3vw, 2.1rem);
+    letter-spacing: 1.5px;
+    color: var(--accent-gold);
+    text-shadow: 2px 3px 0 #000, 0 0 12px rgba(255, 204, 0, 0.4);
+    line-height: 1.1;
+  }
+
+  .title-group p {
+    font-size: 0.85rem;
+    color: var(--accent-cyan);
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  .hud-stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+  }
+
+  .hud-pill {
+    background: rgba(11, 14, 26, 0.85);
+    border: 2px solid var(--border-anime);
+    border-radius: 12px;
+    padding: 6px 14px;
+    text-align: center;
+    min-width: 92px;
+  }
+
+  .hud-pill span.lbl {
+    display: block;
+    font-size: 0.68rem;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    font-weight: 800;
+  }
+
+  .hud-pill span.val {
+    font-family: 'Bangers', cursive;
+    font-size: 1.35rem;
+    letter-spacing: 1px;
+    color: var(--accent-gold);
+  }
+
+  .btn-icon {
+    background: var(--bg-card);
+    border: 2px solid var(--accent-cyan);
+    color: var(--accent-cyan);
+    border-radius: 12px;
+    padding: 8px 12px;
+    cursor: pointer;
+    font-weight: 800;
+    font-size: 0.85rem;
+    transition: all 0.2s;
+  }
+
+  .btn-icon:hover {
+    background: var(--accent-cyan);
+    color: #000;
+    transform: translateY(-2px);
+  }
+
+  /* PANTALLAS */
+  .screen {
+    display: none;
+    animation: fadeIn 0.35s ease;
+  }
+
+  .screen.active {
+    display: block;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* MAPA DE 10 ETAPAS (ARCO NARRATIVO ANIME) */
+  .hero-banner {
+    background: linear-gradient(120deg, #1b2242 0%, #2e153b 55%, #162a45 100%);
+    border: 3px solid var(--accent-cyan);
+    border-radius: 20px;
+    padding: 20px;
+    margin-bottom: 20px;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 18px;
+    align-items: center;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+  }
+
+  @media (max-width: 720px) {
+    .hero-banner {
+      grid-template-columns: 1fr;
+      text-align: center;
+    }
+  }
+
+  .hero-dialogue {
+    background: rgba(11, 14, 26, 0.8);
+    border-left: 5px solid var(--accent-crimson);
+    padding: 14px 18px;
+    border-radius: 12px;
+  }
+
+  .hero-dialogue h2 {
+    font-family: 'Bangers', cursive;
+    color: var(--accent-crimson);
+    font-size: 1.5rem;
+    letter-spacing: 1px;
+    margin-bottom: 4px;
+  }
+
+  .hero-dialogue p {
+    font-size: 0.95rem;
+    line-height: 1.45;
+    color: #e4e9ff;
+  }
+
+  .summary-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--bg-panel);
+    border: 2px solid var(--accent-gold);
+    border-radius: 14px;
+    padding: 12px 18px;
+    margin-bottom: 18px;
+    gap: 12px;
+  }
+
+  .stages-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(295px, 1fr));
+    gap: 16px;
+  }
+
+  .stage-card {
+    background: linear-gradient(160deg, var(--bg-panel) 0%, var(--bg-card) 100%);
+    border: 3px solid var(--border-anime);
+    border-radius: 18px;
+    padding: 16px;
+    position: relative;
+    transition: all 0.22s ease;
+    cursor: pointer;
+    box-shadow: 0 6px 0 #070912;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .stage-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--accent-gold);
+    box-shadow: 0 10px 0 #070912, 0 0 20px rgba(255, 204, 0, 0.25);
+  }
+
+  .stage-card.completed {
+    border-color: var(--accent-emerald);
+  }
+
+  .stage-badge {
+    display: inline-block;
+    background: var(--accent-crimson);
+    color: #fff;
+    font-family: 'Bangers', cursive;
+    font-size: 0.95rem;
+    letter-spacing: 1px;
+    padding: 3px 10px;
+    border-radius: 8px;
+    margin-bottom: 8px;
+    box-shadow: 2px 2px 0 #000;
+  }
+
+  .stage-card.completed .stage-badge {
+    background: var(--accent-emerald);
+    color: #061b0e;
+  }
+
+  .stage-card h3 {
+    font-size: 1.12rem;
+    font-weight: 900;
+    color: var(--accent-gold);
+    margin-bottom: 6px;
+  }
+
+  .stage-card p.desc {
+    font-size: 0.84rem;
+    color: var(--text-muted);
+    margin-bottom: 14px;
+    line-height: 1.35;
+  }
+
+  .stage-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px dashed var(--border-anime);
+    padding-top: 10px;
+    font-size: 0.82rem;
+    font-weight: 800;
+  }
+
+  .grade-pill {
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-weight: 900;
+    background: #0b0e1a;
+    border: 1.5px solid var(--accent-cyan);
+    color: var(--accent-cyan);
+  }
+
+  .grade-pill.pass {
+    border-color: var(--accent-emerald);
+    color: var(--accent-emerald);
+  }
+
+  .grade-pill.fail {
+    border-color: var(--accent-crimson);
+    color: var(--accent-crimson);
+  }
+
+  /* ARENA DE BATALLA / EJERCICIOS */
+  .battle-top {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    background: var(--bg-panel);
+    border: 2px solid var(--accent-purple);
+    border-radius: 16px;
+    padding: 12px 18px;
+    margin-bottom: 16px;
+  }
+
+  .progress-wrap {
+    flex: 1;
+    min-width: 220px;
+  }
+
+  .progress-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.82rem;
+    font-weight: 800;
+    margin-bottom: 5px;
+    color: var(--accent-cyan);
+  }
+
+  .progress-bar-bg {
+    width: 100%;
+    height: 14px;
+    background: #090c17;
+    border-radius: 10px;
+    border: 2px solid var(--border-anime);
+    overflow: hidden;
+  }
+
+  .progress-bar-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--accent-crimson), var(--accent-gold), var(--accent-emerald));
+    transition: width 0.35s ease;
+  }
+
+  .arena-grid {
+    display: grid;
+    grid-template-columns: 270px 1fr;
+    gap: 18px;
+  }
+
+  @media (max-width: 840px) {
+    .arena-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  /* PANEL PERSONAJE ANIME + ENEMIGO */
+  .sensei-panel {
+    background: linear-gradient(180deg, #191f3b 0%, #101426 100%);
+    border: 3px solid var(--accent-crimson);
+    border-radius: 18px;
+    padding: 16px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-shadow: 0 8px 0 #060811;
+  }
+
+  .character-stage {
+    position: relative;
+    margin: 6px auto;
+  }
+
+  .speech-bubble {
+    background: #fff;
+    color: #11162b;
+    border-radius: 14px;
+    padding: 10px 12px;
+    font-size: 0.84rem;
+    font-weight: 800;
+    position: relative;
+    margin-top: 10px;
+    border: 3px solid #000;
+    box-shadow: 3px 3px 0 var(--accent-crimson);
+  }
+
+  .combo-box {
+    margin-top: 12px;
+    background: rgba(255, 204, 0, 0.12);
+    border: 2px solid var(--accent-gold);
+    border-radius: 12px;
+    padding: 8px;
+  }
+
+  .combo-box span {
+    font-family: 'Bangers', cursive;
+    font-size: 1.4rem;
+    color: var(--accent-gold);
+    letter-spacing: 1px;
+  }
+
+  /* TARJETA PREGUNTA */
+  .question-panel {
+    background: var(--bg-panel);
+    border: 3px solid var(--accent-cyan);
+    border-radius: 18px;
+    padding: 22px;
+    box-shadow: 0 8px 0 #060811;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .q-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .q-tag {
+    background: rgba(0, 229, 255, 0.15);
+    color: var(--accent-cyan);
+    border: 1.5px solid var(--accent-cyan);
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 0.78rem;
+    font-weight: 800;
+    text-transform: uppercase;
+  }
+
+  .q-context-box {
+    background: rgba(11, 14, 26, 0.75);
+    border-left: 4px solid var(--accent-gold);
+    padding: 12px 15px;
+    border-radius: 10px;
+    font-size: 0.9rem;
+    color: #dbe3ff;
+    margin-bottom: 14px;
+    line-height: 1.45;
+  }
+
+  .q-visual-diagram {
+    margin: 10px auto 14px auto;
+    max-width: 100%;
+    text-align: center;
+  }
+
+  .q-text {
+    font-size: 1.15rem;
+    font-weight: 800;
+    color: #fff;
+    margin-bottom: 18px;
+    line-height: 1.4;
+  }
+
+  .options-list {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 11px;
+  }
+
+  .option-btn {
+    background: var(--bg-card);
+    border: 2.5px solid var(--border-anime);
+    border-radius: 14px;
+    padding: 13px 16px;
+    color: var(--text-main);
+    font-family: 'Nunito', sans-serif;
+    font-size: 0.96rem;
+    font-weight: 700;
+    text-align: left;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    transition: all 0.16s ease;
+    box-shadow: 0 4px 0 #090c18;
+  }
+
+  .option-btn:hover:not(:disabled) {
+    border-color: var(--accent-gold);
+    background: #263056;
+    transform: translateX(4px);
+  }
+
+  .option-letter {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    background: #0d1224;
+    border: 2px solid var(--accent-cyan);
+    color: var(--accent-cyan);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Bangers', cursive;
+    font-size: 1.1rem;
+    flex-shrink: 0;
+  }
+
+  .option-btn.correct {
+    background: rgba(0, 230, 118, 0.22);
+    border-color: var(--accent-emerald);
+    color: #fff;
+  }
+
+  .option-btn.correct .option-letter {
+    background: var(--accent-emerald);
+    color: #000;
+    border-color: var(--accent-emerald);
+  }
+
+  .option-btn.wrong {
+    background: rgba(255, 46, 85, 0.24);
+    border-color: var(--accent-crimson);
+    color: #ffd6de;
+  }
+
+  .option-btn.wrong .option-letter {
+    background: var(--accent-crimson);
+    color: #fff;
+    border-color: var(--accent-crimson);
+  }
+
+  .feedback-banner {
+    margin-top: 16px;
+    padding: 14px 16px;
+    border-radius: 14px;
+    display: none;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    animation: popIn 0.25s ease;
+  }
+
+  @keyframes popIn {
+    0% { transform: scale(0.95); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+  }
+
+  .feedback-banner.ok {
+    display: flex;
+    background: rgba(0, 230, 118, 0.16);
+    border: 2px solid var(--accent-emerald);
+  }
+
+  .feedback-banner.bad {
+    display: flex;
+    background: rgba(255, 46, 85, 0.18);
+    border: 2px solid var(--accent-crimson);
+  }
+
+  .btn-anime {
+    background: linear-gradient(180deg, #ffdf33 0%, #ffaa00 100%);
+    color: #111;
+    border: 3px solid #000;
+    border-radius: 12px;
+    padding: 10px 22px;
+    font-family: 'Bangers', cursive;
+    font-size: 1.2rem;
+    letter-spacing: 1px;
+    cursor: pointer;
+    box-shadow: 3px 4px 0 #000;
+    transition: transform 0.15s;
+  }
+
+  .btn-anime:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.06);
+  }
+
+  .btn-anime:active {
+    transform: translateY(2px);
+    box-shadow: 1px 1px 0 #000;
+  }
+
+  .btn-secondary {
+    background: var(--bg-card);
+    color: var(--text-main);
+    border: 2px solid var(--border-anime);
+    border-radius: 12px;
+    padding: 9px 16px;
+    font-weight: 800;
+    cursor: pointer;
+    font-size: 0.88rem;
+  }
+
+  .btn-secondary:hover {
+    border-color: var(--accent-cyan);
+    color: var(--accent-cyan);
+  }
+
+  /* PANTALLA RESULTADOS ETAPA & REPORTE FINAL */
+  .result-card {
+    background: linear-gradient(145deg, #161d38 0%, #241336 100%);
+    border: 3px solid var(--accent-gold);
+    border-radius: 22px;
+    padding: 28px;
+    max-width: 780px;
+    margin: 0 auto;
+    text-align: center;
+    box-shadow: 0 12px 35px rgba(0,0,0,0.6);
+  }
+
+  .grade-circle {
+    width: 135px;
+    height: 135px;
+    border-radius: 50%;
+    margin: 16px auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: #0b0e1a;
+    border: 6px solid var(--accent-emerald);
+    box-shadow: 0 0 25px rgba(0, 230, 118, 0.4);
+  }
+
+  .grade-circle.low {
+    border-color: var(--accent-crimson);
+    box-shadow: 0 0 25px rgba(255, 46, 85, 0.4);
+  }
+
+  .grade-circle .big-num {
+    font-family: 'Bangers', cursive;
+    font-size: 3.1rem;
+    line-height: 1;
+    color: var(--accent-gold);
+  }
+
+  .grade-circle .sub-lbl {
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    font-weight: 800;
+    color: var(--text-muted);
+  }
+
+  .stats-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin: 20px 0;
+  }
+
+  .stat-box {
+    background: rgba(11, 14, 26, 0.8);
+    border: 2px solid var(--border-anime);
+    border-radius: 14px;
+    padding: 12px;
+  }
+
+  .stat-box .s-val {
+    font-family: 'Bangers', cursive;
+    font-size: 1.7rem;
+    color: var(--accent-cyan);
+  }
+
+  .stat-box .s-lbl {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    font-weight: 700;
+  }
+
+  /* TABLA BOLETÍN FINAL */
+  table.boletin-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 18px 0;
+    font-size: 0.9rem;
+    background: rgba(11, 14, 26, 0.85);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+
+  table.boletin-table th, table.boletin-table td {
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--border-anime);
+    text-align: left;
+  }
+
+  table.boletin-table th {
+    background: #1d2547;
+    color: var(--accent-gold);
+    font-weight: 800;
+    text-transform: uppercase;
+    font-size: 0.78rem;
+  }
+
+  .shake {
+    animation: shakeAnim 0.35s ease;
+  }
+
+  @keyframes shakeAnim {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-7px); }
+    50% { transform: translateX(7px); }
+    75% { transform: translateX(-5px); }
+  }
+</style>
+</head>
+<body>
+<div class="speed-lines"></div>
+
+<div class="container">
+  <!-- ENCABEZADO HUD -->
+  <header class="anime-header">
+    <div class="brand-box">
+      <div class="anime-emblem">6°H</div>
+      <div class="title-group">
+        <h1>CRÓNICAS DE CHILE: ACADEMIA SHINOBI DEL SABER</h1>
+        <p>Historia, Geografía y Ciencias Sociales • 6° Básico • 10 Etapas × 30 Desafíos</p>
+      </div>
+    </div>
+
+    <div class="hud-stats">
+      <div class="hud-pill">
+        <span class="lbl">Puntaje Total</span>
+        <span class="val" id="hudTotalScore">0</span>
+      </div>
+      <div class="hud-pill">
+        <span class="lbl">Etapas</span>
+        <span class="val" id="hudStagesDone">0/10</span>
+      </div>
+      <div class="hud-pill">
+        <span class="lbl">Promedio</span>
+        <span class="val" id="hudAvgGrade">--</span>
+      </div>
+      <button class="btn-icon" id="btnSound" title="Activar/Silenciar Sonido">🔊 Audio ON</button>
+      <button class="btn-icon" id="btnFinalReport" title="Ver Boletín Final">📜 Boletín</button>
+    </div>
+  </header>
+
+  <!-- PANTALLA 1: SELECCIÓN DE LAS 10 ETAPAS -->
+  <section id="screenMap" class="screen active">
+    <div class="hero-banner">
+      <div class="hero-dialogue">
+        <h2>¡BIENVENIDO, ASPIRANTE A MAESTRO DE LA HISTORIA!</h2>
+        <p>
+          Supera las <strong>10 Etapas de Entrenamiento</strong> (30 ejercicios por etapa = <strong>300 desafíos</strong>) inspiradas en el currículo de <strong>Sexto Básico</strong>: Derechos y Deberes, Democracia e Institucionalidad, Coordenadas Geográficas, Zonas Naturales de Chile, Independencia y Organización de la República. Obtén nota de <strong>1.0 a 7.0</strong> en cada etapa y conquista el <strong>Promedio Final</strong>.
+        </p>
+      </div>
+      <div>
+        <!-- Avatar Sensei Anime SVG -->
+        <svg width="115" height="115" viewBox="0 0 120 120">
+          <circle cx="60" cy="60" r="56" fill="#1d2440" stroke="#ffcc00" stroke-width="4"/>
+          <!-- Cabello puntiagudo anime -->
+          <polygon points="60,8 42,35 24,25 32,52 16,62 35,70 85,70 104,62 88,52 96,25 78,35" fill="#181c2e" stroke="#00e5ff" stroke-width="2"/>
+          <!-- Rostro -->
+          <path d="M36,48 Q36,88 60,94 Q84,88 84,48 Z" fill="#ffd9b3"/>
+          <!-- Banda ninja -->
+          <rect x="33" y="42" width="54" height="12" rx="4" fill="#ff2e55"/>
+          <rect x="46" y="44" width="28" height="8" rx="2" fill="#d0d8e8"/>
+          <circle cx="60" cy="48" r="2.5" fill="#111"/>
+          <!-- Ojos anime -->
+          <ellipse cx="47" cy="63" rx="5" ry="6" fill="#111"/>
+          <circle cx="48.5" cy="61" r="2" fill="#fff"/>
+          <ellipse cx="73" cy="63" rx="5" ry="6" fill="#111"/>
+          <circle cx="74.5" cy="61" r="2" fill="#fff"/>
+          <!-- Sonrisa decidida -->
+          <path d="M51,78 Q60,85 69,78" fill="none" stroke="#8a3b2c" stroke-width="3" stroke-linecap="round"/>
+          <!-- Capa -->
+          <path d="M26,112 Q60,90 94,112 Z" fill="#ff2e55"/>
+        </svg>
+      </div>
+    </div>
+
+    <div class="summary-bar">
+      <div>
+        <strong>Escala de Evaluación Chilena (60% exigencia):</strong>
+        <span style="color:var(--text-muted); font-size:0.88rem;">18/30 aciertos = Nota 4.0 • 30/30 aciertos = Nota 7.0 (3.000 pts máx. por etapa)</span>
+      </div>
+      <div style="display:flex; gap:10px;">
+        <button class="btn-secondary" onclick="resetAllProgress()">🗑️ Reiniciar Progreso</button>
+        <button class="btn-anime" onclick="openFinalReport()">🏆 Ver Promedio Final</button>
+      </div>
+    </div>
+
+    <div class="stages-grid" id="stagesGrid"></div>
+  </section>
+
+  <!-- PANTALLA 2: ARENA DE EJERCICIOS -->
+  <section id="screenBattle" class="screen">
+    <div class="battle-top">
+      <button class="btn-secondary" onclick="returnToMap()">⬅ Volver al Mapa</button>
+      <div class="progress-wrap">
+        <div class="progress-label">
+          <span id="battleStageTitle">Etapa 1</span>
+          <span id="battleCounter">Ejercicio 1 / 30</span>
+        </div>
+        <div class="progress-bar-bg">
+          <div class="progress-bar-fill" id="battleProgressFill"></div>
+        </div>
+      </div>
+      <div class="hud-pill">
+        <span class="lbl">Puntos Etapa</span>
+        <span class="val" id="battleStageScore">0</span>
+      </div>
+      <div class="hud-pill">
+        <span class="lbl">Nota Actual</span>
+        <span class="val" id="battleLiveGrade">1.0</span>
+      </div>
+    </div>
+
+    <div class="arena-grid">
+      <!-- Lateral Sensei -->
+      <aside class="sensei-panel">
+        <div>
+          <span class="stage-badge" id="senseiRank">RANGO: GENIN</span>
+          <div class="character-stage" id="senseiAvatar">
+            <svg width="130" height="130" viewBox="0 0 120 120">
+              <circle cx="60" cy="60" r="56" fill="#0d1224" stroke="#00e5ff" stroke-width="3"/>
+              <polygon points="60,6 40,34 20,24 30,52 14,62 34,70 86,70 106,62 90,52 100,24 80,34" fill="#1e2749" stroke="#ffcc00" stroke-width="2"/>
+              <path d="M36,48 Q36,88 60,94 Q84,88 84,48 Z" fill="#ffd9b3"/>
+              <rect x="33" y="42" width="54" height="12" rx="4" fill="#ff2e55"/>
+              <rect x="46" y="44" width="28" height="8" rx="2" fill="#e2e8f0"/>
+              <ellipse cx="47" cy="63" rx="5.5" ry="6.5" fill="#0b0e1a"/>
+              <circle cx="48.5" cy="61" r="2.2" fill="#00e5ff"/>
+              <ellipse cx="73" cy="63" rx="5.5" ry="6.5" fill="#0b0e1a"/>
+              <circle cx="74.5" cy="61" r="2.2" fill="#00e5ff"/>
+              <path id="senseiMouth" d="M51,78 Q60,85 69,78" fill="none" stroke="#8a3b2c" stroke-width="3" stroke-linecap="round"/>
+              <path d="M24,114 Q60,90 96,114 Z" fill="#00e5ff"/>
+            </svg>
+          </div>
+          <div class="speech-bubble" id="senseiSpeech">
+            ¡Concentra tu chakra histórico! Lee con atención cada desafío.
+          </div>
+        </div>
+
+        <div class="combo-box">
+          <div style="font-size:0.75rem; font-weight:800; color:var(--text-muted);">RACHA DE ACIERTOS</div>
+          <span id="comboCounter">🔥 0x COMBO</span>
+        </div>
+      </aside>
+
+      <!-- Zona Pregunta -->
+      <div class="question-panel" id="questionPanel">
+        <div>
+          <div class="q-meta">
+            <span class="q-tag" id="qTopicTag">Tema</span>
+            <span style="font-size:0.82rem; color:var(--accent-gold); font-weight:800;" id="qPointsTag">+100 PTS</span>
+          </div>
+
+          <div class="q-context-box" id="qContext" style="display:none;"></div>
+          <div class="q-visual-diagram" id="qVisual" style="display:none;"></div>
+          <div class="q-text" id="qText">Cargando pregunta...</div>
+          <div class="options-list" id="optionsList"></div>
+        </div>
+
+        <div class="feedback-banner" id="feedbackBanner">
+          <div style="flex:1;">
+            <strong id="fbTitle" style="display:block; font-size:1.05rem;"></strong>
+            <span id="fbExplain" style="font-size:0.88rem; color:#eef2ff;"></span>
+          </div>
+          <button class="btn-anime" id="btnNextQuestion" onclick="nextQuestion()">Siguiente ➔</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PANTALLA 3: RESULTADO DE ETAPA -->
+  <section id="screenStageResult" class="screen">
+    <div class="result-card">
+      <span class="stage-badge" id="resStageBadge">¡ETAPA COMPLETADA!</span>
+      <h2 style="font-family:'Bangers', cursive; font-size:2.2rem; color:var(--accent-gold); letter-spacing:1.5px;" id="resStageTitle">Etapa 1</h2>
+      <p style="color:var(--text-muted); margin-top:4px;" id="resSenseiMsg">¡Gran despliegue de conocimiento!</p>
+
+      <div class="grade-circle" id="resGradeCircle">
+        <span class="big-num" id="resGradeNum">7.0</span>
+        <span class="sub-lbl">Nota Etapa</span>
+      </div>
+
+      <div class="stats-row">
+        <div class="stat-box">
+          <div class="s-val" id="resCorrectCount">30/30</div>
+          <div class="s-lbl">Aciertos</div>
+        </div>
+        <div class="stat-box">
+          <div class="s-val" id="resScoreVal">3000</div>
+          <div class="s-lbl">Puntaje Etapa</div>
+        </div>
+        <div class="stat-box">
+          <div class="s-val" id="resMaxCombo">0x</div>
+          <div class="s-lbl">Combo Máximo</div>
+        </div>
+      </div>
+
+      <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:12px; margin-top:18px;">
+        <button class="btn-secondary" onclick="retryCurrentStage()">🔄 Repetir Etapa</button>
+        <button class="btn-secondary" onclick="returnToMap()">🗺️ Mapa de Etapas</button>
+        <button class="btn-anime" id="btnNextStage" onclick="goToNextStage()">Siguiente Etapa ⚡</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- PANTALLA 4: BOLETÍN Y PROMEDIO FINAL DE LAS 10 ETAPAS -->
+  <section id="screenFinal" class="screen">
+    <div class="result-card" style="max-width:900px;">
+      <span class="stage-badge" style="background:var(--accent-purple); color:#000;">BOLETÍN ACADÉMICO SHINOBI</span>
+      <h2 style="font-family:'Bangers', cursive; font-size:2.3rem; color:var(--accent-gold); letter-spacing:1.5px;">
+        CALIFICACIONES Y PROMEDIO FINAL (10 ETAPAS)
+      </h2>
+
+      <div class="grade-circle" id="finalAvgCircle">
+        <span class="big-num" id="finalAvgNum">--</span>
+        <span class="sub-lbl">Promedio Final</span>
+      </div>
+
+      <div class="stats-row">
+        <div class="stat-box">
+          <div class="s-val" id="finalCompletedCount">0 / 10</div>
+          <div class="s-lbl">Etapas Completadas</div>
+        </div>
+        <div class="stat-box">
+          <div class="s-val" id="finalTotalPoints">0</div>
+          <div class="s-lbl">Puntaje Acumulado</div>
+        </div>
+        <div class="stat-box">
+          <div class="s-val" id="finalRankTitle">Aprendiz</div>
+          <div class="s-lbl">Rango Alcanzado</div>
+        </div>
+      </div>
+
+      <div style="overflow-x:auto;">
+        <table class="boletin-table">
+          <thead>
+            <tr>
+              <th>Etapa</th>
+              <th>Arco Temático</th>
+              <th>Aciertos</th>
+              <th>Puntaje</th>
+              <th>Nota (1.0 - 7.0)</th>
+              <th>Estado</th>
+            </tr>
+          </thead>
+          <tbody id="boletinBody"></tbody>
+        </table>
+      </div>
+
+      <div style="display:flex; justify-content:center; gap:12px; margin-top:16px;">
+        <button class="btn-anime" onclick="returnToMap()">⬅ Volver a las Etapas</button>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script>
+/* ==========================================================================
+   1. SISTEMA DE SONIDO SINTETIZADO ESTILO ANIME (WEB AUDIO API)
+   ========================================================================== */
+const SoundFX = (() => {
+  let ctx = null;
+  let enabled = true;
+
+  function ensureCtx() {
+    if (!ctx) {
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (AudioCtx) ctx = new AudioCtx();
+    }
+    if (ctx && ctx.state === 'suspended') ctx.resume();
+  }
+
+  function playTone(freq, type, duration, startTime = 0, vol = 0.18) {
+    if (!enabled) return;
+    ensureCtx();
+    if (!ctx) return;
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = type;
+    osc.frequency.setValueAtTime(freq, ctx.currentTime + startTime);
+    gain.gain.setValueAtTime(vol, ctx.currentTime + startTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + startTime + duration);
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start(ctx.currentTime + startTime);
+    osc.stop(ctx.currentTime + startTime + duration);
+  }
+
+  return {
+    toggle() {
+      enabled = !enabled;
+      return enabled;
+    },
+    isEnabled() { return enabled; },
+    click() {
+      playTone(620, 'triangle', 0.08, 0, 0.14);
+    },
+    correct(combo = 1) {
+      const boost = Math.min(combo * 22, 220);
+      playTone(523.25 + boost, 'sine', 0.12, 0, 0.2);
+      playTone(659.25 + boost, 'sine', 0.12, 0.08, 0.2);
+      playTone(783.99 + boost, 'triangle', 0.24, 0.16, 0.22);
+    },
+    wrong() {
+      playTone(210, 'sawtooth', 0.18, 0, 0.18);
+      playTone(155, 'sawtooth', 0.28, 0.14, 0.18);
+    },
+    stageWin() {
+      const notes = [523.25, 659.25, 783.99, 1046.50, 783.99, 1046.50];
+      notes.forEach((n, i) => playTone(n, 'triangle', 0.18, i * 0.11, 0.22));
+    },
+    stageFail() {
+      const notes = [392, 349.23, 311.13, 261.63];
+      notes.forEach((n, i) => playTone(n, 'sawtooth', 0.22, i * 0.15, 0.16));
+    }
+  };
+})();
+
+document.getElementById('btnSound').addEventListener('click', () => {
+  const on = SoundFX.toggle();
+  document.getElementById('btnSound').textContent = on ? '🔊 Audio ON' : '🔇 Audio OFF';
+  if (on) SoundFX.click();
+});
+
+document.getElementById('btnFinalReport').addEventListener('click', () => {
+  SoundFX.click();
+  openFinalReport();
+});
+
+/* ==========================================================================
+   2. DIAGRAMAS SVG EDUCATIVOS (COORDENADAS, ZONAS DE CHILE, LÍNEA DE TIEMPO)
+   ========================================================================== */
+const SVG_VISUALS = {
+  globo: `<svg width="260" height="125" viewBox="0 0 260 125">
+    <rect width="260" height="125" rx="10" fill="#0b132b" stroke="#00e5ff" stroke-width="2"/>
+    <circle cx="130" cy="62" r="50" fill="#1c3d6e" stroke="#7dd3fc" stroke-width="2"/>
+    <ellipse cx="130" cy="62" rx="50" ry="18" fill="none" stroke="#ff5252" stroke-width="2.5"/>
+    <ellipse cx="130" cy="62" rx="22" ry="50" fill="none" stroke="#40c4ff" stroke-width="2.5"/>
+    <line x1="80" y1="62" x2="180" y2="62" stroke="#ff5252" stroke-width="2"/>
+    <line x1="130" y1="12" x2="130" y2="112" stroke="#40c4ff" stroke-width="2"/>
+    <circle cx="152" cy="62" r="5" fill="#ffcc00"/>
+    <text x="14" y="24" fill="#ffcc00" font-size="11" font-weight="bold">Red de Paralelos</text>
+    <text x="14" y="38" fill="#40c4ff" font-size="11" font-weight="bold">y Meridianos</text>
+  </svg>`,
+  planisferio: `<svg width="310" height="130" viewBox="0 0 310 130">
+    <rect width="310" height="130" rx="10" fill="#0f172a" stroke="#ffcc00" stroke-width="2"/>
+    <line x1="20" y1="65" x2="290" y2="65" stroke="#ff2e55" stroke-width="2"/>
+    <line x1="155" y1="12" x2="155" y2="118" stroke="#00e5ff" stroke-width="2"/>
+    <text x="242" y="61" fill="#ff2e55" font-size="10" font-weight="bold">ECUADOR 0°</text>
+    <text x="159" y="22" fill="#00e5ff" font-size="10" font-weight="bold">GREENWICH 0°</text>
+    <text x="45" y="26" fill="#94a3b8" font-size="10">110° Oeste</text>
+    <text x="22" y="42" fill="#94a3b8" font-size="10">50° Norte</text>
+    <polygon points="75,30 78,38 86,38 80,43 82,51 75,46 68,51 70,43 64,38 72,38" fill="#ffcc00"/>
+    <circle cx="118" cy="96" r="5" fill="#00e676"/>
+    <text x="72" y="112" fill="#00e676" font-size="10" font-weight="bold">Chile (Lat. Sur / Long. Oeste)</text>
+  </svg>`,
+  lineaTiempo: `<svg width="340" height="105" viewBox="0 0 340 105">
+    <rect width="340" height="105" rx="10" fill="#111827" stroke="#b388ff" stroke-width="2"/>
+    <line x1="25" y1="52" x2="315" y2="52" stroke="#e2e8f0" stroke-width="3"/>
+    <rect x="35" y="42" width="85" height="20" rx="4" fill="#f59e0b"/>
+    <text x="45" y="55" fill="#000" font-size="10" font-weight="bold">PATRIA VIEJA</text>
+    <rect x="125" y="42" width="85" height="20" rx="4" fill="#10b981"/>
+    <text x="131" y="55" fill="#000" font-size="10" font-weight="bold">RECONQUISTA</text>
+    <rect x="215" y="42" width="88" height="20" rx="4" fill="#a855f7"/>
+    <text x="222" y="55" fill="#fff" font-size="10" font-weight="bold">PATRIA NUEVA</text>
+    <text x="26" y="28" fill="#ffcc00" font-size="10" font-weight="bold">1810</text>
+    <text x="114" y="28" fill="#ffcc00" font-size="10" font-weight="bold">1814</text>
+    <text x="204" y="28" fill="#ffcc00" font-size="10" font-weight="bold">1817</text>
+    <text x="292" y="28" fill="#ffcc00" font-size="10" font-weight="bold">1823</text>
+    <text x="215" y="84" fill="#00e5ff" font-size="10" font-weight="bold">12 Feb 1818: Independencia</text>
+  </svg>`
+};
+
+/* ==========================================================================
+   3. BANCO DE 10 ETAPAS × 30 EJERCICIOS = 300 DESAFÍOS DE 6° BÁSICO
+   (Basados íntegramente en las 25 preguntas y contenidos de pruebaMasterclass.pdf)
+   ========================================================================== */
+const STAGES_DATA = [
+  {
+    id: 1,
+    title: "Etapa 1: Derechos de los Niños y Garantías",
+    rank: "RANGO 1: GENIN CÍVICO",
+    desc: "Derecho a la educación, rol del Estado de Chile, derechos sociales y protección especial de la infancia.",
+    questions: [
+      { topic:"Derechos del Niño", context:"Todos los chilenos tenemos derecho a la educación.", q:"Este derecho a la educación en nuestro país, ¿quién o quiénes deben garantizarlo y protegerlo principalmente?", opts:["El Estado de Chile.","La Organización de Naciones Unidas.","Los Centros de Padres y Apoderados de cada colegio.","Solo las empresas privadas."], ans:0, exp:"La Constitución y las leyes establecen que el Estado de Chile debe garantizar y proteger el derecho a la educación." },
+      { topic:"Derechos del Niño", q:"Observando la lámina 'Los niños tienen derechos: nombre, nacionalidad, protección, amor, recreo, alimentación, vivienda, atención médica, familia', ¿quiénes son responsables de que se cumplan?", opts:["Los adultos y las instituciones del Estado.","Exclusivamente los propios niños.","Únicamente los compañeros de curso.","Solo los turistas extranjeros."], ans:0, exp:"El cumplimiento de los derechos de la infancia es responsabilidad de los adultos, la familia y el Estado." },
+      { topic:"Derechos del Niño", q:"En una sala de clases donde todos los estudiantes levantan la mano para participar y aprender, ¿qué derechos del niño se representan?", opts:["Derecho a expresar su opinión y a recibir educación.","Derecho a poseer una nacionalidad.","Derecho a trabajar en fábricas.","Derecho a no asistir a la escuela."], ans:0, exp:"Participar activamente en clases refleja el derecho a expresar su opinión y recibir educación." },
+      { topic:"Derechos del Niño", context:"Principio N° 2 de los Derechos del Niño: 'El niño gozará de una protección especial para que pueda desarrollarse física, mental, moral, espiritual y socialmente en forma saludable y normal, en libertad y dignidad.'", q:"¿Cuál de las siguientes situaciones atenta gravemente contra el cumplimiento de estos derechos?", opts:["Un estado de guerra.","El total empleo en una sociedad.","El crecimiento económico y social positivo.","La libertad de expresión."], ans:0, exp:"Un estado de guerra vulnera la protección especial, salud, libertad y dignidad de los niños." },
+      { topic:"Clasificación de Derechos", q:"Los derechos a la salud, a la educación, a la cultura, al trabajo y a la vivienda que tienen todos los habitantes de un país pertenecen a la categoría de:", opts:["Derechos sociales.","Derechos exclusivamente comerciales.","Derechos militares.","Derechos aduaneros."], ans:0, exp:"Salud, educación, cultura, trabajo y vivienda son derechos sociales fundamentales." },
+      { topic:"Derechos y Deberes", q:"Si todos los niños tienen derecho a recibir educación gratuita y de calidad, ¿qué deber escolar se relaciona directamente con este derecho?", opts:["Asistir a clases, estudiar y respetar a la comunidad educativa.","Faltar sin justificación a las evaluaciones.","Interrumpir constantemente a los docentes.","Dañar el mobiliario de la sala."], ans:0, exp:"Todo derecho conlleva un deber: aprovechar la educación estudiando y respetando las normas." },
+      { topic:"Derechos del Niño", q:"El derecho a tener un nombre y una nacionalidad desde el nacimiento permite al niño:", opts:["Tener identidad legal y pertenecer a un país que lo proteja.","Pagar impuestos desde el primer día.","Votar en elecciones presidenciales a los 5 años.","Evitar asistir al control médico."], ans:0, exp:"El nombre y la nacionalidad garantizan la identidad y el reconocimiento jurídico del niño." },
+      { topic:"Derechos del Niño", q:"Cuando un niño acude a un hospital o consultorio para vacunarse y recibir atención médica, se está resguardando su derecho a:", opts:["La salud y protección física.","La propiedad industrial.","El sufragio universal.","La libre navegación marítima."], ans:0, exp:"La atención médica oportuna protege el derecho fundamental a la salud." },
+      { topic:"Derechos del Niño", q:"El derecho al recreo, al juego y al esparcimiento es importante en la infancia porque:", opts:["Favorece el desarrollo físico, social y emocional saludable.","Reemplaza por completo la alimentación.","Impide la convivencia con otros niños.","Es exclusivo para adultos mayores."], ans:0, exp:"El juego y la recreación son esenciales para el desarrollo integral del niño." },
+      { topic:"Derechos Social", q:"¿Por qué la vivienda digna se considera un derecho social básico?", opts:["Porque entrega abrigo, seguridad y bienestar a la familia.","Porque sirve solo para guardar vehículos.","Porque reemplaza la educación escolar.","Porque es un privilegio de unos pocos."], ans:0, exp:"Una vivienda adecuada asegura protección y condiciones dignas de vida." },
+      { topic:"Convención Derechos", q:"¿Qué organismo internacional aprobó en 1989 la Convención sobre los Derechos del Niño ratificada por Chile?", opts:["La Organización de las Naciones Unidas (ONU).","La FIFA.","La NASA.","La Real Academia Española."], ans:0, exp:"La ONU promulgó la Convención sobre los Derechos del Niño, ratificada por Chile en 1990." },
+      { topic:"Derechos del Niño", q:"El derecho a ser escuchado y expresar opiniones libremente implica que los adultos deben:", opts:["Considerar la opinión del niño según su edad y madurez.","Ignorar siempre lo que piensan los estudiantes.","Obligarlos a pensar igual en todo.","Prohibir el diálogo en el hogar."], ans:0, exp:"La libertad de expresión infantil exige escuchar y respetar sus puntos de vista." },
+      { topic:"Derechos Sociales", q:"¿Cuál de los siguientes NO corresponde a un derecho social mencionado en la guía de 6° Básico?", opts:["Derecho a no respetar las leyes del tránsito.","Derecho a la salud.","Derecho a la educación.","Derecho a la vivienda y cultura."], ans:0, exp:"Respetar las leyes es un deber ciudadano, no un derecho." },
+      { topic:"Protección Infantil", q:"¿Qué institución en Chile vela por el cumplimiento de la educación escolar obligatoria?", opts:["El Ministerio de Educación (Mineduc) y el Estado de Chile.","El Servicio Meteorológico.","El Banco Central exclusivamente.","La Federación de Tenis."], ans:0, exp:"El Estado, a través del Ministerio de Educación, regula y garantiza la educación." },
+      { topic:"Derechos del Niño", q:"Recibir amor y comprensión dentro de una familia permite que el niño:", opts:["Crezca en un ambiente de afecto y seguridad emocional.","Abandone sus estudios básicos.","Viva aislado de la sociedad.","No necesite alimentación."], ans:0, exp:"El afecto familiar es pilar del desarrollo emocional y moral de la infancia." },
+      { topic:"Derechos y Deberes", q:"El derecho a vivir en un medio ambiente libre de contaminación conlleva el deber ciudadano de:", opts:["Cuidar la naturaleza, reciclar y no contaminar.","Arrojar basura en ríos y plazas.","Talar bosques nativos sin control.","Desperdiciar el agua potable."], ans:0, exp:"Todos debemos proteger el entorno para asegurar un ambiente sano." },
+      { topic:"Derechos del Niño", q:"¿Qué significa que los derechos de los niños sean 'universales'?", opts:["Que pertenecen a todos los niños del mundo sin discriminación.","Que solo aplican en las capitales.","Que dependen del dinero de cada familia.","Que terminan a los 3 años de edad."], ans:0, exp:"Universalidad significa que rigen para todos los niños sin distinción de origen, género o condición." },
+      { topic:"Derechos del Niño", q:"La prohibición del trabajo infantil peligroso busca proteger principalmente:", opts:["La salud, integridad física y permanencia en la escuela.","El aumento de jornadas laborales.","La deserción escolar temprana.","El comercio informal."], ans:0, exp:"Evitar el trabajo infantil protege la educación y el desarrollo saludable." },
+      { topic:"Derechos Sociales", q:"El acceso a bibliotecas, museos y expresiones artísticas se vincula con el derecho social a:", opts:["La cultura.","La minería.","La defensa fronteriza.","La navegación aérea."], ans:0, exp:"El derecho a la cultura garantiza el acceso y participación en la vida cultural." },
+      { topic:"Derechos del Niño", q:"Cuando un estudiante tiene una discapacidad y recibe apoyos en su escuela, se cumple el principio de:", opts:["Inclusión y no discriminación.","Exclusión académica.","Segregación social.","Indiferencia institucional."], ans:0, exp:"Todos los niños tienen derecho a una educación inclusiva sin discriminación." },
+      { topic:"Garantía de Derechos", q:"Si se vulnera el derecho a la educación de un niño en Chile, ¿quién tiene el deber constitucional de intervenir y asegurar su matrícula?", opts:["El Estado de Chile.","Una agencia de viajes.","Un club deportivo extranjero.","Una tienda comercial."], ans:0, exp:"El Estado de Chile es el garante último del derecho a la educación." },
+      { topic:"Derechos del Niño", q:"Una alimentación nutritiva y suficiente durante la etapa escolar es fundamental porque:", opts:["Permite el crecimiento físico y el aprendizaje adecuado.","Sustituye las horas de sueño.","Evita el estudio de las ciencias.","Solo importa en la adultez."], ans:0, exp:"La buena nutrición es clave para la salud y el rendimiento escolar." },
+      { topic:"Derechos y Deberes", q:"Respetar la opinión de un compañero aunque piense distinto es practicar:", opts:["La tolerancia y el respeto mutuo.","La imposición autoritaria.","La discriminación.","La censura."], ans:0, exp:"La convivencia democrática exige tolerancia y respeto frente a opiniones diversas." },
+      { topic:"Derechos del Niño", q:"¿Por qué el Principio N° 2 habla de desarrollarse en 'condiciones de libertad y dignidad'?", opts:["Porque todo niño merece ser tratado con respeto como persona humana.","Porque los niños deben vivir sin normas de convivencia.","Porque la dignidad solo se adquiere al jubilar.","Porque la libertad significa dañar a otros."], ans:0, exp:"La dignidad humana es inherente a cada niño desde que nace." },
+      { topic:"Derechos Sociales", q:"¿Cuál es el objetivo principal de los derechos sociales?", opts:["Asegurar condiciones de vida dignas e igualdad de oportunidades.","Eliminar las escuelas públicas.","Restringir el acceso a hospitales.","Promover conflictos bélicos."], ans:0, exp:"Los derechos sociales buscan bienestar, justicia social e igualdad de oportunidades." },
+      { topic:"Derechos del Niño", q:"En caso de emergencias o desastres naturales, los niños tienen derecho a:", opts:["Recibir protección y auxilio prioritario.","Ser dejados al final sin ayuda.","Trabajar en labores de alto riesgo.","Perder su identidad."], ans:0, exp:"Los niños gozan de protección especial y prioridad en situaciones de emergencia." },
+      { topic:"Derechos del Niño", q:"La igualdad ante la ley significa que:", opts:["Todas las personas tienen los mismos derechos y deberes sin privilegios.","Algunas personas están por encima de la ley.","Solo los adultos tienen derechos.","Las leyes cambian según el apellido."], ans:0, exp:"La igualdad ante la ley es un principio básico de los derechos humanos y la democracia." },
+      { topic:"Derechos y Deberes", q:"Cuidar los libros, computadores y salas de tu colegio es:", opts:["Un deber de responsabilidad con los bienes comunes.","Un delito sancionado.","Una obligación exclusiva de los alcaldes.","Algo innecesario."], ans:0, exp:"El cuidado de los espacios educativos beneficia a toda la comunidad escolar." },
+      { topic:"Derechos del Niño", q:"¿Qué documento fundamental de Chile reconoce y asegura los derechos de las personas?", opts:["La Constitución Política de la República.","El reglamento de fútbol.","El manual de tránsito aéreo.","La guía telefónica."], ans:0, exp:"La Constitución Política es la ley fundamental que consagra los derechos y garantías." },
+      { topic:"Derechos del Niño", q:"En síntesis, la protección integral de los derechos del niño requiere la acción conjunta de:", opts:["La familia, la sociedad y el Estado.","Solo los medios de televisión.","Únicamente organismos extranjeros.","Nadie en particular."], ans:0, exp:"Familia, sociedad y Estado son corresponsables en el resguardo de la infancia." }
+    ]
+  },
+  {
+    id: 2,
+    title: "Etapa 2: Democracia, Participación y Autoridades",
+    rank: "RANGO 2: GUARDIÁN DEL CONSEJO",
+    desc: "Actitudes democráticas, resolución pacífica de conflictos, concejales, alcaldes, gobernadores e intendentes.",
+    questions: [
+      { topic:"Actitud Democrática", context:"En un 6° básico la mitad del curso quiere bailar 'Boyfriend' y la otra mitad 'You & I'. No logran acuerdo por las interrupciones y el bullicio.", q:"¿Qué conducta y actitud democrática debe aplicar el grupo curso para resolver el conflicto?", opts:["Escuchar con respeto, dialogar por turnos y realizar una votación democrática aceptando el resultado.","Gritar más fuerte para imponer una canción.","Suspender definitivamente el aniversario.","Pelear entre ambos grupos hasta que uno se retire."], ans:0, exp:"El diálogo respetuoso, la escucha activa y la votación mayoritaria con respeto a las minorías son actitudes democráticas esenciales." },
+      { topic:"Autoridades Comunales", q:"Funcionario público elegido democráticamente cuyo rol consiste en asesorar y fiscalizar al alcalde de un municipio:", opts:["El concejal.","El intendente regional.","El presidente de la nación.","El consejero regional."], ans:0, exp:"El concejal integra el Concejo Municipal y tiene como funciones normar, resolver y fiscalizar al alcalde." },
+      { topic:"Autoridades Regionales", q:"En relación con la organización político-administrativa histórica de Chile, ¿quién era la autoridad encargada de ejecutar lo señalado por el gobierno en cada región y nombrada por el Presidente de la República?", opts:["Intendente (actual Delegado Presidencial Regional).","Senador.","Alcalde.","Diputado."], ans:0, exp:"En la estructura evaluada, el Intendente representaba al Presidente en la región ejecutando las políticas de gobierno." },
+      { topic:"Autoridades Comunales", q:"¿Quién es la máxima autoridad administrativa de una comuna o municipio en Chile y es elegido por votación popular?", opts:["El Alcalde.","El Ministro de Hacienda.","El Contralor General.","El Juez de Policía."], ans:0, exp:"El alcalde preside la municipalidad y es elegido por los ciudadanos de la comuna cada 4 años." },
+      { topic:"Democracia", q:"¿Por qué Chile se define como una república democrática?", opts:["Porque las autoridades son elegidas por los ciudadanos y existe separación de poderes.","Porque gobierna un rey vitalicio.","Porque no existen elecciones ni leyes.","Porque solo vota una familia."], ans:0, exp:"En una república democrática la soberanía reside en el pueblo, que elige representantes periódicamente." },
+      { topic:"Poderes del Estado", q:"¿Cuáles son los tres poderes independientes del Estado en Chile?", opts:["Ejecutivo, Legislativo y Judicial.","Municipal, Escolar y Deportivo.","Norte, Centro y Sur.","Comercial, Industrial y Agrícola."], ans:0, exp:"La división en Ejecutivo, Legislativo y Judicial evita la concentración del poder." },
+      { topic:"Poderes del Estado", q:"¿Qué autoridad encabeza el Poder Ejecutivo en Chile?", opts:["El Presidente de la República.","El Presidente de la Corte Suprema.","El Alcalde de Santiago.","El Director del Registro Civil."], ans:0, exp:"El Presidente de la República dirige el gobierno y la administración del Estado." },
+      { topic:"Poderes del Estado", q:"¿Cuál es la función principal del Congreso Nacional (Poder Legislativo)?", opts:["Crear, discutir y aprobar las leyes y fiscalizar al gobierno.","Dirigir los hospitales públicos.","Dictar sentencias en juicios penales.","Administrar las municipalidades."], ans:0, exp:"El Congreso Nacional (Diputados y Senadores) ejerce la función legislativa." },
+      { topic:"Poderes del Estado", q:"¿Qué función cumple el Poder Judicial (Tribunales de Justicia)?", opts:["Administrar justicia y resolver conflictos aplicando las leyes.","Aprobar el presupuesto municipal.","Nombrar ministros de Estado.","Organizar elecciones."], ans:0, exp:"Los tribunales aplican las leyes de manera imparcial para impartir justicia." },
+      { topic:"Participación Escolar", q:"En un colegio, ¿qué organización permite a los estudiantes elegir representantes y proponer mejoras de forma democrática?", opts:["El Centro de Estudiantes (Centro de Alumnos).","La Junta de Vecinos del puerto.","El Senado de la República.","El Banco Central."], ans:0, exp:"El Centro de Estudiantes fomenta la participación democrática dentro de la escuela." },
+      { topic:"Actitud Democrática", q:"Cuando en una votación de curso gana una opción por mayoría, ¿qué actitud democrática corresponde tener hacia la minoría?", opts:["Respetar e integrar sus ideas sin burlas ni exclusión.","Expulsarlos del curso.","Prohibirles volver a opinar.","Obligarlos a cambiar de colegio."], ans:0, exp:"La democracia respeta a las minorías y promueve la convivencia armoniosa." },
+      { topic:"Autoridades", q:"¿Qué cargo cumple la función de fiscalizar que el alcalde cumpla con el presupuesto y las normas municipales?", opts:["Los concejales en el Concejo Municipal.","Los senadores extranjeros.","Los embajadores.","Los capitanes de puerto."], ans:0, exp:"El Concejo Municipal, compuesto por concejales, fiscaliza la gestión del alcalde." },
+      { topic:"Sufragio", q:"¿Qué características tiene el voto o sufragio en las elecciones democráticas de Chile?", opts:["Es personal, igualitario y secreto.","Es público y transferible a otra persona.","Vale más según la riqueza del votante.","Se realiza a mano alzada en la plaza."], ans:0, exp:"El voto secreto, personal e igualitario garantiza la libertad de elección ciudadana." },
+      { topic:"Organización Territorial", q:"Para facilitar su administración, el territorio de Chile se divide de mayor a menor tamaño en:", opts:["Regiones, provincias y comunas.","Continentes, islas y barrios.","Estados, condados y aldeas.","Zonas, ríos y lagos."], ans:0, exp:"La división político-administrativa de Chile comprende regiones, provincias y comunas." },
+      { topic:"Autoridades", q:"¿Cómo se eligen actualmente los Gobernadores Regionales en Chile?", opts:["Por votación popular directa de los ciudadanos de la región.","Por sorteo entre alcaldes.","Por herencia familiar.","Por designación de empresas."], ans:0, exp:"Desde 2021 los Gobernadores Regionales son elegidos democráticamente por los habitantes de cada región." },
+      { topic:"Convivencia", q:"Ante un desacuerdo entre compañeros, la mediación escolar consiste en:", opts:["Buscar una solución dialogada con ayuda de un tercero imparcial.","Castigar a todos sin escucharlos.","Ignorar el problema hasta que empeore.","Promover la violencia."], ans:0, exp:"La mediación facilita el entendimiento pacífico entre las partes." },
+      { topic:"Democracia", q:"El 'bien común' como finalidad del Estado significa que las autoridades deben trabajar para:", opts:["El bienestar y desarrollo de todos los habitantes del país.","Beneficiar solo a sus amigos cercanos.","Favorecer únicamente a una región.","Aumentar los conflictos sociales."], ans:0, exp:"La Constitución establece que el Estado está al servicio de la persona humana y su finalidad es promover el bien común." },
+      { topic:"Autoridades", q:"¿Cuál de las siguientes autoridades es designada por el Presidente de la República y no elegida por votación popular?", opts:["Los Ministros de Estado.","Los Alcaldes.","Los Concejales.","Los Diputados."], ans:0, exp:"Los Ministros de Estado son colaboradores directos nombrados por el Presidente." },
+      { topic:"Participación", q:"Además de votar en elecciones, ¿de qué otra forma pueden participar los ciudadanos en su comuna?", opts:["Participando en juntas de vecinos, clubes deportivos o consultas ciudadanas.","No respetando las ordenanzas locales.","Evitando informarse de los problemas del barrio.","Destruyendo señaléticas."], ans:0, exp:"Las organizaciones comunitarias fortalecen la democracia local." },
+      { topic:"Actitud Democrática", q:"La 'empatía' en la convivencia democrática consiste en:", opts:["Ponerse en el lugar del otro para comprender sus sentimientos y puntos de vista.","Burlarse de las dificultades ajenas.","Imponer siempre la propia voluntad.","Evitar ayudar a los compañeros."], ans:0, exp:"La empatía permite construir relaciones respetuosas y solidarias." },
+      { topic:"Leyes", q:"¿Por qué es importante que existan leyes en una sociedad democrática?", opts:["Porque regulan la convivencia, protegen derechos y establecen deberes para todos.","Porque impiden que las personas tengan derechos.","Porque solo se aplican a los niños.","Porque eliminan la justicia."], ans:0, exp:"Las leyes aseguran el orden justo y el respeto de los derechos fundamentales." },
+      { topic:"Autoridades", q:"¿Cuántos años dura el período presidencial en Chile sin reelección inmediata?", opts:["4 años.","10 años.","1 año.","20 años."], ans:0, exp:"El mandato del Presidente de la República en Chile dura 4 años." },
+      { topic:"Congreso", q:"Las dos cámaras que conforman el Congreso Nacional de Chile son:", opts:["Cámara de Diputadas y Diputados, y Senado.","Cámara de Alcaldes y Concejo.","Asamblea de Intendentes y Jueces.","Corte Suprema y Contraloría."], ans:0, exp:"Chile posee un Congreso bicameral: Cámara de Diputados y Senado." },
+      { topic:"Actitud Democrática", q:"Si en un trabajo grupal un integrante no está siendo escuchado, la actitud democrática correcta es:", opts:["Darle la palabra y valorar su aporte al equipo.","Continuar sin tomarlo en cuenta.","Expulsarlo del grupo.","Decirle que su idea no importa."], ans:0, exp:"La inclusión y participación equitativa fortalecen el trabajo colaborativo." },
+      { topic:"Municipio", q:"¿Cuál de estas tareas corresponde directamente a una Municipalidad?", opts:["El aseo y ornato de la comuna, alumbrado público y apoyo social local.","Declarar la guerra a otros países.","Emitir billetes y monedas.","Dirigir el ejército nacional."], ans:0, exp:"Las municipalidades administran servicios locales esenciales para la comunidad." },
+      { topic:"Democracia", q:"La libertad de prensa y el acceso a la información son importantes en democracia porque:", opts:["Permiten a los ciudadanos informarse y fiscalizar a las autoridades.","Impiden conocer lo que ocurre en el país.","Sirven solo para entretenimiento.","Son innecesarios para votar."], ans:0, exp:"Una ciudadanía informada toma mejores decisiones democráticas." },
+      { topic:"Honestidad", q:"La 'probidad' en el servicio público exige que las autoridades actúen con:", opts:["Honestidad, transparencia e interés general por sobre el personal.","Corrupción y secreto.","Favoritismo hacia familiares.","Abuso de poder."], ans:0, exp:"El principio de probidad obliga a una conducta intachable en la función pública." },
+      { topic:"Participación", q:"¿A partir de qué edad los ciudadanos chilenos tienen derecho a sufragar en elecciones?", opts:["Desde los 18 años.","Desde los 12 años.","Desde los 25 años.","Desde los 30 años."], ans:0, exp:"Son ciudadanos los chilenos que hayan cumplido dieciocho años de edad." },
+      { topic:"Convivencia", q:"Cuando dos personas dialogan respetando turnos de habla sin interrumpirse, están practicando:", opts:["La escucha activa y el respeto.","La intolerancia.","El autoritarismo.","La indiferencia."], ans:0, exp:"Escuchar sin interrumpir es base del diálogo democrático." },
+      { topic:"Síntesis Cívica", q:"En resumen, el buen funcionamiento de una democracia depende de:", opts:["Autoridades responsables y ciudadanos participativos que respeten los derechos.","Que nadie participe ni opine.","Que gobierne una sola persona sin leyes.","Que se suspendan las votaciones."], ans:0, exp:"Democracia es construcción conjunta entre ciudadanía e instituciones." }
+    ]
+  },
+  {
+    id: 3,
+    title: "Etapa 3: Coordenadas Geográficas y Ubicación",
+    rank: "RANGO 3: NAVEGANTE ESTELAR",
+    desc: "Paralelos, meridianos, Línea del Ecuador, Greenwich, latitud, longitud y localización de Chile y puntos en el planisferio.",
+    questions: [
+      { topic:"Coordenadas", visual:"globo", q:"Observa la imagen de Chile en el mundo con líneas imaginarias que en su punto de unión permiten determinar la posición exacta de cualquier lugar del planeta. ¿Qué nombre reciben estas líneas?", opts:["Coordenadas geográficas (paralelos y meridianos).","Semicírculos lunares.","Círculos polares exclusivamente.","Coordenadas ecuatoriales únicas."], ans:0, exp:"La red de paralelos y meridianos forma las coordenadas geográficas para ubicar cualquier punto de la Tierra." },
+      { topic:"Ubicación de Chile", visual:"planisferio", q:"Observando la ubicación de Chile respecto de la Línea del Ecuador y el Meridiano de Greenwich, ¿en qué hemisferios se localiza nuestro país?", opts:["Latitud Sur y Longitud Oeste.","Latitud Norte y Longitud Este.","Latitud Sur y Longitud Este.","Latitud Este y Longitud Sur."], ans:0, exp:"Chile está al sur de la Línea del Ecuador (Latitud Sur) y al oeste del Meridiano de Greenwich (Longitud Oeste)." },
+      { topic:"Lectura de Planisferio", visual:"planisferio", context:"Un globo aerostático inicia su vuelo desde un punto de Norteamérica simbolizado por una estrella en el planisferio (intersección 50°N y 110°O).", q:"¿Cuáles son las coordenadas exactas del punto de despegue marcado por la estrella?", opts:["Longitud 110° Oeste y latitud 50° Norte.","Longitud 50° Oeste y latitud 40° Sur.","Latitud 110° Norte y longitud 50° Este.","Longitud 140° Norte y latitud 60° Este."], ans:0, exp:"La estrella se ubica en el paralelo 50° Norte y el meridiano 110° Oeste." },
+      { topic:"Líneas Imaginarias", q:"¿Cuál es el paralelo 0° que divide a la Tierra en Hemisferio Norte y Hemisferio Sur?", opts:["La Línea del Ecuador.","El Meridiano de Greenwich.","El Trópico de Capricornio.","El Círculo Polar Ártico."], ans:0, exp:"La Línea del Ecuador es el paralelo máximo (0°) que divide el planeta en Norte y Sur." },
+      { topic:"Líneas Imaginarias", q:"¿Cuál es el meridiano 0° que divide a la Tierra en Hemisferio Occidental (Oeste) y Hemisferio Oriental (Este)?", opts:["El Meridiano de Greenwich.","La Línea del Ecuador.","El Trópico de Cáncer.","El Círculo Polar Antártico."], ans:0, exp:"El Meridiano de Greenwich (0°) sirve de referencia para medir la longitud Este u Oeste." },
+      { topic:"Latitud", q:"¿Qué mide exactamente la LATITUD de un lugar?", opts:["La distancia en grados desde cualquier punto de la Tierra hasta la Línea del Ecuador.","La distancia desde el Meridiano de Greenwich.","La altura sobre el nivel del mar.","La temperatura promedio anual."], ans:0, exp:"La latitud se mide de 0° a 90° Norte o Sur respecto al Ecuador." },
+      { topic:"Longitud", q:"¿Qué mide exactamente la LONGITUD de un lugar?", opts:["La distancia en grados desde cualquier punto de la Tierra hasta el Meridiano de Greenwich.","La distancia desde la Línea del Ecuador.","La profundidad de los océanos.","La cantidad de ríos de una región."], ans:0, exp:"La longitud se mide de 0° a 180° Este u Oeste respecto a Greenwich." },
+      { topic:"Paralelos", q:"¿Qué dirección siguen los PARALELOS en el globo terráqueo?", opts:["Son círculos horizontales trazados de Este a Oeste.","Son semicírculos verticales que van de polo a polo.","Son líneas diagonales irregulares.","Solo existen en el océano Pacífico."], ans:0, exp:"Los paralelos son circunferencias paralelas al Ecuador (Este-Oeste)." },
+      { topic:"Meridianos", q:"¿Qué forma y dirección tienen los MERIDIANOS?", opts:["Son semicírculos verticales que van desde el Polo Norte al Polo Sur.","Son círculos horizontales paralelos al Ecuador.","Rodean únicamente a América del Sur.","No se juntan nunca en los polos."], ans:0, exp:"Todos los meridianos convergen en los polos Norte y Sur." },
+      { topic:"Tricontinentalidad", q:"¿Por qué se afirma que Chile es un país tricontinental?", opts:["Porque posee territorios en América del Sur, la Antártica y Oceanía (Isla de Pascua).","Porque limita con tres océanos distintos.","Porque tiene tres capitales administrativas.","Porque está en Europa, Asia y África."], ans:0, exp:"Chile tiene presencia en Sudamérica, Antártica Chilena e islas polinésicas en Oceanía." },
+      { topic:"Trópicos", q:"¿Qué trópico cruza el norte de Chile (cerca de Antofagasta)?", opts:["El Trópico de Capricornio (23°27' Sur).","El Trópico de Cáncer (23°27' Norte).","La Línea del Ecuador (0°).","El Círculo Polar Ártico."], ans:0, exp:"El Trópico de Capricornio atraviesa el norte grande chileno." },
+      { topic:"Coordenadas", q:"¿Cuál es el valor máximo en grados que puede alcanzar la LATITUD?", opts:["90° (en los Polos Norte y Sur).","180°.","360°.","45°."], ans:0, exp:"La latitud va desde 0° en el Ecuador hasta 90° en los polos." },
+      { topic:"Coordenadas", q:"¿Cuál es el valor máximo en grados que puede alcanzar la LONGITUD?", opts:["180° (antimeridiano de Greenwich).","90°.","60°.","360°."], ans:0, exp:"La longitud abarca 180° hacia el Este y 180° hacia el Oeste." },
+      { topic:"Lectura Coordenadas", q:"Si una ciudad se ubica en 33° Sur y 70° Oeste (como Santiago de Chile), ¿en qué cuadrante del planeta está?", opts:["Hemisferio Sur y Hemisferio Occidental (Oeste).","Hemisferio Norte y Hemisferio Oriental (Este).","Hemisferio Norte y Hemisferio Occidental.","Hemisferio Sur y Hemisferio Oriental."], ans:0, exp:"33° Sur indica Hemisferio Sur y 70° Oeste indica Hemisferio Occidental." },
+      { topic:"Planisferio", q:"¿Para qué sirve la Rosa de los Vientos en un mapa o planisferio?", opts:["Para orientarnos mediante los puntos cardinales (Norte, Sur, Este, Oeste).","Para medir la población de un país.","Para calcular los años de independencia.","Para indicar la profundidad de las minas."], ans:0, exp:"La Rosa de los Vientos señala los puntos cardinales en la cartografía." },
+      { topic:"Husos Horarios", q:"Los meridianos también son fundamentales en la vida diaria porque permiten determinar:", opts:["Los husos horarios y la hora oficial de cada país.","El idioma oficial de cada continente.","La fertilidad de los suelos agrícolas.","La altura de los volcanes."], ans:0, exp:"La rotación terrestre respecto a los meridianos define los husos horarios." },
+      { topic:"Zonas Climáticas", q:"Los paralelos importantes (Ecuador, Trópicos y Círculos Polares) permiten delimitar:", opts:["Las grandes zonas climáticas de la Tierra (cálida, templadas y frías).","Las fronteras entre comunas.","Las líneas de ferrocarriles.","Las rutas de aviones comerciales."], ans:0, exp:"La inclinación solar según la latitud determina las zonas climáticas del planeta." },
+      { topic:"Ubicación Relativa", q:"¿Con qué países limita Chile continental en América del Sur?", opts:["Al norte con Perú, al noreste con Bolivia y al este con Argentina.","Al norte con Brasil y al este con Colombia.","Al oeste con Argentina y al sur con Ecuador.","Solo con Perú y Uruguay."], ans:0, exp:"Chile limita al norte con Perú, al noreste con Bolivia, al este con Argentina y al oeste con el Océano Pacífico." },
+      { topic:"Coordenadas", q:"Si un barco navega por el Océano Pacífico frente a las costas de Chile, su longitud siempre será:", opts:["Longitud Oeste.","Longitud Este.","Latitud Norte.","Latitud Este."], ans:0, exp:"Todo el continente americano se encuentra en el Hemisferio Occidental (Longitud Oeste)." },
+      { topic:"Coordenadas", q:"Un punto ubicado exactamente en 0° de latitud y 0° de longitud corresponde a la intersección de:", opts:["La Línea del Ecuador y el Meridiano de Greenwich.","El Polo Norte y el Trópico de Cáncer.","El Trópico de Capricornio y Chile.","El Polo Sur y el Océano Índico."], ans:0, exp:"Es el origen (0°, 0°) del sistema de coordenadas geográficas en el Golfo de Guinea." },
+      { topic:"Latitud", q:"Mientras mayor es la latitud de un lugar (más cerca de los 90°), ¿cómo suele ser su clima?", opts:["Más frío, debido a que los rayos solares llegan más inclinados.","Más caluroso y tropical.","Siempre desértico sin nieve.","Igual que en el Ecuador."], ans:0, exp:"A mayor latitud, menor radiación solar directa y temperaturas más bajas." },
+      { topic:"Cartografía", q:"¿Qué nombre recibe la representación plana de toda la superficie de la Tierra?", opts:["Planisferio o mapamundi.","Plano urbano.","Croquis escolar.","Maqueta volcánica."], ans:0, exp:"El planisferio representa toda la esfera terrestre en una superficie plana." },
+      { topic:"Ubicación", q:"La Antártica Chilena se ubica en latitudes muy altas del hemisferio sur, específicamente entre:", opts:["Los 53° y 90° de Longitud Oeste, llegando hasta el Polo Sur (90° Sur).","Los 0° y 10° de Latitud Norte.","Los 20° y 30° de Longitud Este.","El Trópico de Cáncer."], ans:0, exp:"El Territorio Chileno Antártico se extiende hasta el Polo Sur (90°S)." },
+      { topic:"Coordenadas", q:"Si viajas desde Arica (18°S) hacia Punta Arenas (53°S), ¿cómo varía tu latitud?", opts:["Aumenta la latitud Sur.","Disminuye hacia el Ecuador.","Pasa a ser Latitud Norte.","Se mantiene en 0°."], ans:0, exp:"Al avanzar hacia el Polo Sur, los grados de latitud Sur aumentan." },
+      { topic:"Meridianos", q:"¿Cuántos grados separa cada huso horario estándar en la Tierra (360° dividido en 24 horas)?", opts:["15° de longitud.","10° de latitud.","90° de longitud.","45° de latitud."], ans:0, exp:"360° / 24 horas = 15° por cada huso horario." },
+      { topic:"Coordenadas", q:"¿Por qué es incorrecto decir 'Latitud 50° Este'?", opts:["Porque la latitud solo puede ser Norte o Sur (el Este y Oeste corresponden a la longitud).","Porque no existen los 50 grados.","Porque el Este está arriba del Norte.","Porque la Tierra es cuadrada."], ans:0, exp:"Latitud = Norte/Sur; Longitud = Este/Oeste." },
+      { topic:"Ubicación", q:"Isla de Pascua (Rapa Nui) se ubica en medio del Océano Pacífico en:", opts:["Latitud Sur (27°S) y Longitud Oeste (109°O).","Latitud Norte y Longitud Este.","El Océano Atlántico Norte.","El Mar Mediterráneo."], ans:0, exp:"Rapa Nui está a unos 27° Sur y 109° Oeste en la Polinesia." },
+      { topic:"Cartografía", q:"¿Qué elemento del mapa explica el significado de los colores y símbolos utilizados?", opts:["La simbología o leyenda.","El título.","La rosa de los vientos.","El margen."], ans:0, exp:"La leyenda o simbología permite interpretar los signos cartográficos." },
+      { topic:"Coordenadas", q:"Si una ciudad está en 40°N, 3°O (Madrid), se encuentra en:", opts:["Hemisferio Norte y Hemisferio Occidental (Oeste).","Hemisferio Sur y Hemisferio Oriental.","El Polo Sur.","La Línea del Ecuador."], ans:0, exp:"40°N es Hemisferio Norte y 3°O es al oeste de Greenwich." },
+      { topic:"Síntesis Geográfica", q:"El dominio de la red cartográfica permite a navegantes, pilotos y geógrafos:", opts:["Localizar con precisión matemática cualquier punto sobre la Tierra.","Predecir los resultados de elecciones.","Cambiar la órbita de los planetas.","Eliminar los océanos."], ans:0, exp:"Las coordenadas geográficas constituyen el sistema universal de geolocalización." }
+    ]
+  },
+  {
+    id: 4,
+    title: "Etapa 4: Zona Natural Central y Norte Chico",
+    rank: "RANGO 4: EXPLORADOR DEL VALLE",
+    desc: "Regiones de la Zona Central, ríos Maipo y Maule, y el fenómeno del Desierto Florido en el Norte Chico.",
+    questions: [
+      { topic:"Zona Central", q:"¿Qué regiones administrativas constituyen principalmente la ZONA NATURAL CENTRAL de Chile?", opts:["Región de Valparaíso (V), Región Metropolitana, Región de O'Higgins (VI) y Región del Maule (VII) (y parte del Biobío).","Región de Arica, Tarapacá y Antofagasta.","Región de Aysén y Magallanes.","Solo Isla de Pascua y Juan Fernández."], ans:0, exp:"La Zona Central abarca desde el río Aconcagua (Valparaíso) hasta el río Biobío, incluyendo Valparaíso, Metropolitana, O'Higgins y Maule." },
+      { topic:"Ríos Zona Central", q:"La Zona Central está atravesada por diversos ríos; sin embargo, en su núcleo central se destaca la delimitación entre dos ríos en especial:", opts:["Río Maipo y Río Maule.","Río Loa y Río Copiapó.","Río Baker y Río Pascua.","Río Calle-Calle y Río Bueno."], ans:0, exp:"Los ríos Maipo y Maule son cursos fluviales emblemáticos que delimitan y riegan el valle central." },
+      { topic:"Desierto Florido", context:"'Septiembre es el mes para visitar en su plenitud el Desierto Florido en la Región de Atacama, un fenómeno excepcional donde aparecen más de 200 especies nativas de flores tras las lluvias.'", q:"¿Qué zona natural de Chile describe este texto sobre el Desierto Florido de Atacama?", opts:["Norte Chico.","Zona Austral.","Zona Sur.","Zona Central."], ans:0, exp:"La Región de Atacama y el fenómeno del Desierto Florido pertenecen al Norte Chico." },
+      { topic:"Zona Central", q:"¿Cuál de las siguientes alternativas agrupa regiones de la Zona Central de Chile según los contenidos evaluados?", opts:["V Región de Valparaíso, VI Región del Libertador Bernardo O'Higgins y VII Región del Maule.","XI Región de Aysén y XII de Magallanes.","I Región de Tarapacá y XV de Arica.","IX de La Araucanía y XIV de Los Ríos."], ans:0, exp:"Valparaíso, Metropolitana, O'Higgins y Maule forman el corazón de la Zona Central." },
+      { topic:"Clima Zona Central", q:"¿Qué tipo de clima predomina en la Zona Central de Chile, favoreciendo la agricultura y el asentamiento humano?", opts:["Clima templado mediterráneo (con estaciones bien marcadas).","Clima polar antártico.","Clima desértico absoluto sin lluvias.","Clima ecuatorial selvático."], ans:0, exp:"El clima templado mediterráneo ofrece inviernos lluviosos y veranos secos y cálidos." },
+      { topic:"Población Chile", q:"¿En qué zona natural se concentra la mayor cantidad de población y las principales ciudades de Chile (Santiago, Valparaíso, Concepción)?", opts:["En la Zona Central.","En la Zona Austral.","En el Norte Grande.","En la Antártica."], ans:0, exp:"Más del 70% de la población chilena habita en la Zona Central." },
+      { topic:"Norte Chico", q:"¿Qué característica del relieve distingue al Norte Chico (regiones de Atacama y Coquimbo)?", opts:["Los valles transversales (como Elqui, Limarí y Choapa) que cruzan de cordillera a mar.","La presencia de grandes campos de hielo patagónicos.","La desaparición total de la Cordillera de los Andes.","Miles de fiordos e islas glaciares."], ans:0, exp:"En el Norte Chico los cordones montañosos transversales reemplazan a la depresión intermedia formando valles fértiles." },
+      { topic:"Norte Grande", q:"¿Qué regiones conforman el Norte Grande de Chile?", opts:["Arica y Parinacota, Tarapacá y Antofagasta.","O'Higgins, Maule y Ñuble.","Los Ríos y Los Lagos.","Aysén y Magallanes."], ans:0, exp:"El Norte Grande va desde el límite con Perú hasta el río Copiapó." },
+      { topic:"Recursos Naturales", q:"¿Cuál es la principal actividad económica minera desarrollada en el Norte Grande y Norte Chico de Chile?", opts:["La gran minería del cobre (además de hierro y litio).","La tala de bosques de alerce.","La ganadería ovina magallánica.","La pesca de centolla austral."], ans:0, exp:"Chile es el principal productor mundial de cobre, extraído mayoritariamente en el norte." },
+      { topic:"Relieve de Chile", q:"¿Cuáles son las cuatro macroformas del relieve chileno de este a oeste?", opts:["Cordillera de los Andes, Depresión Intermedia, Cordillera de la Costa y Planicies Litorales.","Meseta brasileña, Pampa, Chaco y Amazonas.","Altiplano, Sahara, Nilo y Delta.","Fiordos, estepas, tundras y glaciares."], ans:0, exp:"Estas cuatro unidades longitudinales caracterizan la geografía física de Chile." },
+      { topic:"Zona Central", q:"¿Por qué los ríos de la Zona Central (como el Aconcagua, Maipo, Cachapoal y Maule) tienen régimen mixto?", opts:["Porque se alimentan tanto de lluvias invernales como del deshielo cordillerano en primavera-verano.","Porque solo llevan agua cuando hay terremotos.","Porque nacen en el océano Pacífico.","Porque se secan completamente todo el año."], ans:0, exp:"El régimen pluvio-nival les da caudal durante todo el año, clave para el riego agrícola." },
+      { topic:"Agricultura", q:"¿Qué productos agrícolas destacan en los valles de la Zona Central de Chile?", opts:["Frutas (uvas, manzanas, cerezas), viñedos, hortalizas y cereales.","Cacao y plátanos tropicales.","Musgos antárticos.","Caña de azúcar ecuatorial."], ans:0, exp:"La fruticultura y vitivinicultura de la Zona Central son reconocidas mundialmente." },
+      { topic:"Norte Chico", q:"¿Qué factor desencadena el fenómeno del Desierto Florido en el Norte Chico?", opts:["Lluvias inusuales de invierno que hacen germinar semillas y bulbos en latencia.","La erupción de volcanes submarinos.","El congelamiento del océano Pacífico.","La siembra artificial con aviones."], ans:0, exp:"Las precipitaciones invernales activan más de 200 especies de flora nativa en Atacama." },
+      { topic:"Zona Central", q:"La Región del Libertador General Bernardo O'Higgins (capital Rancagua) se ubica en:", opts:["La Zona Natural Central.","El Norte Grande.","La Zona Austral.","El extremo sur magallánico."], ans:0, exp:"La VI Región de O'Higgins es parte fundamental de la Zona Central." },
+      { topic:"Puertos", q:"¿Cuáles son los principales puertos comerciales de la Zona Central de Chile?", opts:["Valparaíso y San Antonio.","Arica e Iquique.","Punta Arenas y Puerto Williams.","Chañaral y Caldera."], ans:0, exp:"Valparaíso y San Antonio movilizan gran parte del comercio exterior chileno." },
+      { topic:"Norte Grande", q:"¿Qué rasgo climático y geomorfológico caracteriza al Norte Grande?", opts:["El Desierto de Atacama (el más árido del mundo), farellón costero y altiplano.","Bosques templados lluviosos y grandes lagos.","Campos de hielo y glaciares milenarios.","Lluvias torrenciales todos los días."], ans:0, exp:"La extrema aridez del Desierto de Atacama domina el Norte Grande." },
+      { topic:"Norte Chico", q:"¿Qué río marca el límite norte aproximado del Norte Chico en la Región de Atacama?", opts:["Río Copiapó.","Río Bío Bío.","Río Baker.","Río Maipo."], ans:0, exp:"El Norte Chico se extiende entre el río Copiapó y el río Aconcagua." },
+      { topic:"Zona Central", q:"¿Qué río marca el límite norte de la Zona Central en la Región de Valparaíso?", opts:["Río Aconcagua.","Río Loa.","Río Imperial.","Río Yelcho."], ans:0, exp:"El río Aconcagua señala la transición entre el Norte Chico y la Zona Central." },
+      { topic:"Relieve", q:"En la Zona Central, la Depresión Intermedia se presenta como:", opts:["Un valle longitudinal amplio y fértil ideal para ciudades y cultivos.","Un archipiélago sumergido bajo el mar.","Una meseta congelada a 5.000 metros.","Un desierto sin vegetación."], ans:0, exp:"El Valle Central acoge las mayores áreas urbanas y agrícolas del país." },
+      { topic:"Hidrografía", q:"¿Qué río atraviesa la ciudad de Santiago y desemboca en el río Maipo?", opts:["Río Mapocho.","Río Elqui.","Río Calle-Calle.","Río Cisnes."], ans:0, exp:"El río Mapocho es afluente del río Maipo en la Región Metropolitana." },
+      { topic:"Norte Chico", q:"¿Qué actividad astronómica tiene gran desarrollo en los cielos despejados del Norte Chico (Elqui, Tololo)?", opts:["Observatorios astronómicos internacionales.","Astilleros de submarinos nucleares.","Cultivos de arroz inundado.","Centrales mareomotrices polares."], ans:0, exp:"La limpieza atmosférica del norte chileno lo convierte en capital mundial de la astronomía." },
+      { topic:"Zona Central", q:"La Cordillera de los Andes en la Zona Central se caracteriza por:", opts:["Altas cumbres (sobre 5.000-6.000 m), nieves eternas y presencia de volcanismo.","Tener menos de 200 metros de altura.","No existir en esta zona.","Estar cubierta de selva tropical."], ans:0, exp:"En la Zona Central los Andes presentan grandes alturas y reservas de nieve que alimentan los ríos." },
+      { topic:"Pisco y Valles", q:"Los valles del Elqui, Limarí y Choapa se encuentran en:", opts:["La Región de Coquimbo (Norte Chico).","La Región de Magallanes.","La Región de Los Lagos.","La Región de Arica."], ans:0, exp:"Son los valles transversales característicos de la IV Región de Coquimbo." },
+      { topic:"Recursos Forestales", q:"Hacia el sur de la Zona Central (Maule y Biobío) adquiere gran importancia la actividad:", opts:["Forestal (plantaciones de pino y eucalipto) y agrícola.","Extracción de salitre natural.","Pesca antártica de krill.","Minería de diamantes."], ans:0, exp:"El Maule y el Biobío combinan agricultura con fuerte actividad forestal." },
+      { topic:"Riesgos Naturales", q:"¿Qué riesgo natural de origen geológico afecta a todo Chile por ubicarse en el Cinturón de Fuego del Pacífico?", opts:["Sismos (terremotos), tsunamis y erupciones volcánicas.","Huracanes tropicales del Caribe.","Tornados permanentes en el desierto.","Monzones asiáticos."], ans:0, exp:"El contacto entre las placas de Nazca y Sudamericana genera alta sismicidad y volcanismo." },
+      { topic:"Biodiversidad", q:"¿Qué árbol nativo emblemático crece en los cerros de la Zona Central de Chile?", opts:["El quillay, el boldo, el litre y la palma chilena.","El baobab africano.","El cocotero caribeño.","El pino siberiano."], ans:0, exp:"El bosque esclerófilo (quillay, boldo, peumo, palma chilena) es propio de la Zona Central." },
+      { topic:"Norte Chico", q:"¿Por qué es necesario proteger el ecosistema del Desierto Florido cuando ocurre?", opts:["Porque pisar las flores o arrancar bulbos destruye especies únicas en peligro.","Porque las flores son venenosas para los satélites.","Porque impiden el paso de los trenes.","Porque duran todo el año sin cuidarlos."], ans:0, exp:"El turismo responsable es vital para conservar las más de 200 especies nativas." },
+      { topic:"Regiones", q:"¿Cuál es la capital de la Región del Maule, ubicada en la Zona Central?", opts:["Talca.","La Serena.","Temuco.","Coyhaique."], ans:0, exp:"Talca es la capital de la VII Región del Maule." },
+      { topic:"Regiones", q:"¿Cuál es la capital de la Región de Valparaíso?", opts:["Valparaíso.","Rancagua.","Chillán.","Copiapó."], ans:0, exp:"Valparaíso es la capital regional y sede del Congreso Nacional." },
+      { topic:"Síntesis Zonas", q:"El contraste entre el Norte Chico y la Zona Central muestra cómo en Chile:", opts:["El aumento gradual de lluvias hacia el sur transforma el paisaje semiárido en valles fértiles.","Todo el país tiene exactamente el mismo clima.","No existen ríos entre Atacama y el Maule.","El océano Pacífico está al este del país."], ans:0, exp:"De norte a sur aumentan las precipitaciones y cambia la vegetación y el relieve." }
+    ]
+  },
+  {
+    id: 5,
+    title: "Etapa 5: Zona Sur, Zona Austral y Medio Ambiente",
+    rank: "RANGO 5: GUARDIÁN DE LOS FIORDOS",
+    desc: "Fragmentación insular desde Chiloé/Los Lagos hacia Aysén y Magallanes, desarrollo sustentable y ecología.",
+    questions: [
+      { topic:"Geografía Física", context:"En el mapa de la zona sur y extremo sur de Chile se observa que la depresión intermedia se hunde bajo el mar.", q:"¿Desde qué región nuestro país comienza a fragmentarse en pequeñas islas y archipiélagos?", opts:["Región de Los Lagos (con la Isla Grande de Chiloé y archipiélagos).","Región de La Araucanía.","Región de Coquimbo.","Región de Tarapacá."], ans:0, exp:"A partir de la Región de Los Lagos (Canal de Chacao / Chiloé) el territorio se desmembra en numerosas islas, continuando por Aysén y Magallanes." },
+      { topic:"Desarrollo Sustentable", context:"'La contaminación ha provocado daños en el ecosistema, animales y plantas debido a la acción del hombre sin cuidar el entorno.'", q:"¿Qué consecuencia grave tiene el progreso humano cuando NO se considera un desarrollo sustentable?", opts:["Dañar de forma irreversible el ecosistema que permite toda forma de vida.","Asegurar el progreso económico y político eterno.","Mejorar automáticamente la calidad de vida humana.","Garantizar comida infinita sin cuidar los suelos."], ans:0, exp:"Sin desarrollo sustentable, la sobreexplotación y contaminación destruyen los ecosistemas vitales." },
+      { topic:"Zona Sur", q:"¿Qué regiones conforman la ZONA NATURAL SUR de Chile?", opts:["Parte de Biobío, Región de La Araucanía, Región de Los Ríos y Región de Los Lagos.","Arica, Tarapacá y Antofagasta.","Valparaíso, Metropolitana y O'Higgins.","Aysén y Magallanes."], ans:0, exp:"La Zona Sur se extiende desde el río Biobío hasta el Canal de Chacao / Seno de Reloncaví." },
+      { topic:"Zona Austral", q:"¿Qué regiones conforman la ZONA NATURAL AUSTRAL de Chile?", opts:["Región de Aysén del General Carlos Ibáñez del Campo y Región de Magallanes y de la Antártica Chilena.","Región de Atacama y Coquimbo.","Región del Maule y Ñuble.","Región Metropolitana y Valparaíso."], ans:0, exp:"Aysén y Magallanes integran la extensa Zona Austral chilena." },
+      { topic:"Relieve Austral", q:"¿Qué formas del relieve dominan el paisaje de la Zona Austral (Aysén y Magallanes)?", opts:["Fiordos, canales, archipiélagos, campos de hielo, glaciares y la pampa patagónica.","Dunas desérticas sin agua.","Valles transversales áridos.","Selvas tropicales húmedas."], ans:0, exp:"La erosión glaciar modeló fiordos, islas y campos de hielo en el extremo sur." },
+      { topic:"Desarrollo Sustentable", q:"¿Qué significa exactamente 'desarrollo sustentable'?", opts:["Satisfacer las necesidades del presente sin comprometer los recursos de las futuras generaciones.","Explotar todos los bosques hoy sin reforestar.","Contaminar los ríos para producir más rápido.","Detener toda actividad humana en el planeta."], ans:0, exp:"El desarrollo sustentable equilibra crecimiento económico, equidad social y protección ambiental." },
+      { topic:"Zona Sur", q:"¿Qué rasgo natural caracteriza fuertemente a las regiones de La Araucanía, Los Ríos y Los Lagos?", opts:["Abundantes lluvias, grandes lagos de origen glaciar, ríos caudalosos y bosques templados.","Ausencia total de precipitaciones.","Desiertos de sal.","Clima tropical seco."], ans:0, exp:"Los lagos (Villarrica, Ranco, Llanquihue) y bosques nativos definen la Zona Sur." },
+      { topic:"Zona Austral", q:"¿Qué importante estrecho natural une los océanos Pacífico y Atlántico en la Región de Magallanes?", opts:["El Estrecho de Magallanes.","El Canal de Panamá.","El Estrecho de Gibraltar.","El Canal de Suez."], ans:0, exp:"El Estrecho de Magallanes es un paso bioceánico estratégico en el sur de Chile." },
+      { topic:"Biodiversidad Sur", q:"¿Qué árboles milenarios nativos habitan los bosques de la Zona Sur de Chile?", opts:["El alerce, la araucaria, el coihue y el roble.","El cactus candelabro y el tamarugo.","El olivo mediterráneo.","El eucalipto australiano."], ans:0, exp:"Alerces y araucarias son monumentos naturales emblemáticos del sur chileno." },
+      { topic:"Medio Ambiente", q:"¿Cuál es una medida concreta para reducir la contaminación en nuestras comunidades?", opts:["Aplicar las 3R (Reducir, Reutilizar, Reciclar) y cuidar el agua y la energía.","Quemar plásticos al aire libre.","Arrojar aceites al alcantarillado.","Dejar basura en las playas."], ans:0, exp:"Las 3R disminuyen los residuos y el impacto ambiental." },
+      { topic:"Regiones", q:"¿Cuál es la capital de la Región de Los Lagos?", opts:["Puerto Montt.","Valdivia.","Temuco.","Punta Arenas."], ans:0, exp:"Puerto Montt es la capital de la X Región de Los Lagos." },
+      { topic:"Regiones", q:"¿Cuál es la capital de la Región de Magallanes y de la Antártica Chilena?", opts:["Punta Arenas.","Coyhaique.","Osorno.","Castro."], ans:0, exp:"Punta Arenas se ubica a orillas del Estrecho de Magallanes." },
+      { topic:"Regiones", q:"¿Cuál es la capital de la Región de Aysén?", opts:["Coyhaique.","Puerto Natales.","Ancud.","Villarrica."], ans:0, exp:"Coyhaique es la capital de la XI Región de Aysén." },
+      { topic:"Economía Austral", q:"¿Qué actividad ganadera es tradicional en las estepas patagónicas de Magallanes?", opts:["La ganadería ovina (crianza de ovejas para lana y carne).","La crianza de camellos.","La ganadería de llamas altiplánicas.","La avicultura tropical."], ans:0, exp:"La estepa fría magallánica favorece la ganadería ovina extensiva." },
+      { topic:"Economía Sur", q:"¿Qué actividades económicas destacan en la Zona Sur (Araucanía, Los Ríos, Los Lagos)?", opts:["Ganadería bovina (leche y carne), agricultura, silvicultura, salmonicultura y turismo.","Minería del salitre.","Extracción de petróleo desértico.","Cultivo de palmeras datileras."], ans:0, exp:"Las praderas y aguas del sur impulsan la ganadería, acuicultura y turismo." },
+      { topic:"Sustentabilidad", q:"Las energías renovables no convencionales (solar y eólica) ayudan al medio ambiente porque:", opts:["Generan electricidad limpia sin emitir gases de efecto invernadero.","Consumen grandes cantidades de carbón.","Contaminan los océanos con petróleo.","Aumentan el calentamiento global."], ans:0, exp:"Las energías limpias combaten el cambio climático." },
+      { topic:"Zona Austral", q:"¿Qué importante ruta terrestre conecta gran parte de la Región de Aysén?", opts:["La Carretera Austral.","La Ruta de la Seda.","La Carretera Transiberiana.","La Autopista del Sol."], ans:0, exp:"La Carretera Austral (Ruta 7) integra localidades de Los Lagos y Aysén." },
+      { topic:"Glaciares", q:"¿Por qué los Campos de Hielo Norte y Sur en la Zona Austral son estratégicos para la humanidad?", opts:["Porque constituyen una de las mayores reservas de agua dulce del planeta.","Porque contienen oro líquido.","Porque sirven para cultivar trigo.","Porque están en el hemisferio norte."], ans:0, exp:"Los glaciares patagónicos son reservas vitales de agua dulce." },
+      { topic:"Medio Ambiente", q:"¿Qué efecto produce la deforestación indiscriminada de bosques nativos?", opts:["Pérdida de biodiversidad, erosión del suelo y menor captura de CO2.","Aumento de la fauna silvestre.","Mejora inmediata del aire puro.","Mayor fertilidad eterna."], ans:0, exp:"Los bosques protegen los suelos, el ciclo del agua y la biodiversidad." },
+      { topic:"SNCAE", q:"En los colegios de Chile, la certificación ambiental SNCAE promueve:", opts:["La educación ambiental, gestión sustentable y cuidado del entorno escolar.","El uso excesivo de plásticos desechables.","La eliminación de áreas verdes.","El desperdicio eléctrico."], ans:0, exp:"El Sistema Nacional de Certificación Ambiental de Establecimientos Educacionales fomenta la cultura ecológica." },
+      { topic:"Geografía", q:"¿Qué canal separa el continente de la Isla Grande de Chiloé?", opts:["El Canal de Chacao.","El Canal Beagle.","El Canal de la Mancha.","El Estrecho de Bering."], ans:0, exp:"El Canal de Chacao separa la provincia de Llanquihue de la Isla de Chiloé." },
+      { topic:"Geografía", q:"¿Qué isla ubicada al sur del Estrecho de Magallanes es compartida por Chile y Argentina?", opts:["Tierra del Fuego.","Isla de Pascua.","Isla Mocha.","Isla Robinson Crusoe."], ans:0, exp:"La Isla Grande de Tierra del Fuego está dividida entre Chile y Argentina." },
+      { topic:"Clima", q:"¿Por qué la Zona Austral tiene bajas temperaturas y fuertes vientos durante gran parte del año?", opts:["Por su alta latitud (cercanía al Polo Sur) y la influencia oceánica y polar.","Por estar sobre la Línea del Ecuador.","Por ubicarse en un desierto cálido.","Por la falta de océanos."], ans:0, exp:"La latitud austral determina climas fríos, lluviosos en el oeste y estepáricos en el este." },
+      { topic:"Medio Ambiente", q:"La contaminación de ríos y lagos con desechos industriales afecta directamente:", opts:["La vida acuática y el agua potable disponible para las personas.","La órbita de la Luna.","La altura de la Cordillera de los Andes.","La rotación de la Tierra."], ans:0, exp:"El agua limpia es indispensable para los ecosistemas y la salud humana." },
+      { topic:"Parques Nacionales", q:"¿Qué famoso Parque Nacional ubicado en la Región de Magallanes es reconocido mundialmente por sus macizos graníticos y glaciares?", opts:["Parque Nacional Torres del Paine.","Parque Nacional Lauca.","Parque Nacional Pan de Azúcar.","Parque Nacional Fray Jorge."], ans:0, exp:"Torres del Paine es ícono natural de la Patagonia chilena." },
+      { topic:"Volcanes", q:"En la Zona Sur se encuentran activos y famosos volcanes como:", opts:["Villarrica, Llaima, Osorno y Calbuco.","Vesubio y Etna.","Fuji y Krakatoa.","Kilimanjaro y Teide."], ans:0, exp:"La Zona Sur posee una intensa cadena volcánica." },
+      { topic:"Sustentabilidad", q:"Cuando una empresa pesquera respeta las vedas (períodos en que se prohíbe pescar), está contribuyendo a:", opts:["Permitir la reproducción de las especies y evitar su extinción.","Extinguir los peces más rápido.","Contaminar las caletas.","Eliminar el trabajo de los pescadores."], ans:0, exp:"Las vedas aseguran la sustentabilidad de los recursos marinos." },
+      { topic:"Medio Ambiente", q:"El calentamiento global se ve acelerado principalmente por:", opts:["La emisión excesiva de gases de efecto invernadero por combustibles fósiles.","La plantación de árboles nativos.","El uso de bicicletas.","El reciclaje de papel."], ans:0, exp:"Reducir emisiones es clave para frenar el cambio climático." },
+      { topic:"Geografía", q:"¿Cuál es la ciudad más austral de Chile y del mundo ubicada en Isla Navarino?", opts:["Puerto Williams.","Arica.","La Serena.","Talcahuano."], ans:0, exp:"Puerto Williams, en la Región de Magallanes, es la ciudad más austral del planeta." },
+      { topic:"Síntesis Ambiental", q:"Proteger las zonas naturales de Chile implica comprender que:", opts:["El bienestar humano depende del equilibrio y conservación de los ecosistemas.","La naturaleza es inagotable sin importar cómo la tratemos.","Solo importa el progreso sin medir daños.","Los ecosistemas no se relacionan con la vida humana."], ans:0, exp:"La sustentabilidad garantiza vida y futuro para Chile y el planeta." }
+    ]
+  },
+  {
+    id: 6,
+    title: "Etapa 6: Patrimonio Cultural y Pueblos Originarios",
+    rank: "RANGO 6: SABIO DE LAS TRADICIONES",
+    desc: "Herencia cultural, medicina mapuche-williche, identidad nacional y diversidad de pueblos originarios de Chile.",
+    questions: [
+      { topic:"Herencia Cultural", context:"Noticia: 'Publican libro sobre conocimientos y prácticas médicas tradicionales de usuarios mapuche-williche en Río Negro, resguardando el saber ancestral transmitido oralmente.'", q:"De acuerdo con la noticia, ¿a qué categoría pertenece la medicina tradicional mapuche?", opts:["Herencia cultural (patrimonio cultural inmaterial).","Patrimonio natural geológico.","Monumento a la naturaleza mineral.","Propiedad exclusiva extranjera."], ans:0, exp:"Los saberes, prácticas médicas y tradiciones orales de los pueblos originarios son parte valiosa de nuestra herencia cultural." },
+      { topic:"Pueblos Originarios", q:"¿Qué significa que el conocimiento mapuche-williche haya sido 'transmitido de manera oral'?", opts:["Que se ha enseñado de generación en generación mediante la palabra hablada y la práctica comunitaria.","Que solo estaba escrito en computadores antiguos.","Que nunca se enseñó a los jóvenes.","Que proviene de otro continente."], ans:0, exp:"La tradición oral es el medio histórico por el cual los pueblos originarios preservan su cultura." },
+      { topic:"Medicina Mapuche", q:"¿Cuál es el nombre de la autoridad espiritual y sanadora tradicional del pueblo mapuche?", opts:["Machi.","Faraón.","Samurái.","Cónsul."], ans:0, exp:"La o el Machi cumple un rol fundamental en la salud espiritual y física mapuche." },
+      { topic:"Patrimonio", q:"¿Cuál es la diferencia principal entre patrimonio cultural y patrimonio natural?", opts:["El cultural es creado o heredado por las sociedades humanas; el natural son paisajes y ecosistemas de la naturaleza.","No existe ninguna diferencia.","El natural lo construyen los arquitectos.","El cultural solo incluye volcanes."], ans:0, exp:"Patrimonio cultural = creaciones y tradiciones humanas; Patrimonio natural = reservas, parques y monumentos naturales." },
+      { topic:"Patrimonio Cultural", q:"El patrimonio cultural se divide en material (tangible) e inmaterial (intangible). ¿Cuál es un ejemplo de patrimonio INMATERIAL?", opts:["La medicina tradicional mapuche, las leyendas, danzas y cantos populares.","Un edificio histórico de piedra.","Una vasija de cerámica.","Un puente ferroviario."], ans:0, exp:"Las tradiciones vivas, saberes, música y lengua son patrimonio cultural inmaterial." },
+      { topic:"Pueblos Originarios", q:"¿Qué pueblo originario habita tradicionalmente el altiplano y valles del norte de Chile (Arica, Tarapacá)?", opts:["Aymara (y Lickanantay / Atacameño).","Selk'nam.","Yagán.","Chono."], ans:0, exp:"Los pueblos Aymara y Lickanantay desarrollaron culturas agrícolas y pastoriles en el norte." },
+      { topic:"Pueblos Originarios", q:"¿Qué pueblo originario desarrolló una cultura polinésica única con moáis en la isla más occidental de Chile?", opts:["El pueblo Rapa Nui.","El pueblo Diaguita.","El pueblo Kawésqar.","El pueblo Picunche."], ans:0, exp:"El pueblo Rapa Nui creó los célebres moáis y su propia lengua y cosmovisión." },
+      { topic:"Pueblos Originarios", q:"¿Qué pueblos originarios fueron canoeros nómades de los canales y fiordos de la Zona Austral?", opts:["Chonos, Kawésqar y Yaganes.","Atacameños y Diaguitas.","Mapuches y Picunches.","Aymaras y Quechuas."], ans:0, exp:"Chonos, Kawésqar y Yaganes navegaron los fríos canales australes." },
+      { topic:"Pueblos Originarios", q:"¿Qué pueblo originario del Norte Chico destacó por su alfarería geométrica (jarros pato) y agricultura en terrazas?", opts:["El pueblo Diaguita.","El pueblo Selk'nam.","El pueblo Yagán.","El pueblo Rapa Nui."], ans:0, exp:"Los Diaguitas fueron maestros ceramistas de los valles transversales." },
+      { topic:"Interculturalidad", q:"En la noticia de Río Negro, el Servicio de Salud incorporó la medicina mapuche a las atenciones de la red pública. Esto es un ejemplo de:", opts:["Respeto intercultural y valoración de la diversidad.","Eliminación de los hospitales.","Prohibición de la ciencia moderna.","Discriminación cultural."], ans:0, exp:"La salud intercultural integra saberes ancestrales y medicina moderna." },
+      { topic:"Lenguas Originarias", q:"¿Cómo se denomina la lengua tradicional del pueblo mapuche?", opts:["Mapudungun.","Quechua.","Guaraní.","Aymara."], ans:0, exp:"Mapudungun significa 'el hablar de la tierra'." },
+      { topic:"Patrimonio Material", q:"¿Cuál de los siguientes lugares de Chile es Patrimonio de la Humanidad (UNESCO) por su arquitectura en madera?", opts:["Las Iglesias de Chiloé.","El Desierto de Atacama.","El Estrecho de Magallanes.","El Río Mapocho."], ans:0, exp:"Las iglesias patrimoniales de Chiloé destacan por su carpintería tradicional." },
+      { topic:"Patrimonio Natural", q:"¿Cuál de los siguientes corresponde a patrimonio NATURAL de Chile?", opts:["Los parques nacionales, glaciares y bosques nativos protegidos.","La cueca chilena.","Las empanadas de pino.","El libro sobre medicina mapuche."], ans:0, exp:"Los ecosistemas y formaciones naturales protegidas son patrimonio natural." },
+      { topic:"Identidad Chilena", q:"La sociedad chilena actual es fruto del mestizaje y encuentro cultural principalmente entre:", opts:["Pueblos originarios, españoles y aportes de inmigrantes posteriores.","Únicamente astronautas.","Solo habitantes de la Antártica.","Exclusivamente pueblos europeos del norte."], ans:0, exp:"El mestizaje dio origen a gran parte de nuestras costumbres, palabras y gastronomía." },
+      { topic:"Vocabulario", q:"Palabras cotidianas en Chile como 'guagua', 'pololo', 'cancha', 'charqui' y 'palta' provienen de:", opts:["Lenguas de pueblos originarios (mapudungun y quechua).","El idioma japonés moderno.","El latín medieval exclusivamente.","El inglés técnico."], ans:0, exp:"Nuestro español chileno conserva cientos de voces indígenas." },
+      { topic:"Cosmovisión", q:"¿Qué celebración mapuche marca el año nuevo indígena en el solsticio de invierno (junio)?", opts:["We Tripantu.","Fiesta de la Vendimia.","Halloween.","Año Nuevo Chino."], ans:0, exp:"El We Tripantu celebra la nueva salida del sol y renovación de la naturaleza." },
+      { topic:"Cosmovisión", q:"¿Qué significa 'Wallmapu' en la cultura mapuche?", opts:["El territorio ancestral y universo mapuche.","Un tipo de embarcación.","Una herramienta agrícola.","Un instrumento musical."], ans:0, exp:"Wallmapu designa el territorio histórico y espacio cultural mapuche." },
+      { topic:"Herencia Cultural", q:"¿Por qué es fundamental publicar libros y registrar los conocimientos tradicionales de los pueblos originarios?", opts:["Para preservarlos, difundirlos y evitar que se pierdan con el paso del tiempo.","Para prohibir que los niños los lean.","Para reemplazar todas las escuelas.","Para vender el patrimonio al extranjero."], ans:0, exp:"El registro escrito complementa la tradición oral y fortalece la memoria cultural." },
+      { topic:"Derechos Indígenas", q:"El Convenio 169 de la OIT, ratificado por Chile, protege:", opts:["Los derechos culturales, territoriales y de consulta de los pueblos indígenas.","El comercio de armas.","La pesca industrial extranjera.","Los monopolios comerciales."], ans:0, exp:"Garantiza el respeto a la identidad y participación de los pueblos originarios." },
+      { topic:"Cultura", q:"¿Qué instrumento musical de viento es emblemático en las ceremonias mapuches?", opts:["La trutruca (junto al kultrún de percusión).","El violín eléctrico.","El saxofón.","La gaita escocesa."], ans:0, exp:"Kultrún, trutruca y pifilca son instrumentos tradicionales mapuches." },
+      { topic:"Herencia", q:"En el texto de Río Negro, la comunidad 'Williche' corresponde a:", opts:["La rama sur del pueblo mapuche ('gente del sur').","Un pueblo europeo del siglo XX.","Una empresa minera.","Un partido político."], ans:0, exp:"Williche significa 'gente del sur' en mapudungun." },
+      { topic:"Patrimonio", q:"Los geoglifos de Pintados y las momias Chinchorro en el norte de Chile son testimonio de:", opts:["La riqueza arqueológica y cultural milenaria de los pueblos originarios.","Construcciones del siglo XXI.","Invasiones vikingas.","Fábricas modernas."], ans:0, exp:"La cultura Chinchorro realizó las momificaciones artificiales más antiguas del mundo." },
+      { topic:"Convivencia", q:"¿Cómo podemos cuidar y valorar el patrimonio cultural en nuestra vida diaria?", opts:["Respetando monumentos, aprendiendo sobre nuestras raíces y evitando rayados o daños.","Rayando edificios históricos.","Destruyendo sitios arqueológicos.","Despreciando las tradiciones locales."], ans:0, exp:"El cuidado del patrimonio fortalece nuestra identidad y memoria histórica." },
+      { topic:"Cultura", q:"La minga chilota (traslado colectivo de casas o trabajos comunitarios) es una herencia cultural basada en:", opts:["La solidaridad y cooperación comunitaria.","La competencia individualista.","El trabajo forzado.","El comercio internacional."], ans:0, exp:"La minga refleja la tradición solidaria de Chiloé." },
+      { topic:"Herbolaria", q:"En la medicina tradicional mapuche, el 'lawen' se refiere a:", opts:["Las hierbas y remedios naturales utilizados para sanar.","Una espada de hierro.","Un barco de vela.","Una moneda de oro."], ans:0, exp:"El conocimiento del lawen (plantas medicinales) es parte esencial de la salud mapuche." },
+      { topic:"Identidad", q:"¿Qué bailes tradicionales forman parte del folclore y patrimonio cultural chileno?", opts:["La cueca, el trote nortino, el sau-sau y la trastrasera.","El flamenco y la jota aragonesa únicamente.","El tango argentino exclusivamente.","El vals vienés."], ans:0, exp:"Cada zona de Chile posee danzas folclóricas que reflejan su historia cultural." },
+      { topic:"Patrimonio", q:"¿Qué organismo internacional declara ciertos sitios como 'Patrimonio de la Humanidad'?", opts:["La UNESCO.","La FIFA.","La OTAN.","La OPEP."], ans:0, exp:"La UNESCO protege el patrimonio cultural y natural de valor universal." },
+      { topic:"Diversidad", q:"Reconocer que Chile es un país multicultural significa aceptar que:", opts:["Conviven diversas culturas y pueblos con igual dignidad y derechos.","Solo existe una forma válida de vivir.","Las culturas indígenas desaparecieron por completo.","No hay tradiciones regionales."], ans:0, exp:"La diversidad cultural enriquece la identidad nacional." },
+      { topic:"Patrimonio", q:"Valparaíso (barrio puerto), Sewell y las oficinas salitreras Humberstone y Santa Laura son:", opts:["Sitios chilenos declarados Patrimonio de la Humanidad.","Islas de la Antártica.","Volcanes activos.","Parques acuáticos."], ans:0, exp:"Representan hitos históricos, urbanos e industriales de Chile." },
+      { topic:"Síntesis Cultural", q:"El estudio de la medicina mapuche en Río Negro demuestra que la herencia cultural:", opts:["Sigue viva y aporta soluciones reales al bienestar de las comunidades actuales.","Solo sirve como adorno en museos cerrados.","No tiene relación con la salud.","Pertenece únicamente al pasado lejano."], ans:0, exp:"El patrimonio inmaterial es saber vivo que dialoga con el presente." }
+    ]
+  },
+  {
+    id: 7,
+    title: "Etapa 7: Causas de la Independencia de Chile",
+    rank: "RANGO 7: ESTRATEGA DE LA ILUSTRACIÓN",
+    desc: "Causas externas (Independencia de EE.UU., Revolución Francesa, Ilustración) e internas (descontento criollo, monopolio).",
+    questions: [
+      { topic:"Causas Externas", q:"De las siguientes opciones, ¿cuál corresponde a una CAUSA EXTERNA de la Independencia de Chile?", opts:["La Independencia de Estados Unidos (1776).","La mala administración interna de los gobernadores locales.","El descontento de los criollos chilenos.","La ambición de los vecinos de Santiago."], ans:0, exp:"La Independencia de EE.UU. demostró que una colonia americana podía emanciparse y crear una república." },
+      { topic:"Causas Externas", context:"Analiza las siguientes afirmaciones sobre la Independencia de Chile: I. La Revolución Francesa. II. La influencia de ideas ilustradas. III. La Independencia de Estados Unidos. IV. Poseían una economía de libre mercado.", q:"¿Cuáles de ellas fueron las principales causas externas de la Independencia de Chile?", opts:["I - II - III.","II - III - IV.","II - III.","I - II."], ans:0, exp:"La Revolución Francesa, la Ilustración y la Independencia de EE.UU. fueron causas externas; España imponía monopolio comercial, no libre mercado." },
+      { topic:"Causas Internas", q:"¿Cuál de las siguientes situaciones corresponde a una CAUSA INTERNA de la Independencia de Chile?", opts:["El descontento criollo por ser postergados de los altos cargos públicos y el monopolio comercial español.","La invasión de Napoleón Bonaparte a España.","La Revolución Francesa de 1789.","La Independencia de las 13 colonias norteamericanas."], ans:0, exp:"Los criollos (hijos de españoles nacidos en América) tenían riqueza e instrucción pero no podían acceder a los mayores cargos políticos." },
+      { topic:"Ilustración", q:"¿Qué postulaban las 'ideas ilustradas' del siglo XVIII que influyeron en los patriotas americanos?", opts:["La razón, la igualdad ante la ley, la soberanía popular y la división de poderes del Estado.","El poder absoluto de los reyes por derecho divino.","La prohibición de leer libros y periódicos.","El cierre de todas las escuelas."], ans:0, exp:"Pensadores como Montesquieu, Rousseau y Voltaire cuestionaron el absolutismo monárquico." },
+      { topic:"Detonante 1808", q:"¿Qué hecho ocurrido en España en 1808 fue el detonante directo para formar juntas de gobierno en América?", opts:["La invasión de Napoleón Bonaparte a España y la captura del rey Fernando VII.","El descubrimiento de América por Cristóbal Colón.","La caída del Imperio Romano.","La Primera Guerra Mundial."], ans:0, exp:"Al quedar cautivo el rey Fernando VII, los americanos invocaron el principio de retroversión de la soberanía al pueblo." },
+      { topic:"Monopolio Comercial", q:"¿En qué consistía el 'monopolio comercial' impuesto por España a sus colonias como Chile?", opts:["América solo podía comerciar con España, comprando caro y vendiendo barato sus materias primas.","Chile podía comerciar libremente con Inglaterra, Francia y China.","No existían impuestos ni aduanas.","Los criollos fijaban los precios mundiales."], ans:0, exp:"El monopolio restringía el desarrollo económico criollo y fomentaba el contrabando." },
+      { topic:"Causas Internas", q:"¿Quiénes eran los 'criollos' en la sociedad colonial chilena?", opts:["Los hijos de españoles nacidos en territorio americano.","Los funcionarios enviados directamente desde España (peninsulares).","Los esclavos traídos de África.","Los navegantes ingleses."], ans:0, exp:"Los criollos lideraron el proceso emancipador al sentirse discriminados frente a los peninsulares." },
+      { topic:"Revolución Francesa", q:"¿Qué documento de la Revolución Francesa (1789) inspiró a los líderes independentistas de Chile?", opts:["La Declaración de los Derechos del Hombre y del Ciudadano.","El Tratado de Tordesillas.","La Ley de Colonización de 1845.","La Constitución Moralista de 1823."], ans:0, exp:"Proclamaba libertad, igualdad y soberanía nacional." },
+      { topic:"Causas Internas", q:"Además de la postergación política y el monopolio comercial, ¿qué otra causa interna fortaleció el deseo de autonomía?", opts:["El surgimiento de una identidad o sentimiento nacional de pertenencia a la tierra chilena.","El apoyo total al rey absolutista.","La abundancia de cargos públicos para los criollos.","El cierre de la Real Universidad de San Felipe."], ans:0, exp:"Los criollos comenzaron a identificarse con su patria americana más que con España." },
+      { topic:"Causas Externas", q:"¿Qué principio político justificó la creación de la Primera Junta Nacional de Gobierno el 18 de septiembre de 1810?", opts:["Si el rey está cautivo, la soberanía vuelve al pueblo para autogobernarse mientras dure su ausencia.","Que Napoleón debía gobernar Chile.","Que debía abolirse toda autoridad en el país.","Que Chile pasaba a ser colonia inglesa."], ans:0, exp:"La doctrina tradicional española establecía que en ausencia del monarca el poder retornaba al pueblo." },
+      { topic:"Reformas Borbónicas", q:"¿Cómo afectaron las Reformas Borbónicas del siglo XVIII a los criollos americanos?", opts:["Aumentaron los impuestos y desplazaron aún más a los criollos de los cargos administrativos.","Les entregaron independencia inmediata.","Eliminaron todos los tributos.","Les dieron el control del ejército español."], ans:0, exp:"Las reformas centralizaron el poder en funcionarios peninsulares, aumentando el malestar criollo." },
+      { topic:"Precursores", q:"¿Qué rol cumplieron los jesuitas expulsados de América (como Juan Ignacio Molina o Juan Pablo Viscardo)?", opts:["Difundieron en Europa el valor de América y escribieron cartas llamando a la emancipación.","Defendieron el absolutismo del rey de España.","Fundaron el ejército realista en Perú.","Prohibieron la imprenta."], ans:0, exp:"Sus escritos defendieron la identidad americana y la justicia de la independencia." },
+      { topic:"Independencia EE.UU.", q:"¿En qué año se declaró la Independencia de Estados Unidos, primer gran ejemplo de república independiente en América?", opts:["1776.","1810.","1818.","1833."], ans:0, exp:"El 4 de julio de 1776 las trece colonias proclamaron su independencia de Gran Bretaña." },
+      { topic:"Causas Internas", q:"¿Por qué la 'mala administración de los reinos en América' y el 'descontento criollo' son causas INTERNAS?", opts:["Porque se originaron dentro del propio territorio colonial americano.","Porque ocurrieron en Francia e Inglaterra.","Porque fueron causadas por terremotos.","Porque sucedieron después de 1830."], ans:0, exp:"Las causas internas nacen de las tensiones sociales, políticas y económicas dentro de América." },
+      { topic:"Sociedad Colonial", q:"En la pirámide social de la Colonia, ¿qué grupo ocupaba la cúspide política y los principales cargos de gobierno?", opts:["Los españoles peninsulares.","Los mestizos.","Los indígenas.","Los afrodescendientes."], ans:0, exp:"Los peninsulares monopolizaban virreinatos, gobernaciones y reales audiencias." },
+      { topic:"Ilustración", q:"¿Qué filósofo ilustrado propuso la separación de los poderes del Estado en Ejecutivo, Legislativo y Judicial?", opts:["Montesquieu.","Julio César.","Cristóbal Colón.","Pedro de Valdivia."], ans:0, exp:"Montesquieu desarrolló esta teoría en 'El espíritu de las leyes'." },
+      { topic:"Ilustración", q:"¿Qué pensador ilustrado planteó que la soberanía reside en el pueblo mediante un 'Contrato Social'?", opts:["Jean-Jacques Rousseau.","Hernán Cortés.","Diego de Almagro.","Felipe II."], ans:0, exp:"Rousseau fundamentó la soberanía popular." },
+      { topic:"Causas", q:"El contrabando con barcos ingleses, franceses y norteamericanos durante la Colonia demostraba:", opts:["La incapacidad de España para abastecer a sus colonias y la necesidad criolla de libre comercio.","Que el monopolio funcionaba a la perfección.","Que no existían puertos en Chile.","Que España permitía el comercio libre."], ans:0, exp:"El contrabando evidenció el agotamiento del sistema monopólico español." },
+      { topic:"Cabildo", q:"¿Qué institución colonial local fue el escenario donde los criollos expresaron sus demandas en 1810?", opts:["El Cabildo (especialmente el Cabildo Abierto de Santiago).","La Real Audiencia de Lima.","El Consejo de Indias en Madrid.","La Casa de Contratación."], ans:0, exp:"El Cabildo era el único organismo con representación vecinal criolla." },
+      { topic:"Juntas", q:"Antes de Chile (18 de septiembre de 1810), ¿en qué ciudades americanas también se formaron juntas de gobierno ese mismo año?", opts:["Caracas, Buenos Aires, Bogotá y Quito.","Nueva York, Londres y París.","Tokio, Pekín y Seúl.","Madrid, Lisboa y Roma."], ans:0, exp:"1810 fue un año de movimientos juntistas simultáneos en Hispanoamérica." },
+      { topic:"Causas", q:"¿Cuál era la postura inicial de la mayoría de los integrantes de la Primera Junta de Gobierno en 1810?", opts:["Fidelidad al rey cautivo Fernando VII y autonomía temporal (fidelismo), aunque un sector buscaba la independencia total.","Anexar Chile a Francia.","Restaurar el Imperio Inca.","Declarar la guerra a Argentina."], ans:0, exp:"Comenzó como un movimiento autonomista fiel al rey, evolucionando rápidamente hacia la independencia absoluta." },
+      { topic:"Prensa", q:"¿Cómo se difundieron las ideas ilustradas y patriotas en Chile durante la Patria Vieja?", opts:["A través de la imprenta y el primer periódico nacional, 'La Aurora de Chile' (1812).","Mediante transmisiones de televisión.","Por internet satelital.","Por cartas enviadas solo a España."], ans:0, exp:"Fray Camilo Henríquez dirigió 'La Aurora de Chile' para difundir los ideales emancipadores." },
+      { topic:"Bandos", q:"Durante el proceso de Independencia, ¿cómo se llamó al bando que defendía la autoridad del Rey de España?", opts:["Realistas.","Patriotas.","Pipiolos.","Federalistas."], ans:0, exp:"Los realistas lucharon por mantener el dominio de la monarquía española." },
+      { topic:"Bandos", q:"¿Cómo se denominó al bando que luchó por la libertad y soberanía de Chile?", opts:["Patriotas.","Realistas.","Peninsulares.","Absolutistas."], ans:0, exp:"Los patriotas impulsaron las reformas y la independencia definitiva." },
+      { topic:"Causas Externas", q:"¿Por qué la captura de Fernando VII por Napoleón debilitó la autoridad colonial en América?", opts:["Porque sin rey legítimo en el trono, los gobernadores españoles perdieron respaldo y legitimidad.","Porque Fernando VII viajó a vivir a Santiago.","Porque Napoleón abolió los impuestos en Chile.","Porque España vendió Chile a Portugal."], ans:0, exp:"La crisis de la monarquía española abrió el camino al autogobierno americano." },
+      { topic:"Causas Internas", q:"La rivalidad entre criollos y peninsulares se debía principalmente a:", opts:["La desigualdad en el acceso a altos cargos políticos, militares y eclesiásticos.","Diferencias de idioma entre ellos.","Que los criollos vivían en Europa.","Que los peninsulares eran indígenas."], ans:0, exp:"Los criollos exigían igualdad política y participación en el gobierno." },
+      { topic:"Educación Colonial", q:"El acceso de jóvenes criollos acomodados a viajes y libros prohibidos en Europa les permitió:", opts:["Conocer de primera mano las ideas de la Ilustración y la Revolución Francesa.","Aprender a construir pirámides.","Convertirse en virreyes de España.","Evitar cualquier idea política."], ans:0, exp:"Líderes como O'Higgins, Carrera y San Martín conocieron las ideas liberales en Europa." },
+      { topic:"Síntesis", q:"¿Cuál fue el efecto combinado de las causas externas e internas en Chile hacia 1810?", opts:["Crearon las condiciones para iniciar el proceso de Independencia nacional.","Consolidaron el poder absoluto del rey por otros 500 años.","Eliminaron el comercio exterior.","Provocaron la vuelta al sistema feudal."], ans:0, exp:"Ambos factores convergieron para desatar la emancipación." },
+      { topic:"Concepto", q:"En Historia, llamamos 'multicausalidad' de la Independencia a:", opts:["El hecho de que un gran proceso histórico es provocado por múltiples causas (políticas, económicas, sociales e ideológicas).","Que existió una sola causa aislada.","Que nada tiene explicación histórica.","Que todo ocurrió por azar en un día."], ans:0, exp:"Todo proceso histórico complejo responde a múltiples causas interrelacionadas." },
+      { topic:"Cierre Etapa", q:"El paso desde el descontento colonial hacia la formación de juntas en 1810 marca el inicio de:", opts:["La Patria Vieja y el camino hacia la Independencia de Chile.","La Conquista española.","La República Conservadora.","La Guerra del Pacífico."], ans:0, exp:"Con la Primera Junta de 1810 comienza formalmente el proceso independentista." }
+    ]
+  },
+  {
+    id: 8,
+    title: "Etapa 8: Proceso de Independencia y Ejército Libertador",
+    rank: "RANGO 8: COMANDANTE DE LOS ANDES",
+    desc: "Patria Vieja, Reconquista, Patria Nueva, Ejército Libertador de Los Andes, Chacabuco, Talca 1818 y Maipú.",
+    questions: [
+      { topic:"Ejército Libertador", context:"'Grupo militar creado por fuerzas patriotas chilenas y argentinas con el objetivo de aunar voluntades para derrotar al ejército español en Chile y luego al Virreinato del Perú.'", q:"¿A qué fuerza militar histórica se refiere este texto?", opts:["Ejército Libertador de Los Andes.","Ejército Realista.","Ejército Lautarista.","Ejército O'Higginista exclusivo."], ans:0, exp:"El Ejército Libertador de Los Andes, organizado por José de San Martín y Bernardo O'Higgins en Mendoza, liberó Chile y luego marchó al Perú." },
+      { topic:"Etapas Independencia", visual:"lineaTiempo", context:"Observa la línea de tiempo: 1810-1814 Patria Vieja (Primera Junta a Desastre de Rancagua), 1814-1817 Reconquista, 1817-1823 Patria Nueva (Batalla de Chacabuco a Renuncia de O'Higgins). El 12 de febrero de 1818 en Talca se proclama la Independencia.", q:"¿En qué período de la Independencia es declarada formalmente la Independencia de Chile?", opts:["Patria Nueva.","Reconquista.","Patria Vieja.","Conquista."], ans:0, exp:"La proclamación de la Independencia el 12 de febrero de 1818 ocurrió durante la Patria Nueva (1817-1823)." },
+      { topic:"Patria Vieja", q:"¿Qué hechos marcan el inicio y el fin de la PATRIA VIEJA (1810 - 1814)?", opts:["Inicia con la Primera Junta Nacional de Gobierno (1810) y termina con el Desastre de Rancagua (1814).","Inicia con Chacabuco y termina con Maipú.","Inicia con la llegada de Almagro y termina con Valdivia.","Inicia en 1830 y termina en 1861."], ans:0, exp:"Tras la derrota patriota en Rancagua en octubre de 1814 se restaura el dominio español." },
+      { topic:"Patria Vieja", q:"¿Qué líder patriota gobernó durante gran parte de la Patria Vieja impulsando los primeros símbolos patrios, el Reglamento Constitucional de 1812 y el Instituto Nacional?", opts:["José Miguel Carrera.","Mariano Osorio.","Casimiro Marcó del Pont.","Diego Portales."], ans:0, exp:"José Miguel Carrera lideró las reformas emblemáticas de la Patria Vieja." },
+      { topic:"Reconquista", q:"¿Qué ocurrió en Chile durante el período de la RECONQUISTA (1814 - 1817)?", opts:["Se restauró el poder español, se abolieron las reformas patriotas y se persiguió a los criollos.","Se firmó la Constitución de 1833.","Chile conquistó Europa.","Se creó la Ley de Colonización de 1845."], ans:0, exp:"Los gobernadores realistas Mariano Osorio y Marcó del Pont ejercieron una dura represión." },
+      { topic:"Reconquista", q:"¿Qué patriota chileno lideró la resistencia clandestina y guerrillas en la zona central durante la Reconquista?", opts:["Manuel Rodríguez.","Pedro de Valdivia.","Manuel Montt.","Arturo Prat."], ans:0, exp:"Manuel Rodríguez organizó montoneras y espionaje para distraer a las tropas realistas antes del cruce de los Andes." },
+      { topic:"Cruce de los Andes", q:"¿En qué ciudad argentina se preparó el Ejército Libertador de Los Andes antes de cruzar la cordillera hacia Chile?", opts:["Mendoza.","Buenos Aires.","Córdoba.","Ushuaia."], ans:0, exp:"En el campamento de El Plumerillo (Mendoza), San Martín y O'Higgins organizaron el ejército." },
+      { topic:"Batallas", q:"¿Qué batalla ocurrida el 12 de febrero de 1817 permitió a los patriotas recuperar Santiago e iniciar la Patria Nueva?", opts:["Batalla de Chacabuco.","Desastre de Rancagua.","Batalla de Cancha Rayada.","Combate Naval de Iquique."], ans:0, exp:"El triunfo en la cuesta de Chacabuco abrió las puertas de Santiago al Ejército Libertador." },
+      { topic:"Patria Nueva", q:"Tras la victoria en Chacabuco, ¿quién asumió el cargo de Director Supremo de Chile?", opts:["Bernardo O'Higgins.","José de San Martín.","Mateo de Toro y Zambrano.","Ramón Freire."], ans:0, exp:"San Martín declinó el mando y el cabildo designó a Bernardo O'Higgins como Director Supremo." },
+      { topic:"Independencia", q:"¿En qué ciudad y fecha Bernardo O'Higgins firmó y proclamó solemnemente el Acta de Independencia de Chile?", opts:["En Talca, el 12 de febrero de 1818.","En Arica, el 21 de mayo de 1879.","En Concepción, el 18 de septiembre de 1810.","En Punta Arenas, el 1 de enero de 1845."], ans:0, exp:"El 12 de febrero de 1818, primer aniversario de Chacabuco, se proclamó la Independencia." },
+      { topic:"Batallas", q:"¿Qué batalla ocurrida el 5 de abril de 1818 selló definitivamente la Independencia de Chile (recordada por el abrazo entre San Martín y O'Higgins)?", opts:["Batalla de Maipú.","Batalla de Yungay.","Batalla de Lircay.","Desastre de Curalaba."], ans:0, exp:"La victoria de Maipú aseguró de manera irreversible la emancipación chilena." },
+      { topic:"Logia Lautarina", q:"¿Qué organización secreta integrada por San Martín y O'Higgins coordinó la estrategia continental de independencia sudamericana?", opts:["La Logia Lautarina.","La Real Audiencia.","El Tribunal del Consulado.","La Casa de Moneda."], ans:0, exp:"Su objetivo era liberar Chile y luego el Virreinato del Perú." },
+      { topic:"Expedición al Perú", q:"Una vez consolidada la Independencia de Chile, ¿qué gran campaña organizó el gobierno de O'Higgins junto a San Martín en 1820?", opts:["La Expedición Libertadora del Perú.","La conquista de México.","La guerra contra Estados Unidos.","La exploración del Polo Norte."], ans:0, exp:"Chile financió y equipó la escuadra y ejército que liberó al Perú." },
+      { topic:"Obras O'Higgins", q:"¿Cuál de estas obras se realizó durante el gobierno de Bernardo O'Higgins en la Patria Nueva?", opts:["Creación de la Escuela Militar, la Primera Escuadra Nacional, el Cementerio General y abolición de títulos de nobleza.","Construcción del Metro de Santiago.","Creación de la televisión pública.","Firma del Tratado de Paz con Japón."], ans:0, exp:"O'Higgins sentó bases institucionales de la nueva república." },
+      { topic:"Abdicación", q:"¿En qué año renunció (abdicó) Bernardo O'Higgins al cargo de Director Supremo, poniendo fin a la Patria Nueva?", opts:["1823.","1810.","1814.","1851."], ans:0, exp:"En enero de 1823 O'Higgins abdicó para evitar una guerra civil." },
+      { topic:"Patria Vieja", q:"¿Quién presidió la Primera Junta Nacional de Gobierno el 18 de septiembre de 1810?", opts:["Mateo de Toro y Zambrano.","Bernardo O'Higgins.","Diego Portales.","Mariano Egaña."], ans:0, exp:"Mateo de Toro y Zambrano era el gobernador interino de avanzada edad elegido presidente de la Junta." },
+      { topic:"Patria Vieja", q:"¿Qué ley importante sobre la esclavitud se aprobó en 1811 durante la Patria Vieja (impulsada por Manuel de Salas)?", opts:["La Ley de Libertad de Vientres (declaró libres a los hijos de esclavos nacidos en Chile).","La reinstauración de la esclavitud perpetua.","La prohibición de la agricultura.","La creación de títulos de nobleza."], ans:0, exp:"Chile fue pionero en América al aprobar la libertad de vientres en 1811." },
+      { topic:"Reconquista", q:"¿Qué institución colonial repressiva restableció el gobernador Marcó del Pont durante la Reconquista para perseguir patriotas?", opts:["El Tribunal de Vindicación y los Talaveras de la Reina.","El Instituto Nacional.","La Biblioteca Nacional.","El Congreso Nacional."], ans:0, exp:"Los Talaveras ejercieron dura vigilancia sobre los patriotas en Santiago." },
+      { topic:"Patria Nueva", q:"¿Por qué la aristocracia criolla terminó oponiéndose al gobierno de Bernardo O'Higgins hacia 1822?", opts:["Por la abolición de títulos de nobleza y mayorazgos, autoritarismo y la Constitución de 1822.","Porque O'Higgins quería devolver Chile a España.","Porque eliminó el ejército.","Porque se mudó a Europa en 1817."], ans:0, exp:"Sus reformas sociales y la concentración de poder le restaron apoyo de la aristocracia." },
+      { topic:"Escuadra Nacional", q:"¿Qué marino escocés fue contratado por Chile para comandar la Primera Escuadra Nacional y tomar Valdivia?", opts:["Lord Thomas Cochrane.","Cristóbal Colón.","Francis Drake.","Hernando de Magallanes."], ans:0, exp:"Lord Cochrane obtuvo victorias navales decisivas en el Pacífico." },
+      { topic:"Cronología", q:"Ordena cronológicamente los tres períodos de la Independencia de Chile:", opts:["1° Patria Vieja (1810-1814), 2° Reconquista (1814-1817), 3° Patria Nueva (1817-1823).","1° Patria Nueva, 2° Patria Vieja, 3° Reconquista.","1° Reconquista, 2° Patria Nueva, 3° Patria Vieja.","1° Patria Vieja, 2° Patria Nueva, 3° Reconquista."], ans:0, exp:"Patria Vieja -> Reconquista -> Patria Nueva es la secuencia histórica correcta." },
+      { topic:"Símbolos Patrios", q:"Durante la Patria Nueva (1817) se diseñó la actual bandera chilena, conocida como:", opts:["La Bandera de la Estrella Solitaria.","La Bandera de la Patria Vieja (azul, blanco y amarillo).","La Bandera de Transición.","El estandarte real español."], ans:0, exp:"La bandera actual debutó oficialmente en el juramento de la Independencia en febrero de 1818." },
+      { topic:"Batallas", q:"¿Qué sorpresa nocturna sufrieron los patriotas en marzo de 1818, días antes de la victoria definitiva de Maipú?", opts:["La Sorpresa de Cancha Rayada.","El Combate de Angamos.","La Toma del Morro de Arica.","La Batalla de Huamachuco."], ans:0, exp:"En Cancha Rayada O'Higgins fue herido en un brazo, pero el ejército logró reorganizarse para vencer en Maipú." },
+      { topic:"Ejército Libertador", q:"¿Por qué fue indispensable la alianza entre chilenos y argentinos en el Ejército Libertador de Los Andes?", opts:["Porque los realistas controlaban Chile desde el Virreinato del Perú y se requería una fuerza conjunta para vencerlos.","Porque no existían soldados en Sudamérica.","Porque Argentina quería anexar Chile.","Porque España ya se había rendido en 1810."], ans:0, exp:"La estrategia continental de San Martín y O'Higgins entendía que la libertad de Chile y Argentina dependía de derrotar el foco realista en Perú." },
+      { topic:"Patria Vieja", q:"¿Qué institución educativa fundada en 1813 durante la Patria Vieja formó a generaciones de líderes republicanos?", opts:["El Instituto Nacional.","La Universidad Católica.","La Escuela de Aviación.","El Museo de Historia Natural de Londres."], ans:0, exp:"El Instituto Nacional fue creado en 1813 para impulsar la educación republicana." },
+      { topic:"Patria Vieja", q:"¿Qué institución cultural creada en 1813 abrió el acceso público a los libros en Chile?", opts:["La Biblioteca Nacional.","El Banco del Estado.","La Bolsa de Comercio.","El Estadio Nacional."], ans:0, exp:"La Biblioteca Nacional nació en 1813 bajo el lema de ilustrar a los ciudadanos." },
+      { topic:"Independencia", q:"El Acta de Independencia de Chile proclamada en 1818 declaró que Chile pasaba a ser:", opts:["Un Estado libre, independiente y soberano.","Una provincia del Virreinato del Perú.","Una colonia de Francia.","Un reino gobernado por Inglaterra."], ans:0, exp:"Proclamó la soberanía plena de la nación chilena." },
+      { topic:"Protagonistas", q:"¿Qué figura histórica es reconocida como 'Padre de la Patria' y primer Director Supremo que consolidó la Independencia?", opts:["Bernardo O'Higgins.","Diego Portales.","Manuel Montt.","Pedro Aguirre Cerda."], ans:0, exp:"Bernardo O'Higgins encabezó la emancipación y organización inicial de la República." },
+      { topic:"Reconquista", q:"¿Hacia dónde debieron huir miles de patriotas chilenos tras el Desastre de Rancagua en octubre de 1814?", opts:["Hacia Mendoza (Argentina), cruzando la Cordillera de los Andes.","Hacia Madrid (España).","Hacia Lima (Perú).","Hacia Tokio (Japón)."], ans:0, exp:"En Mendoza fueron acogidos por José de San Martín para formar el Ejército Libertador." },
+      { topic:"Síntesis Independencia", q:"El proceso de Independencia de Chile (1810-1823) transformó al país de:", opts:["Una colonia de la monarquía española a una república independiente.","Una república a una colonia europea.","Un imperio asiático a una provincia.","Una isla deshabitada a un virreinato."], ans:0, exp:"Chile conquistó su soberanía política tras 13 años de luchas y reformas." }
+    ]
+  },
+  {
+    id: 9,
+    title: "Etapa 9: Ensayos Constitucionales y República Conservadora",
+    rank: "RANGO 9: ARQUITECTO DE LA REPÚBLICA",
+    desc: "Aprendizaje político (1823-1830), Constitución Moralista (1823), Federal (1826), Liberal (1828), Diego Portales y 1833.",
+    questions: [
+      { topic:"Ensayos Constitucionales", context:"Posterior a la consolidación de la Independencia, Chile vivió un período denominado 'aprendizaje político' o 'ensayos constitucionales' (1823-1830), redactándose varias constituciones.", q:"¿Cómo se denominó la constitución de 1823 (redactada por Juan Egaña) que se caracterizó por regular la vida y actividad privada/moral de las personas?", opts:["Constitución Moralista.","Constitución Liberal.","Constitución Federal.","Constitución Conservadora."], ans:0, exp:"La Constitución de 1823, obra de Juan Egaña, pretendía formar ciudadanos virtuosos regulando incluso costumbres privadas, por lo que fue llamada 'Moralista'." },
+      { topic:"Diego Portales", context:"Controvertido personaje cuya principal actuación se centró en los primeros años de la 'República Conservadora'. Algunos lo consideran fundador de la institucionalidad política chilena y otros un mercader que representó el centralismo santiaguino.", q:"¿De qué personaje histórico de Chile se trata?", opts:["Diego Portales.","Bernardo O'Higgins.","Mariano Egaña.","Manuel Montt."], ans:0, exp:"Diego Portales (ministro durante el gobierno de José Joaquín Prieto) impulsó el orden autoritario, el Estado impersonal y la Constitución de 1833." },
+      { topic:"Período 1823-1830", q:"¿Por qué al período comprendido entre 1823 y 1830 se le llama también 'Organización de la República' o 'Aprendizaje Político'?", opts:["Porque los chilenos experimentaron distintas formas de organizar el Estado y redactar constituciones tras la caída de O'Higgins.","Porque Chile volvió a ser gobernado por España.","Porque no hubo ningún presidente ni ley en esos años.","Porque se descubrió América nuevamente."], ans:0, exp:"Fue una etapa de búsqueda institucional con debates entre distintas facciones políticas." },
+      { topic:"Leyes Federales 1826", q:"¿Qué proponían las Leyes Federales de 1826 (impulsadas por José Miguel Infante)?", opts:["Dividir a Chile en 8 provincias autónomas con asambleas propias y elección local de autoridades.","Concentrar todo el poder en un rey absoluto.","Anexar Chile a Estados Unidos.","Eliminar todas las provincias del país."], ans:0, exp:"El ensayo federalista intentó descentralizar el país imitando el modelo norteamericano, pero fracasó por falta de recursos provinciales." },
+      { topic:"Constitución Liberal 1828", q:"¿Qué característica tuvo la Constitución Liberal de 1828 (redactada por José Joaquín de Mora)?", opts:["Equilibró los poderes Ejecutivo y Legislativo y amplió las libertades públicas y el derecho a voto.","Prohibió todas las elecciones.","Estableció una monarquía vitalicia.","Reguló la vestimenta privada de los ciudadanos."], ans:0, exp:"La Constitución de 1828 reflejó el ideario de los 'pipiolos' (liberales)." },
+      { topic:"Bandos Políticos", q:"¿Cómo se llamaba a los dos grandes grupos políticos enfrentados durante la década de 1820?", opts:["Pipiolos (liberales) y Pelucones (conservadores), además de federalistas y o'higginistas.","Realistas y Araucanos.","Socialistas y Demócratas Cristianos.","Capitalistas y Feudales."], ans:0, exp:"Pipiolos (reformistas liberales) y Pelucones (tradicionalistas conservadores) protagonizaron el debate político." },
+      { topic:"Guerra Civil 1829", q:"¿Qué batalla ocurrida en abril de 1830 puso fin a la guerra civil entre liberales y conservadores, dando inicio a la República Conservadora?", opts:["Batalla de Lircay.","Batalla de Chacabuco.","Batalla de Maipú.","Batalla de Yungay."], ans:0, exp:"El triunfo conservador en Lircay (1830) consolidó la hegemonía pelucona por tres décadas." },
+      { topic:"Ideario Portaliano", q:"¿Cuál era la idea central del pensamiento político de Diego Portales para lograr la estabilidad de Chile?", opts:["Un gobierno fuerte, centralizado, autoritario e impersonal, donde se obedezca a la ley y a las instituciones por sobre las personas.","La completa anarquía sin leyes.","Dividir el país en diez repúblicas independientes.","Entregar el gobierno a los militares extranjeros."], ans:0, exp:"Portales defendía el orden público y la subordinación de los caudillos a la institucionalidad." },
+      { topic:"Constitución 1833", q:"¿Qué constitución política promulgada durante la República Conservadora (redactada principalmente por Mariano Egaña) rigió en Chile por más de 90 años (hasta 1925)?", opts:["La Constitución de 1833.","La Constitución Moralista de 1823.","Las Leyes Federales de 1826.","La Constitución de Cádiz de 1812."], ans:0, exp:"La Constitución de 1833 otorgó amplias atribuciones al Presidente de la República y aseguró estabilidad institucional." },
+      { topic:"Constitución 1833", q:"Según la Constitución de 1833, ¿cómo era el derecho a sufragio (voto) en Chile?", opts:["Voto censitario: restringido a hombres mayores de 25 años (o 21 si eran casados) que supieran leer y escribir y tuvieran bienes o renta.","Voto universal para hombres y mujeres desde los 15 años.","Solo votaban los sacerdotes.","No existía ningún tipo de elección."], ans:0, exp:"El voto censitario limitaba la participación electoral a una minoría propietaria e instruida." },
+      { topic:"Presidentes Conservadores", q:"¿Quiénes fueron los tres presidentes que gobernaron durante los 'decenios' de la República Conservadora (1831-1861)?", opts:["José Joaquín Prieto, Manuel Bulnes y Manuel Montt.","Bernardo O'Higgins, José Miguel Carrera y Manuel Rodríguez.","Arturo Alessandri, Pedro Aguirre Cerda y Eduardo Frei.","Salvador Allende, Patricio Aylwin y Ricardo Lagos."], ans:0, exp:"Prieto (1831-1841), Bulnes (1841-1851) y Montt (1851-1861) conformaron los tres decenios conservadores." },
+      { topic:"Constitución 1833", q:"¿Qué religión estableció la Constitución de 1833 como oficial del Estado de Chile?", opts:["La Religión Católica, Apostólica y Romana.","La libertad absoluta de cultos desde el primer artículo.","El budismo zen.","Ninguna religión."], ans:0, exp:"Establecía la religión católica como oficial con exclusión del ejercicio público de otras." },
+      { topic:"Diego Portales", q:"¿Por qué algunos historiadores criticaban a Diego Portales como representante del 'centralismo santiaguino'?", opts:["Porque concentró el poder político y económico en Santiago, debilitando la autonomía de las provincias.","Porque trasladó la capital a Punta Arenas.","Porque dividió Chile en estados federales.","Porque abolió los impuestos en Santiago."], ans:0, exp:"El modelo portaliano privilegió un Estado unitario fuertemente centralizado desde la capital." },
+      { topic:"Educación y Cultura", q:"Durante el gobierno de Manuel Bulnes (1842) se fundó una institución clave para la educación superior y la cultura nacional:", opts:["La Universidad de Chile (siendo su primer rector Andrés Bello).","La Real Audiencia.","La Primera Junta de Gobierno.","El Congreso de Tucumán."], ans:0, exp:"Andrés Bello impulsó la Universidad de Chile y el desarrollo intelectual de la década de 1840." },
+      { topic:"Guerra Confederación", q:"¿Qué conflicto bélico enfrentó Chile entre 1836 y 1839, impulsado por Diego Portales para evitar una amenaza comercial y geopolítica en el Pacífico?", opts:["La Guerra contra la Confederación Perú-Boliviana.","La Guerra de Independencia de Estados Unidos.","La Segunda Guerra Mundial.","La Guerra de los Cien Años."], ans:0, exp:"La victoria chilena en Yungay (1839) consolidó el prestigio nacional." },
+      { topic:"Diego Portales", q:"¿Cómo murió Diego Portales en junio de 1837?", opts:["Fue fusilado durante un motín militar en Quillota mientras revistaba tropas.","Murió de anciano en Europa.","Falleció en la Batalla de Maipú en 1818.","Fue elegido presidente en 1861."], ans:0, exp:"El motín de Quillota terminó con su asesinato, lo que paradójicamente fortaleció el apoyo al gobierno." },
+      { topic:"Ensayos", q:"¿Por qué fracasó la Constitución Moralista de 1823 en la práctica?", opts:["Porque era extremadamente compleja e impracticable pretender controlar por ley la conducta moral privada de cada ciudadano.","Porque daba demasiado poder a los ingleses.","Porque eliminó la propiedad privada.","Porque fue escrita en latín antiguo."], ans:0, exp:"La rigidez de sus normas morales la hizo inaplicable en la realidad social." },
+      { topic:"Economía", q:"¿Qué mineral descubierto en Chañarcillo (1832) impulsó fuertemente la economía durante la República Conservadora?", opts:["La plata (junto con el auge del trigo hacia California y Australia).","El uranio enriquecido.","El petróleo submarino.","Los diamantes."], ans:0, exp:"La plata de Chañarcillo y el cobre dinamizaron las finanzas fiscales." },
+      { topic:"Manuel Montt", q:"¿Qué importante obra educativa y de transporte se impulsó durante el gobierno de Manuel Montt (1851-1861)?", opts:["La Ley de Instrucción Primaria (1860), creación de miles de escuelas y los primeros ferrocarriles (Copiapó-Caldera y Santiago-Valparaíso).","La creación del internet escolar.","La construcción del Canal de Panamá.","La abolición de todas las escuelas normales."], ans:0, exp:"Manuel Montt dio un enorme impulso a la educación pública y al ferrocarril." },
+      { topic:"Cuestión del Sacristán", q:"En 1856 ocurrió un conflicto entre la Iglesia y el Estado ('Cuestión del Sacristán') que provocó:", opts:["La división del partido conservador y el surgimiento de la Fusión Liberal-Conservadora.","Una guerra con Brasil.","La independencia de Chiloé.","El regreso de Fernando VII."], ans:0, exp:"Este conflicto debilitó el autoritarismo conservador y abrió paso a la República Liberal en 1861." },
+      { topic:"Período 1823-1830", q:"¿Qué director supremo gobernó entre 1823 y 1826, logrando incorporar definitivamente el archipiélago de Chiloé a Chile (Tratado de Tantauco, 1826)?", opts:["Ramón Freire.","Diego Portales.","José Joaquín Prieto.","Mariano Osorio."], ans:0, exp:"Ramón Freire derrotó al último bastión realista en Chiloé en enero de 1826." },
+      { topic:"Constitución 1833", q:"¿Qué herramienta parlamentaria contemplaba la Constitución de 1833 para que el Congreso pudiera presionar al Presidente?", opts:["Las 'Leyes Periódicas' (aprobar anualmente el presupuesto, las contribuciones y las fuerzas armadas).","El golpe de Estado legalizado.","La expulsión automática del Presidente cada mes.","El sorteo de ministros."], ans:0, exp:"Las leyes periódicas permitieron luego la parlamentarización del sistema político." },
+      { topic:"Orden Portaliano", q:"Para Diego Portales, el 'peso de la noche' significaba:", opts:["La tendencia social a la obediencia y respeto a la autoridad establecida que ayudaba a mantener el orden.","Que estaba prohibido salir de noche en todo Chile.","Un impuesto a las velas.","Una fiesta nocturna."], ans:0, exp:"Portales creía que la tradición de obediencia facilitaba la estabilidad si había un gobierno recto." },
+      { topic:"República Conservadora", q:"En comparación con otros países latinoamericanos del siglo XIX que vivieron constantes golpes de Estado, Chile se destacó por:", opts:["Alcanzar temprana estabilidad institucional, orden fiscal y continuidad constitucional tras 1830.","Cambiar de constitución cada dos meses hasta 1900.","No tener ningún presidente electo.","Ser gobernado por monarcas europeos."], ans:0, exp:"La estabilidad institucional de 1833 fue un rasgo distintivo de Chile en Sudamérica." },
+      { topic:"Censo y Territorio", q:"Durante los gobiernos conservadores se creó la Oficina de Estadísticas y se realizó el primer censo republicano con el fin de:", opts:["Conocer la población y recursos del país para planificar políticas públicas.","Cobrar multas a los turistas.","Cerrar las fronteras indefinidamente.","Eliminar las escuelas rurales."], ans:0, exp:"Conocer la población era esencial para organizar el Estado moderno." },
+      { topic:"Ensayos", q:"¿Cuál fue el orden cronológico de los tres ensayos constitucionales entre 1823 y 1828?", opts:["1° Moralista (1823), 2° Leyes Federales (1826), 3° Liberal (1828).","1° Liberal (1823), 2° Moralista (1826), 3° Federal (1828).","1° Federal (1823), 2° Liberal (1826), 3° Moralista (1828).","1° Conservadora (1823), 2° Socialista (1826), 3° Federal (1828)."], ans:0, exp:"1823 (Moralista) -> 1826 (Federal) -> 1828 (Liberal)." },
+      { topic:"Código Civil", q:"¿Qué obra jurídica fundamental redactada por Andrés Bello se promulgó en 1855 durante el gobierno de Manuel Montt?", opts:["El Código Civil de Chile.","La Declaración de Independencia.","El Tratado de Ancón.","La Constitución de 1980."], ans:0, exp:"El Código Civil de Andrés Bello reguló las relaciones civiles y sirvió de modelo en toda América Latina." },
+      { topic:"Educación", q:"¿Qué institución fundada en 1842 bajo la dirección de Domingo Faustino Sarmiento formó a los primeros maestros primarios de Chile?", opts:["La Escuela Normal de Preceptores.","La Escuela Naval.","La Casa de Moneda.","El Museo Nacional de Bellas Artes."], ans:0, exp:"Profesionalizó la docencia primaria en el país." },
+      { topic:"Autoritarismo", q:"¿Cómo actuó el gobierno conservador frente a la oposición política y la prensa crítica durante los decenios?", opts:["Aplicó censura de prensa, estados de sitio y destierros para mantener el orden público.","Permitió rebeliones armadas sin intervenir.","Entregó el gobierno a los opositores en 1831.","Eliminó los tribunales."], ans:0, exp:"La estabilidad se mantuvo mediante un fuerte control autoritario." },
+      { topic:"Síntesis Siglo XIX", q:"El tránsito de los ensayos constitucionales (1823-1830) a la República Conservadora (1831-1861) consolidó:", opts:["Un Estado unitario, presidencialista y jurídicamente ordenado en Chile.","La fragmentación de Chile en países pequeños.","El regreso del dominio español.","La desaparición de las constituciones."], ans:0, exp:"Se sentaron las bases institucionales de la República de Chile." }
+    ]
+  },
+  {
+    id: 10,
+    title: "Etapa 10: Soberanía Territorial y Ley de Colonización 1845",
+    rank: "RANGO 10: GRAN MAESTRO DE LA HISTORIA",
+    desc: "Consolidación de fronteras en el siglo XIX, Ley de Colonización de 1845, colonización alemana en Valdivia/Llanquihue y Magallanes.",
+    questions: [
+      { topic:"Ley de Colonización 1845", context:"Finalizado el proceso de independencia y organización política en Chile durante el siglo XIX, cobró gran importancia afirmar los límites y ocupar efectivamente los territorios del sur.", q:"¿En qué consistió principalmente la Ley de Colonización de 1845 promulgada durante el gobierno de Manuel Bulnes?", opts:["Autorizó al Estado a entregar tierras fiscales en el sur de Chile (Valdivia y Llanquihue) a colonos extranjeros (principalmente alemanes) y nacionales para poblar y desarrollar la zona.","Prohibió que cualquier persona viviera al sur del río Biobío.","Vendió la Patagonia completa a potencias europeas.","Obligó a todos los habitantes de Santiago a mudarse a Arica."], ans:0, exp:"La Ley de Colonización de 1845 permitió traer inmigrantes europeos (especialmente alemanes) para poblar territorios despoblados del sur y afirmar la soberanía." },
+      { topic:"Consecuencias Colonización", q:"¿Cuál fue una de las principales CONSECUENCIAS TERRITORIALES de la Ley de Colonización de 1845?", opts:["La ocupación efectiva y consolidación de la soberanía chilena en las provincias de Valdivia, Osorno y Llanquihue.","La pérdida definitiva de la Isla de Chiloé.","La desaparición de los lagos del sur.","El traslado de la capital a Buenos Aires."], ans:0, exp:"Poblar el territorio evitó pretensiones extranjeras y conectó el sur con el resto del país." },
+      { topic:"Consecuencias Económicas", q:"¿Qué importante CONSECUENCIA ECONÓMICA produjo la llegada de colonos alemanes a Valdivia y Llanquihue tras la Ley de 1845?", opts:["El despeje de selvas y desarrollo de la agricultura, ganadería lechera, cervecerías, curtiembres, astilleros y comercio.","El abandono total de los campos agrícolas.","La extracción exclusiva de diamantes.","El cierre de todos los puertos del sur."], ans:0, exp:"Los colonos impulsaron la agroindustria, la ganadería, la industria maderera y naval." },
+      { topic:"Consecuencias Urbanas", q:"¿Qué ciudades o localidades surgieron o se refundaron gracias al proceso de colonización en torno al lago Llanquihue?", opts:["Puerto Montt, Puerto Varas y Frutillar.","Arica, Iquique y Calama.","Valparaíso, Viña del Mar y Quillota.","Rancagua, San Fernando y Curicó."], ans:0, exp:"Vicente Pérez Rosales fundó Puerto Montt (1853) y organizó asentamientos en torno al lago Llanquihue." },
+      { topic:"Consecuencias Culturales", q:"¿Qué CONSECUENCIA CULTURAL trajo la colonización alemana al sur de Chile?", opts:["Un sincretismo cultural reflejado en la arquitectura en madera, gastronomía (kuchen, cecinas), colegios e instituciones sociales.","La prohibición del idioma español en todo Chile.","La eliminación de toda tradición local.","La desaparición de las escuelas."], ans:0, exp:"La arquitectura, gastronomía y tradiciones se integraron al patrimonio cultural del sur chileno." },
+      { topic:"Consecuencias Indígenas", q:"¿Qué consecuencia negativa tuvo la expansión colonizadora sobre las comunidades indígenas (mapuche-williche) de la zona?", opts:["El desplazamiento y reducción de sus tierras ancestrales debido a la entrega de terrenos fiscales a colonos.","Les entregaron el gobierno de Santiago.","Se duplicaron sus territorios sin conflictos.","No tuvieron ningún contacto con los colonos."], ans:0, exp:"La ocupación estatal afectó la propiedad y modos de vida tradicionales de las comunidades williches." },
+      { topic:"Agente de Colonización", q:"¿Qué destacado escritor y hombre público chileno fue nombrado Agente de Colonización en 1850 y lideró el asentamiento en Llanquihue?", opts:["Vicente Pérez Rosales.","Diego Portales.","Manuel Rodríguez.","Arturo Prat."], ans:0, exp:"Vicente Pérez Rosales organizó la llegada e instalación de los colonos en Valdivia y Llanquihue." },
+      { topic:"Soberanía Austral", q:"Además de Valdivia y Llanquihue, ¿qué acción realizó el gobierno de Manuel Bulnes en 1843 para afirmar la soberanía en el extremo sur?", opts:["La toma de posesión del Estrecho de Magallanes mediante la goleta Ancud y la fundación del Fuerte Bulnes (y luego Punta Arenas en 1848).","La venta de Tierra del Fuego.","La construcción de un puente a la Antártica.","La retirada de todas las tropas del sur."], ans:0, exp:"La expedición de la goleta Ancud aseguró el control chileno del Estrecho de Magallanes." },
+      { topic:"Objetivo Soberanía", q:"¿Por qué los gobiernos de la República Conservadora se preocuparon tanto de poblar el sur y el Estrecho de Magallanes en la década de 1840?", opts:["Porque potencias europeas (como Francia e Inglaterra) mostraban interés en territorios poco poblados y la ocupación efectiva era clave para defender la soberanía.","Porque sobraba espacio en el Desierto de Atacama.","Porque querían abandonar la Zona Central.","Porque el Estrecho de Magallanes se había secado."], ans:0, exp:"En el derecho internacional del siglo XIX, la ocupación efectiva respaldaba los títulos jurídicos de soberanía." },
+      { topic:"Inmigración Alemana", q:"¿Por qué muchos ciudadanos alemanes aceptaron emigrar a Chile a mediados del siglo XIX?", opts:["Por las crisis políticas (revoluciones de 1848) y económicas en Alemania, buscando tierras, paz y libertad de culto.","Porque en Alemania no existían árboles.","Porque Chile era vecino de Alemania.","Porque iban a trabajar en minas de oro en el norte."], ans:0, exp:"Las tensiones políticas y falta de tierras en Alemania motivaron la emigración hacia el sur de Chile." },
+      { topic:"Requisitos Ley 1845", q:"¿Qué beneficios entregaba la Ley de Colonización de 1845 a las familias colonizadoras que se establecían en el sur?", opts:["Extensiones de terreno fiscal, herramientas, semillas, animales y exención temporal de impuestos.","Un palacio en Santiago y cargos de ministro.","Barcos de guerra personales.","Pensiones vitalicias sin trabajar la tierra."], ans:0, exp:"El Estado otorgaba tierra y apoyo inicial para que los colonos pudieran producir y arraigarse." },
+      { topic:"Conectividad", q:"La colonización de Valdivia y Llanquihue permitió a mediados del siglo XIX:", opts:["Unir territorialmente la zona sur continental con el archipiélago de Chiloé, superando el aislamiento.","Separar Chiloé del resto del país.","Cerrar la navegación por los lagos.","Eliminar el comercio marítimo."], ans:0, exp:"Se creó un corredor poblado y productivo entre Valdivia, Osorno, Llanquihue y Puerto Montt." },
+      { topic:"Soberanía Isla de Pascua", q:"Más adelante en el siglo XIX (1888), ¿qué territorio insular en Oceanía fue incorporado a la soberanía chilena por Policarpo Toro?", opts:["Isla de Pascua (Rapa Nui).","Las Islas Malvinas.","Las Islas Galápagos.","Hawái."], ans:0, exp:"La incorporación de Rapa Nui consolidó la proyección tricontinental de Chile en el Pacífico." },
+      { topic:"Ocupación Araucanía", q:"En la segunda mitad del siglo XIX, el Estado chileno también avanzó sobre el territorio entre los ríos Biobío y Toltén mediante:", opts:["La Ocupación de la Araucanía (fundando ciudades como Temuco y Angol).","Un acuerdo de independencia total.","La entrega del territorio a Perú.","La inundación de los valles."], ans:0, exp:"Permitió conectar físicamente la Zona Central con Valdivia y Llanquihue." },
+      { topic:"Magallanes", q:"¿Qué ciudad fundada en 1848 reemplazó al inhóspito Fuerte Bulnes y se convirtió en el principal puerto del Estrecho de Magallanes?", opts:["Punta Arenas.","Puerto Montt.","Valdivia.","La Serena."], ans:0, exp:"Punta Arenas ofreció mejores condiciones climáticas y portuarias en el Estrecho." },
+      { topic:"Economía Magallanes", q:"En la segunda mitad del siglo XIX, ¿qué actividad impulsó el rápido crecimiento económico de Punta Arenas y Magallanes?", opts:["La ganadería ovina (exportación de lana) y la navegación por el Estrecho antes de abrirse el Canal de Panamá.","La minería del salitre.","El cultivo de café.","La industria automotriz."], ans:0, exp:"El tránsito marítimo bioceánico y las estancias ovejeras dinamizaron Magallanes." },
+      { topic:"Consecuencias Ley 1845", q:"Si tuvieras que resumir tres consecuencias claves de la Ley de Colonización de 1845, la opción más completa sería:", opts:["1) Afirmación de la soberanía en el sur, 2) Desarrollo agrícola, ganadero e industrial, y 3) Fundación de ciudades y aporte cultural.","1) Pérdida de territorio, 2) Abandono agrícola y 3) Regreso a España.","1) Cierre de puertos, 2) Fin del comercio y 3) Guerra con Francia.","1) Despoblamiento del sur, 2) Sequía permanente y 3) Abolición de leyes."], ans:0, exp:"Soberanía territorial, impulso económico-urbano y mestizaje cultural son las tres grandes consecuencias." },
+      { topic:"Bernardo Philippi", q:"¿Qué explorador y naturalista alemán colaboró con el gobierno chileno en el reclutamiento de los primeros colonos en Alemania?", opts:["Bernardo Eunom Philippi (y su hermano Rodulfo Amando Philippi).","Cristóbal Colón.","Alexander Graham Bell.","Isaac Newton."], ans:0, exp:"Los hermanos Philippi aportaron decisivamente tanto en la colonización como en las ciencias naturales en Chile." },
+      { topic:"Soberanía", q:"¿Qué significa el concepto de 'soberanía nacional' sobre un territorio?", opts:["La autoridad suprema e independiente que ejerce un Estado sobre su territorio, población y recursos sin sumisión a otro país.","El permiso para que otros países cobren impuestos en Chile.","La ausencia de fronteras definidas.","El gobierno de empresas extranjeras."], ans:0, exp:"Afirmar la soberanía fue prioridad de Chile tras consolidar su independencia." },
+      { topic:"Educación y Ciencia", q:"¿Qué aporte realizaron científicos extranjeros contratados por Chile en el siglo XIX (como Claudio Gay, Ignacio Domeyko y Rodulfo Philippi)?", opts:["Estudiaron la geografía, flora, fauna, minerales y formaron el Museo Nacional de Historia Natural.","Dirigieron el ejército realista.","Prohibieron la minería en el norte.","Construyeron pirámides en Atacama."], ans:0, exp:"Estos sabios catastraron los recursos naturales y científicos de la joven república." },
+      { topic:"Territorio", q:"¿Por qué las selvas valdivianas y el entorno del lago Llanquihue eran difíciles de poblar antes de 1845?", opts:["Por la densa vegetación boscosa, abundantes lluvias y falta de caminos terrestres.","Porque eran un desierto sin agua.","Porque estaban cubiertos de lava hirviendo.","Porque estaban a 6.000 metros de altura."], ans:0, exp:"Los colonos debieron rozar y habilitar caminos entre bosques muy tupidos." },
+      { topic:"Transporte", q:"¿Cómo se realizaba principalmente el viaje desde Valparaíso hacia Valdivia y Puerto Montt a mediados del siglo XIX?", opts:["Por vía marítima (barcos a vapor y vela por el Océano Pacífico).","En avión comercial.","Por autopistas pavimentadas.","En tren subterráneo."], ans:0, exp:"La navegación costera era el principal medio de integración norte-sur antes del ferrocarril longitudinal." },
+      { topic:"Identidad Regional", q:"Hoy en día, ciudades como Puerto Varas, Frutillar y Valdivia destacan turísticamente por conservar:", opts:["Casas patrimoniales de madera con tejuelas de alerce y tradiciones heredadas de la colonización.","Castillos medievales de piedra del siglo X.","Rascacielos de 100 pisos.","Ruinas egipcias."], ans:0, exp:"La arquitectura en madera nativa es sello distintivo de la cuenca del Llanquihue." },
+      { topic:"Política Migratoria", q:"¿Qué buscaba el Estado chileno al seleccionar familias con oficios (carpinteros, herreros, agricultores, médicos) en la Ley de Colonización?", opts:["Asegurar que las nuevas colonias fueran autosuficientes y dinamizaran la economía local.","Que regresaran a Europa al mes siguiente.","Que trabajaran solo en oficinas de Santiago.","Que no construyeran viviendas."], ans:0, exp:"Los oficios técnicos permitieron levantar industrias, molinos, astilleros y escuelas." },
+      { topic:"Fronteras Siglo XIX", q:"¿Cómo resolvió Chile gran parte de sus límites territoriales con Argentina en 1881?", opts:["Mediante el Tratado de Límites de 1881, fijando la frontera en las más altas cumbres de la Cordillera de los Andes que dividen aguas.","Mediante una guerra de 50 años.","Entregando todo el norte de Chile.","Sin firmar ningún documento."], ans:0, exp:"El Tratado de 1881 estableció el criterio cordillerano y la soberanía chilena sobre el Estrecho de Magallanes." },
+      { topic:"Aporte Industrial", q:"En Valdivia, la llegada de colonos alemanes impulsó tempranamente industrias como:", opts:["Curtiembres, calzado, cervecerías, molinos y astilleros fluviales.","Fábricas de naves espaciales.","Refinerías de diamantes.","Centrales nucleares."], ans:0, exp:"Valdivia se convirtió en uno de los principales polos industriales del sur de Chile en el siglo XIX." },
+      { topic:"Soberanía", q:"La fundación de Fuerte Bulnes (1843) y la Ley de Colonización (1845) comparten un mismo objetivo geopolítico:", opts:["Asegurar la presencia efectiva del Estado chileno en la zona sur y austral del país.","Abandonar el territorio al sur del Maule.","Dividir Chile en dos países distintos.","Volver al régimen colonial español."], ans:0, exp:"Ambas políticas consolidaron la integridad territorial de la República de Chile." },
+      { topic:"Demografía", q:"¿Qué efecto demográfico tuvo la colonización en las provincias de Valdivia y Llanquihue entre 1850 y 1900?", opts:["Un notable crecimiento de la población y surgimiento de nuevos centros urbanos y rurales.","La despoblación total de la región.","La emigración masiva hacia África.","El estancamiento absoluto."], ans:0, exp:"La inmigración y migración interna multiplicaron la población y actividad económica del sur." },
+      { topic:"Visión Integral", q:"Al relacionar todo lo aprendido en 6° Básico, ¿cómo se conectan la geografía de Chile con su historia republicana?", opts:["El Estado organizó sus instituciones y leyes para integrar, poblar y desarrollar las diversas zonas naturales del país respetando los derechos de sus habitantes.","La geografía no tiene ninguna influencia en la historia.","Chile solo tiene una zona natural y una ley.","La historia terminó en 1810."], ans:0, exp:"Geografía, institucionalidad, derechos e historia forman una unidad inseparable." },
+      { topic:"Desafío Final Maestro", q:"¡Último desafío de la Etapa 10! Como futuro ciudadano de Chile, ¿cuál es el mayor aprendizaje de Historia, Geografía y Ciencias Sociales de 6° Básico?", opts:["Conocer nuestro territorio y pasado histórico para participar democráticamente, respetar los derechos humanos y construir un país justo y sustentable.","Memorizar fechas sin comprender su significado.","Ignorar los derechos de los demás.","Despreocuparse del medio ambiente y del patrimonio."], ans:0, exp:"¡Felicitaciones, Maestro Shinobi de la Historia! Has completado las 10 etapas y los 300 desafíos." }
+    ]
+  }
+];
+
+/* ==========================================================================
+   4. ESTADO DEL JUEGO Y PERSISTENCIA (LOCALSTORAGE)
+   ========================================================================== */
+const STORAGE_KEY = 'academia_shinobi_6h1_v1';
+let progress = loadProgress();
+
+let currentStageIndex = 0;
+let currentQuestionIndex = 0;
+let stageScore = 0;
+let stageCorrect = 0;
+let combo = 0;
+let maxCombo = 0;
+let answeredCurrent = false;
+
+function loadProgress() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (Array.isArray(parsed.stages) && parsed.stages.length === 10) return parsed;
+    }
+  } catch (e) {}
+  return {
+    stages: Array.from({ length: 10 }, () => ({
+      completed: false,
+      score: 0,
+      correct: 0,
+      grade: null
+    }))
+  };
+}
+
+function saveProgress() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(progress));
+  } catch (e) {}
+}
+
+/* ==========================================================================
+   5. CÁLCULO DE NOTA CHILENA (ESCALA 1.0 A 7.0 CON 60% DE EXIGENCIA)
+   ========================================================================== */
+function calculateChileanGrade(correct, total = 30) {
+  const passing = total * 0.6; // 18 aciertos = 4.0
+  let grade = 1.0;
+  if (correct <= passing) {
+    grade = 1.0 + 3.0 * (correct / passing);
+  } else {
+    grade = 4.0 + 3.0 * ((correct - passing) / (total - passing));
+  }
+  return Math.min(7.0, Math.max(1.0, Math.round(grade * 10) / 10));
+}
+
+function updateGlobalHUD() {
+  let totalScore = 0;
+  let completedCount = 0;
+  let sumGrades = 0;
+
+  progress.stages.forEach(st => {
+    totalScore += st.score;
+    if (st.completed && st.grade !== null) {
+      completedCount++;
+      sumGrades += st.grade;
+    }
+  });
+
+  document.getElementById('hudTotalScore').textContent = totalScore.toLocaleString('es-CL');
+  document.getElementById('hudStagesDone').textContent = `${completedCount}/10`;
+  document.getElementById('hudAvgGrade').textContent = completedCount > 0 ? (sumGrades / completedCount).toFixed(1) : '--';
+}
+
+/* ==========================================================================
+   6. RENDERIZADO DEL MAPA DE 10 ETAPAS
+   ========================================================================== */
+function renderStagesMap() {
+  updateGlobalHUD();
+  const grid = document.getElementById('stagesGrid');
+  grid.innerHTML = '';
+
+  STAGES_DATA.forEach((stage, idx) => {
+    const stState = progress.stages[idx];
+    const card = document.createElement('div');
+    card.className = `stage-card ${stState.completed ? 'completed' : ''}`;
+    card.onclick = () => startStage(idx);
+
+    let gradeBadge = `<span class="grade-pill">Sin nota</span>`;
+    if (stState.completed && stState.grade !== null) {
+      const passClass = stState.grade >= 4.0 ? 'pass' : 'fail';
+      gradeBadge = `<span class="grade-pill ${passClass}">Nota: ${stState.grade.toFixed(1)}</span>`;
+    }
+
+    card.innerHTML = `
+      <div>
+        <span class="stage-badge">${stState.completed ? '✔ COMPLETADA' : 'ETAPA ' + stage.id}</span>
+        <h3>${stage.title}</h3>
+        <p class="desc">${stage.desc}</p>
+      </div>
+      <div class="stage-footer">
+        <span>📝 30 Ejercicios • ${stState.completed ? stState.score + ' pts' : '0 pts'}</span>
+        ${gradeBadge}
+      </div>
+    `;
+    grid.appendChild(card);
+  });
+}
+
+function showScreen(screenId) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(screenId).classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+/* ==========================================================================
+   7. FLUJO DE JUEGO POR ETAPA (30 EJERCICIOS POR ETAPA)
+   ========================================================================== */
+function startStage(stageIdx) {
+  SoundFX.click();
+  currentStageIndex = stageIdx;
+  currentQuestionIndex = 0;
+  stageScore = 0;
+  stageCorrect = 0;
+  combo = 0;
+  maxCombo = 0;
+
+  const stage = STAGES_DATA[stageIdx];
+  document.getElementById('battleStageTitle').textContent = stage.title;
+  document.getElementById('senseiRank').textContent = stage.rank;
+  document.getElementById('senseiSpeech').textContent = "¡Prepárate! Supera los 30 desafíos de esta etapa para obtener tu nota.";
+
+  showScreen('screenBattle');
+  renderQuestion();
+}
+
+function renderQuestion() {
+  answeredCurrent = false;
+  const stage = STAGES_DATA[currentStageIndex];
+  const qObj = stage.questions[currentQuestionIndex];
+  const totalQ = stage.questions.length;
+
+  // Actualizar barras y contadores
+  document.getElementById('battleCounter').textContent = `Ejercicio ${currentQuestionIndex + 1} / ${totalQ}`;
+  document.getElementById('battleProgressFill').style.width = `${((currentQuestionIndex) / totalQ) * 100}%`;
+  document.getElementById('battleStageScore').textContent = stageScore;
+  document.getElementById('battleLiveGrade').textContent = calculateChileanGrade(stageCorrect, totalQ).toFixed(1);
+  document.getElementById('comboCounter').textContent = `🔥 ${combo}x COMBO`;
+
+  document.getElementById('qTopicTag').textContent = qObj.topic;
+  const ptsForThis = 100 + Math.min(combo * 10, 50);
+  document.getElementById('qPointsTag').textContent = `+${ptsForThis} PTS`;
+
+  // Contexto opcional
+  const ctxBox = document.getElementById('qContext');
+  if (qObj.context) {
+    ctxBox.style.display = 'block';
+    ctxBox.textContent = qObj.context;
+  } else {
+    ctxBox.style.display = 'none';
+  }
+
+  // Visual SVG opcional
+  const visBox = document.getElementById('qVisual');
+  if (qObj.visual && SVG_VISUALS[qObj.visual]) {
+    visBox.style.display = 'block';
+    visBox.innerHTML = SVG_VISUALS[qObj.visual];
+  } else {
+    visBox.style.display = 'none';
+    visBox.innerHTML = '';
+  }
+
+  document.getElementById('qText').textContent = `${currentQuestionIndex + 1}. ${qObj.q}`;
+
+  // Mezclar opciones manteniendo referencia a la respuesta correcta
+  const indexedOpts = qObj.opts.map((text, i) => ({ text, isCorrect: i === qObj.ans }));
+  for (let i = indexedOpts.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [indexedOpts[i], indexedOpts[j]] = [indexedOpts[j], indexedOpts[i]];
+  }
+
+  const letters = ['A', 'B', 'C', 'D'];
+  const optionsList = document.getElementById('optionsList');
+  optionsList.innerHTML = '';
+
+  indexedOpts.forEach((opt, idx) => {
+    const btn = document.createElement('button');
+    btn.className = 'option-btn';
+    btn.dataset.correct = opt.isCorrect ? '1' : '0';
+    btn.innerHTML = `
+      <span class="option-letter">${letters[idx]}</span>
+      <span>${opt.text}</span>
+    `;
+    btn.onclick = () => handleAnswer(btn, opt.isCorrect, qObj.exp);
+    optionsList.appendChild(btn);
+  });
+
+  const fb = document.getElementById('feedbackBanner');
+  fb.className = 'feedback-banner';
+  fb.style.display = 'none';
+}
+
+function handleAnswer(selectedBtn, isCorrect, explanation) {
+  if (answeredCurrent) return;
+  answeredCurrent = true;
+
+  const allBtns = document.querySelectorAll('#optionsList .option-btn');
+  allBtns.forEach(b => b.disabled = true);
+
+  const fb = document.getElementById('feedbackBanner');
+  const fbTitle = document.getElementById('fbTitle');
+  const fbExplain = document.getElementById('fbExplain');
+  const senseiSpeech = document.getElementById('senseiSpeech');
+
+  if (isCorrect) {
+    selectedBtn.classList.add('correct');
+    const gained = 100 + Math.min(combo * 10, 50);
+    stageScore += gained;
+    stageCorrect++;
+    combo++;
+    if (combo > maxCombo) maxCombo = combo;
+
+    SoundFX.correct(combo);
+    fb.className = 'feedback-banner ok';
+    fbTitle.textContent = `⚡ ¡TÉCNICA HISTÓRICA PERFECTA! (+${gained} puntos)`;
+    fbTitle.style.color = 'var(--accent-emerald)';
+    senseiSpeech.textContent = combo >= 3
+      ? `¡Impresionante! Llevas una racha de ${combo} aciertos seguidos.`
+      : "¡Excelente respuesta! Sigue avanzando así.";
+  } else {
+    selectedBtn.classList.add('wrong');
+    allBtns.forEach(b => {
+      if (b.dataset.correct === '1') b.classList.add('correct');
+    });
+    combo = 0;
+
+    SoundFX.wrong();
+    const qPanel = document.getElementById('questionPanel');
+    qPanel.classList.remove('shake');
+    void qPanel.offsetWidth;
+    qPanel.classList.add('shake');
+
+    fb.className = 'feedback-banner bad';
+    fbTitle.textContent = "💥 ¡CONTRAATAQUE! Revisa la respuesta correcta:";
+    fbTitle.style.color = 'var(--accent-crimson)';
+    senseiSpeech.textContent = "¡No te rindas! Lee la explicación del pergamino y continúa.";
+  }
+
+  fbExplain.textContent = explanation;
+  fb.style.display = 'flex';
+
+  const totalQ = STAGES_DATA[currentStageIndex].questions.length;
+  document.getElementById('battleStageScore').textContent = stageScore;
+  document.getElementById('battleLiveGrade').textContent = calculateChileanGrade(stageCorrect, totalQ).toFixed(1);
+  document.getElementById('comboCounter').textContent = `🔥 ${combo}x COMBO`;
+  document.getElementById('battleProgressFill').style.width = `${((currentQuestionIndex + 1) / totalQ) * 100}%`;
+
+  const nextBtn = document.getElementById('btnNextQuestion');
+  nextBtn.textContent = (currentQuestionIndex + 1 < totalQ) ? 'Siguiente Desafío ➔' : 'Ver Nota de Etapa 🏆';
+}
+
+function nextQuestion() {
+  SoundFX.click();
+  const totalQ = STAGES_DATA[currentStageIndex].questions.length;
+  if (currentQuestionIndex + 1 < totalQ) {
+    currentQuestionIndex++;
+    renderQuestion();
+  } else {
+    finishStage();
+  }
+}
+
+/* ==========================================================================
+   8. FINALIZACIÓN DE ETAPA, NOTA Y PROMEDIO FINAL DE LAS 10 ETAPAS
+   ========================================================================== */
+function finishStage() {
+  const stage = STAGES_DATA[currentStageIndex];
+  const totalQ = stage.questions.length;
+  const finalGrade = calculateChileanGrade(stageCorrect, totalQ);
+
+  // Guardar mejor resultado o resultado actual
+  progress.stages[currentStageIndex] = {
+    completed: true,
+    score: stageScore,
+    correct: stageCorrect,
+    grade: finalGrade
+  };
+  saveProgress();
+  updateGlobalHUD();
+
+  if (finalGrade >= 4.0) {
+    SoundFX.stageWin();
+  } else {
+    SoundFX.stageFail();
+  }
+
+  document.getElementById('resStageBadge').textContent = finalGrade >= 4.0 ? '¡ETAPA APROBADA!' : '¡ENTRENAMIENTO FINALIZADO!';
+  document.getElementById('resStageTitle').textContent = stage.title;
+  document.getElementById('resGradeNum').textContent = finalGrade.toFixed(1);
+
+  const circle = document.getElementById('resGradeCircle');
+  circle.className = finalGrade >= 4.0 ? 'grade-circle' : 'grade-circle low';
+
+  document.getElementById('resCorrectCount').textContent = `${stageCorrect} / ${totalQ}`;
+  document.getElementById('resScoreVal').textContent = stageScore.toLocaleString('es-CL');
+  document.getElementById('resMaxCombo').textContent = `${maxCombo}x`;
+
+  let msg = "";
+  if (finalGrade >= 6.5) msg = "¡Nivel Hokage de la Historia! Dominio sobresaliente de todos los contenidos.";
+  else if (finalGrade >= 5.5) msg = "¡Gran trabajo Shinobi! Tienes un sólido dominio de la etapa.";
+  else if (finalGrade >= 4.0) msg = "¡Etapa aprobada! Puedes repetirla si deseas subir aún más tu nota.";
+  else msg = "Nota inferior a 4.0. ¡Repasa los conceptos y vuelve a intentarlo para mejorar tu promedio!";
+  document.getElementById('resSenseiMsg').textContent = msg;
+
+  const btnNextStage = document.getElementById('btnNextStage');
+  if (currentStageIndex < 9) {
+    btnNextStage.textContent = `Ir a Etapa ${currentStageIndex + 2} ⚡`;
+    btnNextStage.onclick = () => startStage(currentStageIndex + 1);
+  } else {
+    btnNextStage.textContent = "Ver Promedio Final 10 Etapas 🏆";
+    btnNextStage.onclick = () => openFinalReport();
+  }
+
+  showScreen('screenStageResult');
+}
+
+function retryCurrentStage() {
+  startStage(currentStageIndex);
+}
+
+function goToNextStage() {
+  if (currentStageIndex < 9) startStage(currentStageIndex + 1);
+  else openFinalReport();
+}
+
+function returnToMap() {
+  SoundFX.click();
+  renderStagesMap();
+  showScreen('screenMap');
+}
+
+function openFinalReport() {
+  const tbody = document.getElementById('boletinBody');
+  tbody.innerHTML = '';
+
+  let completedCount = 0;
+  let totalPoints = 0;
+  let sumGrades = 0;
+
+  STAGES_DATA.forEach((stage, idx) => {
+    const st = progress.stages[idx];
+    totalPoints += st.score;
+    if (st.completed && st.grade !== null) {
+      completedCount++;
+      sumGrades += st.grade;
+    }
+
+    const tr = document.createElement('tr');
+    const gradeText = st.completed && st.grade !== null ? st.grade.toFixed(1) : 'Pendiente';
+    const statusText = !st.completed
+      ? '<span style="color:var(--text-muted);">Sin rendir</span>'
+      : (st.grade >= 4.0
+        ? '<span style="color:var(--accent-emerald); font-weight:800;">✔ Aprobado</span>'
+        : '<span style="color:var(--accent-crimson); font-weight:800;">✘ Reforzar</span>');
+
+    tr.innerHTML = `
+      <td><strong>Etapa ${stage.id}</strong></td>
+      <td>${stage.title.replace(/^Etapa \d+:\s*/, '')}</td>
+      <td>${st.completed ? st.correct + ' / 30' : '0 / 30'}</td>
+      <td>${st.score.toLocaleString('es-CL')} pts</td>
+      <td><strong style="color:var(--accent-gold); font-size:1.05rem;">${gradeText}</strong></td>
+      <td>${statusText}</td>
+    `;
+    tbody.appendChild(tr);
+  });
+
+  const avg = completedCount > 0 ? (sumGrades / completedCount) : 0;
+  document.getElementById('finalAvgNum').textContent = completedCount > 0 ? avg.toFixed(1) : '--';
+  document.getElementById('finalCompletedCount').textContent = `${completedCount} / 10`;
+  document.getElementById('finalTotalPoints').textContent = totalPoints.toLocaleString('es-CL');
+
+  const avgCircle = document.getElementById('finalAvgCircle');
+  avgCircle.className = (completedCount > 0 && avg < 4.0) ? 'grade-circle low' : 'grade-circle';
+
+  let rankTitle = "Aspirante Genin";
+  if (completedCount === 10 && avg >= 6.5) rankTitle = "Hokage Supremo";
+  else if (completedCount >= 7 && avg >= 5.5) rankTitle = "Maestro Jounin";
+  else if (completedCount >= 4 && avg >= 4.0) rankTitle = "Guerrero Chunin";
+  document.getElementById('finalRankTitle').textContent = rankTitle;
+
+  showScreen('screenFinal');
+}
+
+function resetAllProgress() {
+  if (confirm('¿Seguro que deseas reiniciar todas las notas, puntajes y etapas completadas?')) {
+    SoundFX.click();
+    localStorage.removeItem(STORAGE_KEY);
+    progress = loadProgress();
+    renderStagesMap();
+  }
+}
+
+// Inicializar juego
+renderStagesMap();
+</script>
+</body>
+</html>
