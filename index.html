@@ -149,6 +149,9 @@
                 <button onclick="filterCategory('institucional')" id="tab-institucional" class="tab-btn flex items-center px-4 py-2 rounded-xl text-xs sm:text-sm font-medium whitespace-nowrap transition-all duration-200 hover:bg-amber-400/20 text-slate-200">
                     <i class="fas fa-university mr-2 text-blue-400"></i> Institucional
                 </button>
+                <button onclick="filterCategory('educativo')" id="tab-educativo" class="tab-btn flex items-center px-4 py-2 rounded-xl text-xs sm:text-sm font-medium whitespace-nowrap transition-all duration-200 hover:bg-amber-400/20 text-slate-200">
+                    <i class="fas fa-graduation-cap mr-2 text-orange-400"></i> Educativo
+                </button>
                 <button onclick="filterCategory('gworkspace')" id="tab-gworkspace" class="tab-btn flex items-center px-4 py-2 rounded-xl text-xs sm:text-sm font-medium whitespace-nowrap transition-all duration-200 hover:bg-amber-400/20 text-slate-200">
                     <i class="fab fa-google mr-2 text-sky-400"></i> Google Workspace
                 </button>
@@ -160,9 +163,6 @@
                 </button>
                 <button onclick="filterCategory('diseno')" id="tab-diseno" class="tab-btn flex items-center px-4 py-2 rounded-xl text-xs sm:text-sm font-medium whitespace-nowrap transition-all duration-200 hover:bg-amber-400/20 text-slate-200">
                     <i class="fas fa-palette mr-2 text-purple-400"></i> Diseño y Multimedia
-                </button>
-                <button onclick="filterCategory('educativo')" id="tab-educativo" class="tab-btn flex items-center px-4 py-2 rounded-xl text-xs sm:text-sm font-medium whitespace-nowrap transition-all duration-200 hover:bg-amber-400/20 text-slate-200">
-                    <i class="fas fa-graduation-cap mr-2 text-orange-400"></i> Educativo
                 </button>
                 <button onclick="filterCategory('multimedia')" id="tab-multimedia" class="tab-btn flex items-center px-4 py-2 rounded-xl text-xs sm:text-sm font-medium whitespace-nowrap transition-all duration-200 hover:bg-amber-400/20 text-slate-200">
                     <i class="fas fa-gamepad mr-2 text-red-400"></i> Juegos y Multimedia
@@ -182,7 +182,7 @@
             <div class="pl-3 text-slate-400 dark:text-slate-500 text-lg">
                 <i class="fas fa-search"></i>
             </div>
-            <input type="text" id="searchInput" oninput="handleSearch()" placeholder="Buscar accesos directos (ej: Gmail, Masterclass, Scratch, Kahoot, NTV, Poki, Mineduc)..." class="w-full bg-transparent border-none outline-none text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 text-sm sm:text-base font-medium">
+            <input type="text" id="searchInput" oninput="handleSearch()" placeholder="Buscar accesos directos (ej: Gmail, Masterclass, Scratch, Kahoot, NTV, Poki, Mineduc, Matemáticas)..." class="w-full bg-transparent border-none outline-none text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 text-sm sm:text-base font-medium">
             <button onclick="clearSearch()" id="clearSearchBtn" class="hidden pr-3 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200">
                 <i class="fas fa-times-circle text-lg"></i>
             </button>
@@ -337,7 +337,130 @@
                     </div>
                 </section>
 
-                <!-- SECCIÓN 2: GOOGLE WORKSPACE INSTITUCIONAL -->
+                <!-- SECCIÓN 2: EDUCATIVO (REUBICADO SEGÚN TXT) -->
+                <section class="category-block" data-category="educativo">
+                    <div class="bg-orange-600 dark:bg-orange-800 text-white px-5 py-3 rounded-t-2xl flex items-center justify-between shadow-sm border-b border-orange-500">
+                        <div class="flex items-center space-x-3">
+                            <i class="fas fa-graduation-cap text-lg text-amber-200"></i>
+                            <h2 class="text-base sm:text-lg font-bold tracking-wide">Plataformas Educativas</h2>
+                        </div>
+                        <span class="bg-orange-950/60 text-orange-100 text-xs px-2.5 py-0.5 rounded-full font-semibold">Aprendizaje</span>
+                    </div>
+                    <div class="bg-white dark:bg-slate-800 p-4 rounded-b-2xl shadow-sm border border-slate-200 dark:border-slate-700 border-t-0 grid grid-cols-2 sm:grid-cols-4 gap-4">
+                        
+                        <!-- NTV Chile -->
+                        <a href="https://www.tvn.cl/ntv" target="_blank" rel="noopener" class="access-card bg-slate-50 dark:bg-slate-700/50 p-3 rounded-xl border border-slate-200 dark:border-slate-600 hover:border-orange-500 flex flex-col items-center text-center group">
+                            <div class="w-9 h-9 rounded-lg bg-red-100 dark:bg-slate-800 flex items-center justify-center text-red-600 font-extrabold text-sm mb-1.5 group-hover:scale-110 transition-transform">
+                                NTV
+                            </div>
+                            <span class="font-bold text-xs text-slate-800 dark:text-slate-100">NTV Chile</span>
+                        </a>
+
+                        <!-- Kahoot Docente -->
+                        <a href="https://kahoot.com" target="_blank" rel="noopener" class="access-card bg-slate-50 dark:bg-slate-700/50 p-3 rounded-xl border border-slate-200 dark:border-slate-600 hover:border-orange-500 flex flex-col items-center text-center group">
+                            <div class="w-9 h-9 rounded-lg bg-purple-100 dark:bg-slate-800 flex items-center justify-center text-purple-700 font-extrabold text-sm mb-1.5 group-hover:scale-110 transition-transform">
+                                K!
+                            </div>
+                            <span class="font-bold text-xs text-slate-800 dark:text-slate-100">Kahoot Docente</span>
+                        </a>
+
+                        <!-- Kahoot Estudiante -->
+                        <a href="https://kahoot.it" target="_blank" rel="noopener" class="access-card bg-slate-50 dark:bg-slate-700/50 p-3 rounded-xl border border-slate-200 dark:border-slate-600 hover:border-orange-500 flex flex-col items-center text-center group">
+                            <div class="w-9 h-9 rounded-lg bg-purple-600 text-white flex items-center justify-center font-extrabold text-sm mb-1.5 group-hover:scale-110 transition-transform">
+                                K!
+                            </div>
+                            <span class="font-bold text-xs text-slate-800 dark:text-slate-100">Kahoot Estudiante</span>
+                        </a>
+
+                        <!-- ABC Fácil -->
+                        <a href="https://www.abcfacil.com/" target="_blank" rel="noopener" class="access-card bg-slate-50 dark:bg-slate-700/50 p-3 rounded-xl border border-slate-200 dark:border-slate-600 hover:border-orange-500 flex flex-col items-center text-center group">
+                            <div class="w-9 h-9 rounded-lg bg-blue-100 dark:bg-slate-800 flex items-center justify-center text-blue-600 font-extrabold text-xs mb-1.5 group-hover:scale-110 transition-transform">
+                                ABC
+                            </div>
+                            <span class="font-bold text-xs text-slate-800 dark:text-slate-100">ABC Fácil</span>
+                        </a>
+
+                        <!-- Kadomi Club -->
+                        <a href="https://kodomiclub.com/juegos" target="_blank" rel="noopener" class="access-card bg-slate-50 dark:bg-slate-700/50 p-3 rounded-xl border border-slate-200 dark:border-slate-600 hover:border-orange-500 flex flex-col items-center text-center group">
+                            <div class="w-9 h-9 rounded-lg bg-rose-100 dark:bg-slate-800 flex items-center justify-center text-rose-600 text-base mb-1.5 group-hover:scale-110 transition-transform">
+                                <i class="fas fa-shapes"></i>
+                            </div>
+                            <span class="font-bold text-xs text-slate-800 dark:text-slate-100">Kadomi Club</span>
+                        </a>
+
+                        <!-- Amigoki -->
+                        <a href="https://amigoki.com/" target="_blank" rel="noopener" class="access-card bg-slate-50 dark:bg-slate-700/50 p-3 rounded-xl border border-slate-200 dark:border-slate-600 hover:border-orange-500 flex flex-col items-center text-center group">
+                            <div class="w-9 h-9 rounded-lg bg-yellow-100 dark:bg-slate-800 flex items-center justify-center text-yellow-600 text-base mb-1.5 group-hover:scale-110 transition-transform">
+                                <i class="fas fa-smile"></i>
+                            </div>
+                            <span class="font-bold text-xs text-slate-800 dark:text-slate-100">Amigoki</span>
+                        </a>
+
+                        <!-- Árbol ABC -->
+                        <a href="https://arbolabc.com" target="_blank" rel="noopener" class="access-card bg-slate-50 dark:bg-slate-700/50 p-3 rounded-xl border border-slate-200 dark:border-slate-600 hover:border-orange-500 flex flex-col items-center text-center group">
+                            <div class="w-9 h-9 rounded-lg bg-lime-100 dark:bg-slate-800 flex items-center justify-center text-lime-600 text-base mb-1.5 group-hover:scale-110 transition-transform">
+                                <i class="fas fa-tree"></i>
+                            </div>
+                            <span class="font-bold text-xs text-slate-800 dark:text-slate-100">Árbol ABC</span>
+                        </a>
+
+                        <!-- Wikipedia -->
+                        <a href="https://es.wikipedia.org" target="_blank" rel="noopener" class="access-card bg-slate-50 dark:bg-slate-700/50 p-3 rounded-xl border border-slate-200 dark:border-slate-600 hover:border-orange-500 flex flex-col items-center text-center group">
+                            <div class="w-9 h-9 rounded-lg bg-slate-200 dark:bg-slate-800 flex items-center justify-center text-slate-800 dark:text-slate-100 font-serif font-black text-base mb-1.5 group-hover:scale-110 transition-transform">
+                                W
+                            </div>
+                            <span class="font-bold text-xs text-slate-800 dark:text-slate-100">Wikipedia</span>
+                        </a>
+
+                        <!-- Matemáticas Kinder 1 -->
+                        <a href="http://192.168.3.106/km1.html" target="_blank" rel="noopener" class="access-card bg-slate-50 dark:bg-slate-700/50 p-3 rounded-xl border border-slate-200 dark:border-slate-600 hover:border-orange-500 flex flex-col items-center text-center group">
+                            <div class="w-9 h-9 rounded-lg bg-orange-100 dark:bg-slate-800 flex items-center justify-center text-orange-600 text-base mb-1.5 group-hover:scale-110 transition-transform">
+                                <i class="fas fa-shapes"></i>
+                            </div>
+                            <span class="font-bold text-xs text-slate-800 dark:text-slate-100">Matemáticas Kinder 1</span>
+                            <p class="text-[10px] text-slate-500 dark:text-slate-400 mt-0.5">Guía Local</p>
+                        </a>
+
+                        <!-- Matemáticas 1ro -->
+                        <a href="http://192.168.3.106/1m1.html" target="_blank" rel="noopener" class="access-card bg-slate-50 dark:bg-slate-700/50 p-3 rounded-xl border border-slate-200 dark:border-slate-600 hover:border-orange-500 flex flex-col items-center text-center group">
+                            <div class="w-9 h-9 rounded-lg bg-amber-100 dark:bg-slate-800 flex items-center justify-center text-amber-600 text-base mb-1.5 group-hover:scale-110 transition-transform">
+                                <i class="fas fa-plus-minus"></i>
+                            </div>
+                            <span class="font-bold text-xs text-slate-800 dark:text-slate-100">Matemáticas 1ro</span>
+                            <p class="text-[10px] text-slate-500 dark:text-slate-400 mt-0.5">Guía Local</p>
+                        </a>
+
+                        <!-- Matemáticas 5to 1 -->
+                        <a href="http://192.168.3.106/5m1.html" target="_blank" rel="noopener" class="access-card bg-slate-50 dark:bg-slate-700/50 p-3 rounded-xl border border-slate-200 dark:border-slate-600 hover:border-orange-500 flex flex-col items-center text-center group">
+                            <div class="w-9 h-9 rounded-lg bg-sky-100 dark:bg-slate-800 flex items-center justify-center text-sky-600 text-base mb-1.5 group-hover:scale-110 transition-transform">
+                                <i class="fas fa-calculator"></i>
+                            </div>
+                            <span class="font-bold text-xs text-slate-800 dark:text-slate-100">Matemáticas 5to 1</span>
+                            <p class="text-[10px] text-slate-500 dark:text-slate-400 mt-0.5">Guía Local</p>
+                        </a>
+
+                        <!-- Matemáticas 5to 2 -->
+                        <a href="http://192.168.3.106/5m2.html" target="_blank" rel="noopener" class="access-card bg-slate-50 dark:bg-slate-700/50 p-3 rounded-xl border border-slate-200 dark:border-slate-600 hover:border-orange-500 flex flex-col items-center text-center group">
+                            <div class="w-9 h-9 rounded-lg bg-indigo-100 dark:bg-slate-800 flex items-center justify-center text-indigo-600 text-base mb-1.5 group-hover:scale-110 transition-transform">
+                                <i class="fas fa-divide"></i>
+                            </div>
+                            <span class="font-bold text-xs text-slate-800 dark:text-slate-100">Matemáticas 5to 2</span>
+                            <p class="text-[10px] text-slate-500 dark:text-slate-400 mt-0.5">Guía Local</p>
+                        </a>
+
+                        <!-- Historia 6to 1 -->
+                        <a href="http://192.168.3.106/6h1.html" target="_blank" rel="noopener" class="access-card bg-slate-50 dark:bg-slate-700/50 p-3 rounded-xl border border-slate-200 dark:border-slate-600 hover:border-orange-500 flex flex-col items-center text-center group">
+                            <div class="w-9 h-9 rounded-lg bg-emerald-100 dark:bg-slate-800 flex items-center justify-center text-emerald-600 text-base mb-1.5 group-hover:scale-110 transition-transform">
+                                <i class="fas fa-globe-americas"></i>
+                            </div>
+                            <span class="font-bold text-xs text-slate-800 dark:text-slate-100">Historia 6to 1</span>
+                            <p class="text-[10px] text-slate-500 dark:text-slate-400 mt-0.5">Guía Local</p>
+                        </a>
+
+                    </div>
+                </section>
+
+                <!-- SECCIÓN 3: GOOGLE WORKSPACE INSTITUCIONAL (REUBICADO SEGÚN TXT) -->
                 <section class="category-block" data-category="gworkspace">
                     <div class="bg-sky-600 dark:bg-sky-800 text-white px-5 py-3 rounded-t-2xl flex items-center justify-between shadow-sm border-b border-sky-500">
                         <div class="flex items-center space-x-3">
@@ -353,7 +476,7 @@
                             <div class="w-9 h-9 rounded-lg bg-white dark:bg-slate-800 flex items-center justify-center text-red-500 font-black text-lg mb-1.5 group-hover:scale-110 transition-transform shadow-sm">
                                 G
                             </div>
-                            <span class="font-bold text-xs text-slate-800 dark:text-slate-100">Google Chile</span>
+                            <span class="font-bold text-xs text-slate-800 dark:text-slate-100">Google.cl</span>
                         </a>
 
                         <!-- Gmail Institucional -->
@@ -401,7 +524,7 @@
                             <div class="w-9 h-9 rounded-lg bg-indigo-50 dark:bg-slate-800 flex items-center justify-center text-indigo-600 text-base mb-1.5 group-hover:scale-110 transition-transform">
                                 <i class="fas fa-brain"></i>
                             </div>
-                            <span class="font-bold text-xs text-slate-800 dark:text-slate-100">Notebook LM</span>
+                            <span class="font-bold text-xs text-slate-800 dark:text-slate-100">Google Notebook LM</span>
                         </a>
 
                         <!-- Google Calendario -->
@@ -415,7 +538,7 @@
                     </div>
                 </section>
 
-                <!-- SECCIÓN 3: MEDIO AMBIENTE (SNCAE Y ECOLÓGICO) -->
+                <!-- SECCIÓN 4: MEDIO AMBIENTE (SNCAE Y ECOLÓGICO) -->
                 <section class="category-block" data-category="ambiente">
                     <div class="bg-green-700 dark:bg-green-900 text-white px-5 py-3 rounded-t-2xl flex items-center justify-between shadow-sm border-b border-green-600">
                         <div class="flex items-center space-x-3">
@@ -449,14 +572,14 @@
                             <div class="w-9 h-9 rounded-lg bg-teal-100 dark:bg-teal-900/60 flex items-center justify-center text-teal-700 dark:text-teal-300 mb-2 group-hover:scale-110 transition-transform">
                                 <i class="fas fa-award text-base"></i>
                             </div>
-                            <h3 class="font-bold text-slate-800 dark:text-white text-xs sm:text-sm group-hover:text-green-600">Portal SNCAE</h3>
+                            <h3 class="font-bold text-slate-800 dark:text-white text-xs sm:text-sm group-hover:text-green-600">Sncae</h3>
                             <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">sncae.mma.gob.cl/portal</p>
                         </a>
 
                     </div>
                 </section>
 
-                <!-- SECCIÓN 4: ROBÓTICA Y AUTOMATIZACIÓN -->
+                <!-- SECCIÓN 5: ROBÓTICA Y AUTOMATIZACIÓN -->
                 <section class="category-block" data-category="robotica">
                     <div class="bg-emerald-600 dark:bg-emerald-800 text-white px-5 py-3 rounded-t-2xl flex items-center justify-between shadow-sm border-b border-emerald-500">
                         <div class="flex items-center space-x-3">
@@ -539,18 +662,36 @@
                             <p class="text-[10px] text-slate-500 dark:text-slate-400 mt-0.5">Programación inicial</p>
                         </a>
 
-                        <!-- Blockly Games -->
+                        <!-- Blockly -->
                         <a href="https://blockly.games/?lang=es" target="_blank" rel="noopener noreferrer" class="access-card bg-slate-50 dark:bg-slate-700/50 p-3.5 rounded-xl border border-slate-200 dark:border-slate-600 hover:border-indigo-500 flex flex-col items-center text-center group">
                             <div class="w-9 h-9 rounded-lg bg-indigo-100 dark:bg-slate-800 flex items-center justify-center text-indigo-600 text-base mb-2 group-hover:scale-110 transition-transform">
                                 <i class="fas fa-puzzle-piece"></i>
                             </div>
-                            <h3 class="font-bold text-slate-800 dark:text-white text-xs sm:text-sm group-hover:text-indigo-600">Blockly Games</h3>
+                            <h3 class="font-bold text-slate-800 dark:text-white text-xs sm:text-sm group-hover:text-indigo-600">Blockly</h3>
                             <p class="text-[10px] text-slate-500 dark:text-slate-400 mt-0.5">Juegos de programación</p>
+                        </a>
+
+                        <!-- Benchtwin (NUEVO LINK) -->
+                        <a href="https://benchtwin.com/" target="_blank" rel="noopener noreferrer" class="access-card bg-slate-50 dark:bg-slate-700/50 p-3.5 rounded-xl border border-slate-200 dark:border-slate-600 hover:border-cyan-500 flex flex-col items-center text-center group">
+                            <div class="w-9 h-9 rounded-lg bg-cyan-100 dark:bg-slate-800 flex items-center justify-center text-cyan-600 text-base mb-2 group-hover:scale-110 transition-transform">
+                                <i class="fas fa-laptop-code"></i>
+                            </div>
+                            <h3 class="font-bold text-slate-800 dark:text-white text-xs sm:text-sm group-hover:text-cyan-600">Benchtwin</h3>
+                            <p class="text-[10px] text-slate-500 dark:text-slate-400 mt-0.5">Simulación y prototipado</p>
+                        </a>
+
+                        <!-- Robotic Lab (NUEVO LINK) -->
+                        <a href="https://robotics-lab-app.vercel.app/#uno" target="_blank" rel="noopener noreferrer" class="access-card bg-slate-50 dark:bg-slate-700/50 p-3.5 rounded-xl border border-slate-200 dark:border-slate-600 hover:border-emerald-500 flex flex-col items-center text-center group">
+                            <div class="w-9 h-9 rounded-lg bg-emerald-100 dark:bg-slate-800 flex items-center justify-center text-emerald-600 text-base mb-2 group-hover:scale-110 transition-transform">
+                                <i class="fas fa-cogs"></i>
+                            </div>
+                            <h3 class="font-bold text-slate-800 dark:text-white text-xs sm:text-sm group-hover:text-emerald-600">Robotic Lab</h3>
+                            <p class="text-[10px] text-slate-500 dark:text-slate-400 mt-0.5">Laboratorio virtual</p>
                         </a>
                     </div>
                 </section>
 
-                <!-- SECCIÓN 5: DISEÑO Y MULTIMEDIA -->
+                <!-- SECCIÓN 6: DISEÑO Y MULTIMEDIA -->
                 <section class="category-block" data-category="diseno">
                     <div class="bg-purple-700 dark:bg-purple-900 text-white px-5 py-3 rounded-t-2xl flex items-center justify-between shadow-sm border-b border-purple-600">
                         <div class="flex items-center space-x-3">
@@ -582,7 +723,7 @@
                             <div class="w-9 h-9 rounded-lg bg-pink-100 dark:bg-slate-800 flex items-center justify-center text-pink-600 text-base mb-1.5 group-hover:scale-110 transition-transform">
                                 <i class="fas fa-palette"></i>
                             </div>
-                            <span class="font-bold text-xs text-slate-800 dark:text-slate-100">Sumo Paint</span>
+                            <span class="font-bold text-xs text-slate-800 dark:text-slate-100">Paint</span>
                         </a>
 
                         <!-- AutoDraw -->
@@ -590,93 +731,7 @@
                             <div class="w-9 h-9 rounded-lg bg-amber-100 dark:bg-slate-800 flex items-center justify-center text-amber-600 text-base mb-1.5 group-hover:scale-110 transition-transform">
                                 <i class="fas fa-pen-nib"></i>
                             </div>
-                            <span class="font-bold text-xs text-slate-800 dark:text-slate-100">AutoDraw</span>
-                        </a>
-
-                    </div>
-                </section>
-
-                <!-- SECCIÓN 6: EDUCATIVO -->
-                <section class="category-block" data-category="educativo">
-                    <div class="bg-orange-600 dark:bg-orange-800 text-white px-5 py-3 rounded-t-2xl flex items-center justify-between shadow-sm border-b border-orange-500">
-                        <div class="flex items-center space-x-3">
-                            <i class="fas fa-graduation-cap text-lg text-amber-200"></i>
-                            <h2 class="text-base sm:text-lg font-bold tracking-wide">Plataformas Educativas</h2>
-                        </div>
-                        <span class="bg-orange-950/60 text-orange-100 text-xs px-2.5 py-0.5 rounded-full font-semibold">Aprendizaje</span>
-                    </div>
-                    <div class="bg-white dark:bg-slate-800 p-4 rounded-b-2xl shadow-sm border border-slate-200 dark:border-slate-700 border-t-0 grid grid-cols-2 sm:grid-cols-4 gap-4">
-                        
-                        <!-- NTV Chile -->
-                        <a href="https://www.tvn.cl/ntv" target="_blank" rel="noopener" class="access-card bg-slate-50 dark:bg-slate-700/50 p-3 rounded-xl border border-slate-200 dark:border-slate-600 hover:border-orange-500 flex flex-col items-center text-center group">
-                            <div class="w-9 h-9 rounded-lg bg-red-100 dark:bg-slate-800 flex items-center justify-center text-red-600 font-extrabold text-sm mb-1.5 group-hover:scale-110 transition-transform">
-                                NTV
-                            </div>
-                            <span class="font-bold text-xs text-slate-800 dark:text-slate-100">NTV Chile</span>
-                        </a>
-
-                        <!-- Kahoot Docente -->
-                        <a href="https://kahoot.com" target="_blank" rel="noopener" class="access-card bg-slate-50 dark:bg-slate-700/50 p-3 rounded-xl border border-slate-200 dark:border-slate-600 hover:border-orange-500 flex flex-col items-center text-center group">
-                            <div class="w-9 h-9 rounded-lg bg-purple-100 dark:bg-slate-800 flex items-center justify-center text-purple-700 font-extrabold text-sm mb-1.5 group-hover:scale-110 transition-transform">
-                                K!
-                            </div>
-                            <span class="font-bold text-xs text-slate-800 dark:text-slate-100">Kahoot Docente</span>
-                        </a>
-
-                        <!-- Kahoot Estudiante -->
-                        <a href="https://kahoot.it" target="_blank" rel="noopener" class="access-card bg-slate-50 dark:bg-slate-700/50 p-3 rounded-xl border border-slate-200 dark:border-slate-600 hover:border-orange-500 flex flex-col items-center text-center group">
-                            <div class="w-9 h-9 rounded-lg bg-purple-600 text-white flex items-center justify-center font-extrabold text-sm mb-1.5 group-hover:scale-110 transition-transform">
-                                K!
-                            </div>
-                            <span class="font-bold text-xs text-slate-800 dark:text-slate-100">Kahoot Estudiante</span>
-                        </a>
-
-                        <!-- ABC Fácil -->
-                        <a href="https://www.abcfacil.com/" target="_blank" rel="noopener" class="access-card bg-slate-50 dark:bg-slate-700/50 p-3 rounded-xl border border-slate-200 dark:border-slate-600 hover:border-orange-500 flex flex-col items-center text-center group">
-                            <div class="w-9 h-9 rounded-lg bg-blue-100 dark:bg-slate-800 flex items-center justify-center text-blue-600 font-extrabold text-xs mb-1.5 group-hover:scale-110 transition-transform">
-                                ABC
-                            </div>
-                            <span class="font-bold text-xs text-slate-800 dark:text-slate-100">ABC Fácil</span>
-                        </a>
-
-                        <!-- Kodomi Club -->
-                        <a href="https://kodomiclub.com/juegos" target="_blank" rel="noopener" class="access-card bg-slate-50 dark:bg-slate-700/50 p-3 rounded-xl border border-slate-200 dark:border-slate-600 hover:border-orange-500 flex flex-col items-center text-center group">
-                            <div class="w-9 h-9 rounded-lg bg-rose-100 dark:bg-slate-800 flex items-center justify-center text-rose-600 text-base mb-1.5 group-hover:scale-110 transition-transform">
-                                <i class="fas fa-shapes"></i>
-                            </div>
-                            <span class="font-bold text-xs text-slate-800 dark:text-slate-100">Kadomi Club</span>
-                        </a>
-
-                        <!-- Amigoki -->
-                        <a href="https://amigoki.com/" target="_blank" rel="noopener" class="access-card bg-slate-50 dark:bg-slate-700/50 p-3 rounded-xl border border-slate-200 dark:border-slate-600 hover:border-orange-500 flex flex-col items-center text-center group">
-                            <div class="w-9 h-9 rounded-lg bg-yellow-100 dark:bg-slate-800 flex items-center justify-center text-yellow-600 text-base mb-1.5 group-hover:scale-110 transition-transform">
-                                <i class="fas fa-smile"></i>
-                            </div>
-                            <span class="font-bold text-xs text-slate-800 dark:text-slate-100">Amigoki</span>
-                        </a>
-
-                        <!-- Árbol ABC -->
-                        <a href="https://arbolabc.com" target="_blank" rel="noopener" class="access-card bg-slate-50 dark:bg-slate-700/50 p-3 rounded-xl border border-slate-200 dark:border-slate-600 hover:border-orange-500 flex flex-col items-center text-center group">
-                            <div class="w-9 h-9 rounded-lg bg-lime-100 dark:bg-slate-800 flex items-center justify-center text-lime-600 text-base mb-1.5 group-hover:scale-110 transition-transform">
-                                <i class="fas fa-tree"></i>
-                            </div>
-                            <span class="font-bold text-xs text-slate-800 dark:text-slate-100">Árbol ABC</span>
-                        </a>
-
-                        <!-- Wikipedia -->
-                        <a href="https://es.wikipedia.org" target="_blank" rel="noopener" class="access-card bg-slate-50 dark:bg-slate-700/50 p-3 rounded-xl border border-slate-200 dark:border-slate-600 hover:border-orange-500 flex flex-col items-center text-center group">
-                            <div class="w-9 h-9 rounded-lg bg-slate-200 dark:bg-slate-800 flex items-center justify-center text-slate-800 dark:text-slate-100 font-serif font-black text-base mb-1.5 group-hover:scale-110 transition-transform">
-                                W
-                            </div>
-                            <span class="font-bold text-xs text-slate-800 dark:text-slate-100">Wikipedia</span>
-                        </a>
-
-                        <!-- Multiplicaciones (página propia: multiplicaciones.html) -->
-                        <a href="multiplicaciones.html" target="_blank" rel="noopener" class="access-card bg-slate-50 dark:bg-slate-700/50 p-3 rounded-xl border border-slate-200 dark:border-slate-600 hover:border-orange-500 flex flex-col items-center text-center group">
-                            <div class="w-9 h-9 rounded-lg bg-orange-100 dark:bg-slate-800 flex items-center justify-center text-orange-600 text-base mb-1.5 group-hover:scale-110 transition-transform">
-                                <i class="fas fa-times"></i>
-                            </div>
-                            <span class="font-bold text-xs text-slate-800 dark:text-slate-100">Multiplicaciones</span>
+                            <span class="font-bold text-xs text-slate-800 dark:text-slate-100">Autodraw</span>
                         </a>
 
                     </div>
@@ -687,7 +742,7 @@
                     <div class="bg-red-600 dark:bg-red-800 text-white px-5 py-3 rounded-t-2xl flex items-center justify-between shadow-sm border-b border-red-500">
                         <div class="flex items-center space-x-3">
                             <i class="fas fa-gamepad text-lg text-amber-200"></i>
-                            <h2 class="text-base sm:text-lg font-bold tracking-wide">Juegos y Multimedia</h2>
+                            <h2 class="text-base sm:text-lg font-bold tracking-wide">Multimedia</h2>
                         </div>
                         <span class="bg-red-950/60 text-red-100 text-xs px-2.5 py-0.5 rounded-full font-semibold">Recreación Educativa</span>
                     </div>
@@ -698,7 +753,7 @@
                             <div class="w-9 h-9 rounded-lg bg-red-100 dark:bg-slate-800 flex items-center justify-center text-red-600 text-base mb-1.5 group-hover:scale-110 transition-transform">
                                 <i class="fab fa-youtube"></i>
                             </div>
-                            <span class="font-bold text-xs text-slate-800 dark:text-slate-100">YouTube</span>
+                            <span class="font-bold text-xs text-slate-800 dark:text-slate-100">Youtube</span>
                         </a>
 
                         <!-- Symbaloo -->
@@ -714,7 +769,7 @@
                             <div class="w-9 h-9 rounded-lg bg-indigo-100 dark:bg-slate-800 flex items-center justify-center text-indigo-600 font-extrabold text-xs mb-1.5 group-hover:scale-110 transition-transform">
                                 Poki
                             </div>
-                            <span class="font-bold text-xs text-slate-800 dark:text-slate-100">Juegos Poki</span>
+                            <span class="font-bold text-xs text-slate-800 dark:text-slate-100">JuegosPoki</span>
                         </a>
 
                         <!-- Juegos Friv -->
@@ -755,7 +810,7 @@
                             <div class="w-9 h-9 rounded-lg bg-amber-100 dark:bg-slate-800 flex items-center justify-center text-amber-700 text-base mb-1.5 group-hover:scale-110 transition-transform">
                                 <i class="fas fa-chess"></i>
                             </div>
-                            <span class="font-bold text-xs text-slate-800 dark:text-slate-100">Ajedrez Online</span>
+                            <span class="font-bold text-xs text-slate-800 dark:text-slate-100">Ajedrez</span>
                             <p class="text-[10px] text-slate-500 dark:text-slate-400 mt-0.5">Jugar vs CPU</p>
                         </a>
                     </div>
@@ -770,7 +825,7 @@
                         </div>
                         <span class="bg-slate-900/60 text-slate-200 text-xs px-2.5 py-0.5 rounded-full font-semibold">Herramientas Integradas</span>
                     </div>
-                    <div class="bg-white dark:bg-slate-800 p-4 rounded-b-2xl shadow-sm border border-slate-200 dark:border-slate-700 border-t-0 grid grid-cols-2 sm:grid-cols-4 gap-4">
+                    <div class="bg-white dark:bg-slate-800 p-4 rounded-b-2xl shadow-sm border border-slate-200 dark:border-slate-700 border-t-0 grid grid-cols-2 sm:grid-cols-3 gap-4">
                         
                         <!-- Calculadora -->
                         <div onclick="openCalculatorModal()" class="access-card cursor-pointer bg-slate-50 dark:bg-slate-700/50 p-3 rounded-xl border border-slate-200 dark:border-slate-600 hover:border-slate-500 flex flex-col items-center text-center group">
@@ -780,20 +835,12 @@
                             <span class="font-bold text-xs text-slate-800 dark:text-slate-100">Calculadora</span>
                         </div>
 
-                        <!-- Bloc de Notas -->
+                        <!-- Block de Notas -->
                         <div onclick="openNotepadModal()" class="access-card cursor-pointer bg-slate-50 dark:bg-slate-700/50 p-3 rounded-xl border border-slate-200 dark:border-slate-600 hover:border-slate-500 flex flex-col items-center text-center group">
                             <div class="w-9 h-9 rounded-lg bg-amber-100 dark:bg-slate-800 flex items-center justify-center text-amber-600 text-base mb-1.5 group-hover:scale-110 transition-transform">
                                 <i class="fas fa-sticky-note"></i>
                             </div>
-                            <span class="font-bold text-xs text-slate-800 dark:text-slate-100">Bloc de Notas</span>
-                        </div>
-
-                        <!-- Lienzo Paint -->
-                        <div onclick="openPaintModal()" class="access-card cursor-pointer bg-slate-50 dark:bg-slate-700/50 p-3 rounded-xl border border-slate-200 dark:border-slate-600 hover:border-slate-500 flex flex-col items-center text-center group">
-                            <div class="w-9 h-9 rounded-lg bg-pink-100 dark:bg-slate-800 flex items-center justify-center text-pink-600 text-base mb-1.5 group-hover:scale-110 transition-transform">
-                                <i class="fas fa-paint-brush"></i>
-                            </div>
-                            <span class="font-bold text-xs text-slate-800 dark:text-slate-100">Lienzo Paint</span>
+                            <span class="font-bold text-xs text-slate-800 dark:text-slate-100">Block de Notas</span>
                         </div>
 
                         <!-- Start.me -->
@@ -1059,7 +1106,7 @@
         <div class="bg-white dark:bg-slate-800 rounded-2xl max-w-lg w-full p-5 shadow-2xl border border-slate-200 dark:border-slate-700 flex flex-col">
             <div class="flex items-center justify-between mb-3">
                 <span class="font-bold text-slate-800 dark:text-white text-base flex items-center">
-                    <i class="fas fa-sticky-note text-amber-500 mr-2"></i> Bloc de Notas Personal
+                    <i class="fas fa-sticky-note text-amber-500 mr-2"></i> Block de Notas Personal
                 </span>
                 <button onclick="closeNotepadModal()" class="text-slate-400 hover:text-slate-600 dark:hover:text-white">
                     <i class="fas fa-times text-lg"></i>
@@ -1073,40 +1120,7 @@
         </div>
     </div>
 
-    <!-- 4. MODAL PAINT / CANVAS DE DIBUJO -->
-    <div id="paintModal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
-        <div class="bg-white dark:bg-slate-800 rounded-2xl max-w-2xl w-full p-5 shadow-2xl border border-slate-200 dark:border-slate-700 flex flex-col">
-            <div class="flex items-center justify-between mb-3">
-                <span class="font-bold text-slate-800 dark:text-white text-base flex items-center">
-                    <i class="fas fa-paint-brush text-pink-500 mr-2"></i> Lienzo de Dibujo Paint
-                </span>
-                <button onclick="closePaintModal()" class="text-slate-400 hover:text-slate-600 dark:hover:text-white">
-                    <i class="fas fa-times text-lg"></i>
-                </button>
-            </div>
-
-            <div class="flex flex-wrap items-center gap-3 mb-3 bg-slate-100 dark:bg-slate-700/50 p-2 rounded-xl text-xs">
-                <div class="flex items-center space-x-1">
-                    <label class="font-bold text-slate-600 dark:text-slate-300">Color:</label>
-                    <input type="color" id="paintColor" value="#0d2b5c" class="w-8 h-8 rounded cursor-pointer border-none bg-transparent">
-                </div>
-                <div class="flex items-center space-x-1">
-                    <label class="font-bold text-slate-600 dark:text-slate-300">Grosor:</label>
-                    <input type="range" id="paintBrushSize" min="1" max="20" value="4" class="w-20">
-                </div>
-                <button onclick="clearPaintCanvas()" class="px-3 py-1 bg-slate-200 dark:bg-slate-600 hover:bg-slate-300 rounded-lg text-slate-800 dark:text-white font-semibold">
-                    <i class="fas fa-eraser mr-1"></i> Limpiar
-                </button>
-                <button onclick="downloadPaintCanvas()" class="px-3 py-1 bg-emerald-600 hover:bg-emerald-500 text-white rounded-lg font-semibold ml-auto">
-                    <i class="fas fa-download mr-1"></i> Descargar
-                </button>
-            </div>
-
-            <canvas id="paintCanvas" width="600" height="350" class="w-full bg-white border border-slate-300 dark:border-slate-600 rounded-xl cursor-crosshair shadow-inner"></canvas>
-        </div>
-    </div>
-
-    <!-- 5. MODAL AGREGAR ENLACE PERSONALIZADO -->
+    <!-- 4. MODAL AGREGAR ENLACE PERSONALIZADO -->
     <div id="addLinkModal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
         <div class="bg-white dark:bg-slate-800 rounded-2xl max-w-md w-full p-5 shadow-2xl border border-slate-200 dark:border-slate-700">
             <div class="flex items-center justify-between mb-4">
@@ -1145,7 +1159,7 @@
         </div>
     </div>
 
-    <!-- 6. MODAL AYUDA Y PREGUNTAS FRECUENTES -->
+    <!-- 5. MODAL AYUDA Y PREGUNTAS FRECUENTES -->
     <div id="helpModal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
         <div class="bg-white dark:bg-slate-800 rounded-2xl max-w-lg w-full p-6 shadow-2xl border border-slate-200 dark:border-slate-700">
             <div class="flex items-center justify-between mb-4 border-b pb-2 dark:border-slate-700">
@@ -1186,7 +1200,6 @@
             initClock();
             initTheme();
             renderCustomLinks();
-            initPaintCanvas();
             loadNote();
         });
 
@@ -1363,87 +1376,6 @@
                 localStorage.removeItem('ccrmmp_notepad');
                 showToast('Notas borradas', 'info');
             }
-        }
-
-        // PAINT CANVAS
-        let canvas, ctx, isDrawing = false;
-        function openPaintModal() {
-            document.getElementById('paintModal').classList.remove('hidden');
-            setTimeout(resizePaintCanvas, 100);
-        }
-        function closePaintModal() {
-            document.getElementById('paintModal').classList.add('hidden');
-        }
-
-        function initPaintCanvas() {
-            canvas = document.getElementById('paintCanvas');
-            ctx = canvas.getContext('2d');
-
-            canvas.addEventListener('mousedown', startDrawing);
-            canvas.addEventListener('mousemove', draw);
-            canvas.addEventListener('mouseup', stopDrawing);
-            canvas.addEventListener('mouseleave', stopDrawing);
-
-            canvas.addEventListener('touchstart', (e) => {
-                const touch = e.touches[0];
-                const rect = canvas.getBoundingClientRect();
-                isDrawing = true;
-                ctx.beginPath();
-                ctx.moveTo(touch.clientX - rect.left, touch.clientY - rect.top);
-            });
-            canvas.addEventListener('touchmove', (e) => {
-                if(!isDrawing) return;
-                const touch = e.touches[0];
-                const rect = canvas.getBoundingClientRect();
-                ctx.lineTo(touch.clientX - rect.left, touch.clientY - rect.top);
-                ctx.strokeStyle = document.getElementById('paintColor').value;
-                ctx.lineWidth = document.getElementById('paintBrushSize').value;
-                ctx.lineCap = 'round';
-                ctx.stroke();
-                e.preventDefault();
-            });
-            canvas.addEventListener('touchend', stopDrawing);
-        }
-
-        function resizePaintCanvas() {
-            const rect = canvas.parentElement.getBoundingClientRect();
-            canvas.width = rect.width - 40;
-            canvas.height = 300;
-            ctx.fillStyle = "#ffffff";
-            ctx.fillRect(0, 0, canvas.width, canvas.height);
-        }
-
-        function startDrawing(e) {
-            isDrawing = true;
-            ctx.beginPath();
-            ctx.moveTo(e.offsetX, e.offsetY);
-        }
-
-        function draw(e) {
-            if (!isDrawing) return;
-            ctx.strokeStyle = document.getElementById('paintColor').value;
-            ctx.lineWidth = document.getElementById('paintBrushSize').value;
-            ctx.lineCap = 'round';
-            ctx.lineTo(e.offsetX, e.offsetY);
-            ctx.stroke();
-        }
-
-        function stopDrawing() {
-            isDrawing = false;
-        }
-
-        function clearPaintCanvas() {
-            ctx.fillStyle = "#ffffff";
-            ctx.fillRect(0, 0, canvas.width, canvas.height);
-            showToast('Lienzo limpiado', 'info');
-        }
-
-        function downloadPaintCanvas() {
-            const link = document.createElement('a');
-            link.download = 'dibujo_camino_real.png';
-            link.href = canvas.toDataURL();
-            link.click();
-            showToast('Dibujo descargado', 'success');
         }
 
         // ACCESOS PERSONALIZADOS
